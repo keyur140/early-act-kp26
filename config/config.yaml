@@ -1,0 +1,115 @@
+# EARLY-ACT KP26 main settings. This file is part of the code fingerprint and of the preregistration.
+# Items marked [CONFIRMED] are the author's judgement calls, confirmed by the author on 2026-11-08.
+
+project:
+  name: "EARLY-ACT KP26"
+  package: "earlyact"
+  version: "0.1.0"
+  master_seed: 20261108                     # [CONFIRMED]
+
+periods:
+  data_start: "2005-01"                     # earliest month read from any source
+  dev_start: "2008-01"                      # development (exploratory) period, visible
+  dev_end: "2019-12"
+  lock_start: "2020-01"                     # retrospective holdout: hidden by code until the confirmatory run [CONFIRMED]
+  first_test_origin: "2012-01"              # rolling-origin test starts here (4 years of history minimum)
+  live_first_issue: "2027-01"               # first live forecast issue month [CONFIRMED]
+  live_n_issues: 12                         # 12 monthly live issues
+
+unit:
+  # One forecast series = one market x one staple commodity x retail price, in local currency.
+  categories: ["cereals and tubers"]
+  price_types: ["Retail"]
+  price_flags: ["actual", "aggregate", "actual,aggregate"]
+  min_history_months: 36                    # a series needs this many observed months before its first forecast
+  max_gap_fill_months: 2                    # gaps up to 2 months are filled by carrying the last value (flagged)
+  min_series_per_country: 1
+
+target:
+  horizons: [1, 2, 3, 6, 12]                # months ahead (3 is the main test; 6 and 12 fixed extra results)
+  primary_horizon: 3                        # [CONFIRMED]
+  # Spike = the h-month change in log price is unusually large FOR THAT SERIES, judged only from its own past:
+  # z = (change - past mean of h-month changes) / past SD of h-month changes, computed with data before the
+  # forecast origin only. Spike if z >= 1 ("high"), severe if z >= 2. Inspired by FAO GIEWS's Indicator of
+  # Price Anomalies (IPA), but strictly past-only so it can be known at the time of forecasting.
+  spike_z: 1.0                              # [CONFIRMED]
+  severe_z: 2.0
+  min_changes_for_threshold: 24
+  min_sd: 0.01                              # a usual change of at least 1% (prices that never move would give 0)
+
+quantiles: [0.025, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.975]
+
+publication_lag_months:                     # a value for month m is treated as known only from month m + lag
+  prices: 1
+  fx: 1
+  rainfall: 1
+  conflict: 1
+  global_index: 1
+
+features:
+  rain_window_months: 3                     # rainfall total over the last 3 known months
+  rain_clim_min_years: 10                   # rainfall "normal" uses at least 10 EARLIER years (never later ones)
+  conflict_radius_km: 50
+  conflict_window_months: 3
+
+models:
+  ladder: ["M0_persistence", "M1_seasonal_naive", "M2_drift_climatology", "M3_pooled_linear",
+           "M4_boosted_trees", "M5_neural_net", "M6_ensemble", "M7_ensemble_conformal"]
+  primary: "M7_ensemble_conformal"          # [CONFIRMED]
+  climatology_prior_months: 10              # M2 spike chance: own past spike rate, shrunk toward the all-series rate
+  baseline_primary: "M0_persistence"
+  baseline_secondary: "M1_seasonal_naive"
+  ensemble_members: ["M3_pooled_linear", "M4_boosted_trees", "M5_neural_net"]
+  refit_every_months: 12                    # rolling origin, refit once a year (live: refit before each issue)
+  safety_cap_log: 1.6094                    # |forecast change| capped at log(5) = 5x up or down (MEWS lesson, issue 3)
+  gbm:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+    min_child_samples: 50
+    subsample: 0.8
+    colsample_bytree: 0.8
+  nn:
+    hidden: [64, 32]
+    epochs: 60
+    batch_size: 512
+    learning_rate: 0.002
+    weight_decay: 0.0001
+    patience: 8
+  conformal:
+    calibration_months: 24                  # past-only out-of-sample residuals used to widen or narrow ranges
+    min_calibration_points: 200
+
+evaluation:
+  trigger_probability: 0.5                  # spike warning issued if P(spike) >= 0.5 [CONFIRMED]
+  ndcg_k: 25
+  bootstrap_resamples: 2000
+  cluster: "country"                        # resampling unit for all tests (markets in a country move together)
+  alpha: 0.05
+  coverage_equivalence_margin: 0.05         # H3: 80% range must hold 75% to 85% (TOST)
+  cost_loss_ratios: [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+
+focus_country: "IND"                        # author's focus country: same questions, own pre-specified check
+regions:
+  # Used only to pick countries for small runs and for reporting; the study itself is global.
+  east_africa: ["BDI", "DJI", "ETH", "KEN", "RWA", "SDN", "SOM", "SSD", "TZA", "UGA"]
+  india: ["IND"]                              # focus country (author's choice): own pre-specified check
+  sahel_west_africa: ["BFA", "MLI", "NER", "TCD", "MRT", "SEN", "NGA", "GMB", "GNB", "GIN"]
+  southern_africa: ["MOZ", "MWI", "ZMB", "ZWE", "MDG", "LSO", "SWZ", "AGO", "NAM"]
+  asia: ["AFG", "PAK", "BGD", "NPL", "MMR", "LKA", "IND", "IDN", "PHL", "KHM", "LAO", "TJK", "KGZ"]
+  middle_east_north_africa: ["YEM", "SYR", "IRQ", "LBN", "JOR", "PSE", "LBY", "EGY", "DZA", "TUN"]
+  latin_america_caribbean: ["HTI", "COL", "VEN", "ECU", "PER", "BOL", "GTM", "HND", "NIC", "SLV", "DOM"]
+
+explainer:
+  enabled: true
+  model: "qwen2.5:7b"                       # free local model through Ollama; pinned by digest in prereg_lock.yaml
+  temperature: 0
+  max_retries: 1
+  timeout_s: 120
+
+site:
+  title: "EARLY-ACT KP26"
+  traffic_light:                            # probability of a spike in the primary horizon
+    green_below: 0.2
+    red_from: 0.5
+  map_raster_step: 4                        # 0.05 deg x 4 = 0.2 deg cells for the web map (5 km data kept in files)

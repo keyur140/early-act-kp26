@@ -1,0 +1,9 @@
+# Fixed words for probabilities, used everywhere in Easy mode, reports and AI explanations.
+# Lesson from The Meaning Translator: people read words like "likely" very differently, so every word maps to
+# one fixed numeric range (based on the IPCC calibrated language scale) and the number is always shown too.
+scale:
+  - {max: 0.10, word: "very unlikely"}
+  - {max: 0.33, word: "unlikely"}
+  - {max: 0.66, word: "about as likely as not"}
+  - {max: 0.90, word: "likely"}
+  - {max: 1.01, word: "very likely"}

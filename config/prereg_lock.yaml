@@ -1,0 +1,7 @@
+# Fill in AFTER submitting the preregistration on OSF. This file is not part of the code fingerprint.
+osf_url: ""                  # e.g. https://osf.io/abcd1
+osf_registration_doi: ""     # e.g. 10.17605/OSF.IO/ABCD1
+data_snapshot_sha256: ""     # printed by `python -m earlyact fetch`
+code_sha256: ""              # printed by `python -m earlyact hash-code`
+explainer_model_digest: ""   # printed by `python -m earlyact llm-check`
+registered_on: ""            # YYYY-MM-DD

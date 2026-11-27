@@ -1,0 +1,4 @@
+Pictures in this folder were drawn by tools/make_visuals.py from:
+  east_africa: 20261108T173750Z_exploratory_east_africa (code ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059)
+  india: 20261108T173750Z_exploratory_india (code ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059)
+website_*.png are screenshots of examples/<region>/website/index.html (see tools/make_screenshots.js).

@@ -1,0 +1,230 @@
+# EARLY-ACT KP26: open, preregistered early warning of food price spikes worldwide
+
+**Author:** KEYUR SHAILESHKUMAR PATEL · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)
+**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) Independent researcher
+*Conducted independently; not an official Brunel University London project.*
+
+**Use of AI assistance:** The research idea, questions, hypotheses and every design decision are the author's. An AI assistant (Claude, by Anthropic) was used under the author's direction to help write and test code and to draft documents; the author reviewed all outputs and takes full responsibility for the work. Separately, the system can use a free local open AI model (through Ollama) only to turn computed numbers into plain-language sentences. That model never makes or changes a forecast, and a number checker rejects any sentence with a number that code did not compute.
+
+Licence: code MIT (`LICENSE`); documents, figures and derived data CC BY 4.0 (`LICENSE-DOCS.md`). Source data keep their own licences (`docs/DATA_CARD.md`). Version 0.1.0.
+
+![Version](https://img.shields.io/badge/version-0.1.0-2a78d6)
+![Python](https://img.shields.io/badge/python-3.11%2B-2a78d6)
+![Code licence](https://img.shields.io/badge/code-MIT-0ca30c)
+![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
+![Preregistration](https://img.shields.io/badge/OSF%20preregistration-in%20preparation-fab219)
+![Status](https://img.shields.io/badge/results-practice%20years%20only-eb6834)
+![Tests](https://img.shields.io/badge/tests-28%20passing-0ca30c)
+![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5261--043X-a6ce39)
+
+```mermaid
+flowchart LR
+    A["Free public data<br/>prices, rainfall,<br/>conflict, world prices"] --> B["Safety checks<br/>hidden years,<br/>future-data guard"]
+    B --> C["8 models<br/>from no change<br/>to calibrated ensemble"]
+    C --> D["Forecast<br/>range + spike chance<br/>1 to 12 months"]
+    D --> E["Sealed<br/>SHA-256, OSF,<br/>timestamp"]
+    E --> F["Scored in public<br/>hits, misses,<br/>false alarms"]
+    F --> G["Website<br/>Easy and Expert views"]
+```
+
+```mermaid
+timeline
+    title Study timeline
+    Nov 2026 : Software built : Fake-world checks 11 of 11 : Practice runs (East Africa, India, world)
+    Dec 2026 : OSF registration : Stage A on hidden years 2020 onward : Practice live issue
+    2027 : 12 sealed monthly live issues
+    2028 : Main live result (about May)
+```
+
+---
+
+## What it does, in one paragraph
+
+Before a famine or forced displacement, the price of staple food usually jumps: families sell animals, skip meals and finally leave. EARLY-ACT KP26 reads free public data every month (food prices in thousands of markets in about 90 countries, satellite rainfall at about 5 km, conflict events, currency changes and world cereal prices) and estimates, for each market, the chance of an unusually sharp price rise in the next 1 to 12 months, with a separate, fixed look at **India** (57 city markets for rice, wheat, wheat flour and potatoes). It then **seals those forecasts with SHA-256 fingerprints and publishes them before the real prices exist**, and later scores them in public, counting every miss and false alarm. A website shows the results in an **Easy** view (traffic lights and plain sentences) and an **Expert** view (ranges, scores and the full track record).
+
+## In easy words
+
+- **The problem:** help usually arrives after a food crisis is already visible. Acting a few months earlier is cheaper and protects lives and dignity, but early-warning forecasts are rarely tested honestly on the future.
+- **What we do:** every month we make forecasts, lock them so nobody (including us) can change them, and check them later against what really happened.
+- **What you see:** a map with green (calm), amber (watch), red (spike likely) and grey (too uncertain to call) markets, and a short sentence for each.
+- **What it is not:** a promise. A warning means "get ready", not "it will happen". The track record, including mistakes, is always shown next to the warnings.
+
+![How the system works, from free data to a public track record.](docs/img/how_it_works.png)
+
+![The Easy view of the example website for India (57 city markets). A practice example made from December 2019 data, not a current warning. The map background in this screenshot is simplified.](docs/img/website_india_easy.png)
+
+## Results so far (practice runs, not findings)
+
+> **Honest note:** these numbers come from the years 2012 to 2019, which were also used to build the models. They are a rehearsal. The registered tests (hidden years from 2020, then 12 live months in 2027) will give the real answer.
+
+![The five registered questions in the two practice runs.](docs/img/results_scoreboard.png)
+
+![How far ahead the forecasts help.](docs/img/results_skill_by_horizon.png)
+
+| 3 months ahead | World (75 countries tested, 6,587 series) | East Africa (10 countries, 323 markets) | India (57 city markets) |
+|---|---|---|---|
+| Error compared with "no change" | 11.8% lower (95% interval 10.5% to 13.0%) | 8.9% lower | 12.0% lower |
+| Real prices inside the 80% range | 79.5% | 80.3% | 79.6% |
+| Spikes that got a red warning first | 2.0% | 4.3% | 4.5% |
+| Red warnings that were right | 53% | 51% | 29% |
+| Useful up to | 12 months (+4.8% at 12) | 6 months | 6 months |
+| Registered questions passed | H1a, H1b, H2, H3 (not H4) | H1a, H1b, H2, H3 (not H4) | H1a, H1b, H3, H4 (not H2) |
+| Fake-world validation | 11 of 11 checks passed (same software) | | |
+
+Every number, with tables and charts: [`docs/Exploratory_Results.pdf`](docs/Exploratory_Results.pdf).
+
+## Documents (each has an easy-language part)
+
+| Document | For | Colour PDF (and its source) |
+|---|---|---|
+| Project brief | Everyone: what, why, plan, results so far | `docs/Project_Brief.pdf` (`docs/PROJECT_BRIEF.md`) |
+| Introduction in three layers | Everyone, then decision-makers, then specialists | `docs/Introduction.pdf` (`docs/INTRODUCTION.md`) |
+| Impact and recognition | Everyone | `docs/EARLY-ACT_Impact_and_Recognition.pdf` (`docs/IMPACT.md`) |
+| Practice results | Everyone who wants the numbers | `docs/Exploratory_Results.pdf` (`docs/EXPLORATORY_RESULTS.md`) |
+| Preregistration (draft) | Reviewers: the plan fixed in advance, methods only | `prereg/preregistration_DRAFT.pdf` (`prereg/preregistration.md`) |
+| Registration guide | The author: how to register on OSF | `prereg/OSF_Submission_Guide.pdf` (`prereg/OSF_SUBMISSION_GUIDE.md`) |
+| Live protocol | Whoever runs the 12 live months | `docs/Live_Protocol.pdf` (`docs/LIVE_PROTOCOL.md`) |
+| Data card | Specialists and data users | `docs/Data_Card.pdf` (`docs/DATA_CARD.md`) |
+| Model card | Specialists and model users | `docs/Model_Card.pdf` (`docs/MODEL_CARD.md`) |
+| This page | New users | `docs/Read_Me_First.pdf` (`README.md`) |
+
+The PDFs are built from the Markdown sources with `python tools/make_docs_pdfs.py`. The pictures in `docs/img/` are drawn from the runs' own result files with `python tools/make_visuals.py <east_africa_run> <india_run>`, and the website screenshots are taken with `node tools/make_screenshots.js`.
+
+## What this project can change (impact, in plain words)
+
+| Who | What they get | How big the effect could be (honest) |
+|---|---|---|
+| Humanitarian agencies with "anticipatory action" plans (cash released when a forecast crosses a trigger) | A free, open forecast they can tie triggers to, with a public track record of how reliable it is | **Medium to high**, if the live year shows skill: the forecast is the weak link in these plans today |
+| Governments and local planners in food-insecure countries | A monthly, market-by-market watch list with plain explanations | **Medium**: a first screen to start preparing stock, transport and cash, not a final decision |
+| Researchers | An open, preregistered benchmark: fixed data, fixed scoring, eight models to beat, and a live record nobody can edit afterwards | **High**: very few early-warning claims are tested on truly unseen months |
+| People living in the markets covered | Earlier help if agencies act on the warnings | **Large but indirect**: it depends on agencies using it; the system itself delivers no aid |
+| AI and open-science practice | A worked example of AI that is fenced in by code: it can explain numbers but never invent them | **Medium**: the pattern transfers to any AI that gives advice with numbers |
+
+**How far the impact reaches:** the data cover about 90 countries and several thousand markets; the study is global. The forecasts are as detailed as honest data allow: per market and district, with rainfall shown on a 5 km grid. We do not forecast individual villages, because no data exist to check such forecasts and very detailed maps of vulnerable people could be misused.
+
+**Honest limits:** markets that WFP does not monitor are not covered; prices are recorded with gaps and delays; sudden political shocks (a border closure, a currency collapse) cannot be foreseen from past data; and a forecast only helps if someone acts on it.
+
+**Recognition, honestly:** as far as the author knows, no published system issues frozen, fingerprinted, preregistered monthly food-price-spike forecasts for thousands of markets worldwide and scores them in public including false alarms. That claim will be checked by a full literature review before the paper. Recognition here comes from rigour and openness, not from a single clever trick: preregistering, publishing the misses and letting anyone re-run every number is what earns respect from scientists and agencies. The full plain-language explainer, including what recognition this work can realistically bring, is in [`docs/EARLY-ACT_Impact_and_Recognition.pdf`](docs/EARLY-ACT_Impact_and_Recognition.pdf).
+
+---
+
+## Quick start
+
+You need Python 3.11 or newer (tested on 3.13). No API key is needed for the study.
+
+```bash
+# macOS / Linux
+./run_all.sh            # installs, runs the tests and the fake-world validation, downloads data, runs the exploratory stage
+
+# Windows
+run_all.bat
+```
+
+Or step by step:
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+export PYTHONPATH=src                                    # Windows: set PYTHONPATH=src
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1        # one maths thread per run: much faster for parallel runs, identical reruns
+python -m pytest -q                                      # 28 tests, including the leak trap
+python -m earlyact validate --processes 2                # fake worlds with planted truths (about 30 to 60 minutes)
+python -m earlyact fetch --region east_africa --last-year 2019   # small download (about 250 MB, 10 minutes)
+python -m earlyact run --region east_africa              # exploratory run, development years only
+```
+
+Open `runs/<run>/reports/report.pdf` (easy-language report) and `runs/<run>/site/index.html` (website).
+
+**Optional, free local AI explainer:** install [Ollama](https://ollama.com), then `ollama pull qwen2.5:7b` and `python -m earlyact llm-check`. Without it, explanations use a code template (the forecasts are identical either way).
+
+**Global runs:** `python -m earlyact fetch` (all countries; about 1.2 GB and 1 to 2 hours, mostly reading rainfall at every market) then `python -m earlyact run`. A full global run takes several hours on a laptop; `--fast` gives a quick check (not results).
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `python -m earlyact fetch [--region R] [--countries A,B] [--last-year Y]` | Download all sources into `data/raw/<UTC time>/` and freeze them with SHA-256 |
+| `python -m earlyact verify` | Check the latest snapshot against its `SHA256SUMS` |
+| `python -m earlyact hash-code` | Print the code and configuration fingerprint for the preregistration |
+| `python -m earlyact run` | Exploratory run (2020 onward stays hidden) |
+| `python -m earlyact run --stage confirmatory` | Stage A, allowed only after OSF registration |
+| `python -m earlyact run --synthetic W1_planted --fast` | Pipeline test on SYNTHETIC data (never results) |
+| `python -m earlyact validate` | All four fake worlds against the pre-stated expectations |
+| `python -m earlyact issue --month 2027-01` | Live: seal the forecasts for one month (Stage B) |
+| `python -m earlyact issue --month 2026-12 --practice` | Practice issue: rehearse the routine; stored apart and never counted |
+| `python -m earlyact run --region india` | Small run for India only (the author's focus country) |
+| `python -m earlyact score --month 2027-01` | Live: score a sealed issue once real prices exist (refuses if the issue changed) |
+| `python -m earlyact live-final` | Live: the confirmatory test after all 12 issues are scored |
+| `python -m earlyact verify-run [runs/<run>]` | Re-verify a finished run (3 layers + SHA-256 of every file) |
+| `python -m earlyact llm-check` | Check the local explainer model and print its digest |
+
+## The research workflow (keep this order)
+
+1. `python -m earlyact validate`: fake worlds must meet their pre-stated expectations.
+2. `python -m earlyact fetch` and `python -m earlyact run`: exploratory, development years only.
+3. Judgement calls: confirmed by the author on 2026-11-08 (marked [CONFIRMED] in `config/`). Results of steps 1 and 2 so far: `docs/EXPLORATORY_RESULTS.md` and `examples/`.
+4. `python -m earlyact hash-code` must print `ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059` (the registered code). Fetch the global snapshot, fill its fingerprint into the preregistration, submit on OSF (`prereg/OSF_SUBMISSION_GUIDE.md`).
+5. Put the OSF link and fingerprints into `config/prereg_lock.yaml`.
+6. Stage A: `python -m earlyact run --stage confirmatory` once.
+7. Stage B: a practice issue in December 2026, then 12 monthly issues from 2027-01 following `docs/LIVE_PROTOCOL.md`; score each; then `live-final`.
+8. Record any change after registration in `docs/deviations.md`.
+
+## What every run saves
+
+`runs/<UTC time>_<stage>/` contains `manifest.json` (authors, seed, code, configuration and data fingerprints, package versions, steps, audit counts), `logs/run.log`, `logs/audit.jsonl` (every fallback, capped value, rejected AI sentence and guard result), `logs/llm_calls.jsonl`, all tables (`tables/`), figures, `reports/report.pdf`, `reports/number_provenance.json`, the outlook forecasts, the website (`site/`), `verification.json`, `SHA256SUMS`, and `RUN_FINGERPRINT.txt` (SHA-256 of `SHA256SUMS` and a Merkle root of all files). `runs/index.csv` lists every run.
+
+## Guardrails (enforced in code, each checked by a test)
+
+| Guardrail | How it works |
+| --- | --- |
+| Locked period | The loader removes every month from 2020-01 before anything else runs; an assertion stops the run if one slips through |
+| No future data | Values after three random cut-off months are changed (×50 + 7); if any feature before the cut-off moves, the run stops. A test plants a leaky feature and checks it is caught |
+| Past-only normals | Rainfall "normal", seasonal patterns and each market's usual change use earlier data only (MEWS issue 12) |
+| Model ladder | Each model must beat the simpler ones on the same forecasts: no change, seasonal, usual change, linear, boosted trees, neural net, ensemble, ensemble + conformal |
+| Honest ranges | Conformal calibration re-sizes ranges from the model's own past-only mistakes |
+| AI fenced in | The AI only re-words computed facts; invented numbers are rejected; a code template is the fallback |
+| Safety cap | No forecast may exceed a 5× rise or fall; every use is logged (MEWS issue 3) |
+| Deterministic | Fixed seeds, deterministic LightGBM, NumPy neural net, pinned packages, Dockerfile; a seeded block is re-run and must match exactly |
+| Triple verification | Number provenance, independent recomputation (scikit-learn, statsmodels, pinball-form WIS), re-execution |
+| Sealed live issues | SHA-256 + Merkle root + OSF upload + OpenTimestamps; scoring refuses a changed issue |
+
+## Lessons carried over from the author's earlier projects
+
+MEWS (future-data guard, safety cap, triple verification, issue log, retries with a backup source, past-only normals), Regional Opportunity Finder (three-level safety policy, known-answer checks for every scorer, AI restricted to checked numbers), Replication Oracle (prospective live arm, pinned model digests), Discovery Horizon (how far ahead forecasts stay useful), Meaning Translator (one fixed word scale for probabilities), AI Audit Pipeline (every AI number inserted by code and re-checked; "too uncertain" instead of a forced verdict), Logic-XAI (hit and false-alarm scoring with d′), and the fake-world validation used across the portfolio.
+
+## Project layout
+
+```
+config/     settings, hypotheses, safety policy, word scale, fake-world expectations (part of the code fingerprint)
+src/earlyact/  the package: data, features, guards, models, backtest, live issues, statistics, explainer, report, website
+prereg/     OSF preregistration draft (methods only) and submission guide
+docs/       project brief, introduction, impact, practice results, live protocol, data and model cards (Markdown + colour PDF), pictures in docs/img/
+tests/      unit tests, including the leak trap and tamper checks
+tools/      authorship stamp, issue list, picture, screenshot and PDF builders
+data/       raw snapshots (frozen, hashed), manual drops, processed tables
+runs/       one folder per run
+live/       sealed monthly issues and their scores
+examples/   example outputs (synthetic run and the small real exploratory run)
+```
+
+Known problems and what was done about each are listed in [ISSUES.md](ISSUES.md). Responsible use: [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md).
+
+## How to cite
+
+If you use this software, data outputs or method, please cite:
+
+> PATEL, KEYUR SHAILESHKUMAR (2026). *EARLY-ACT KP26: open, preregistered early warning of food price spikes worldwide* (Version 0.1.0) [Computer software]. ORCID: https://orcid.org/0009-0008-5261-043X. Conducted independently; not an official Brunel University London project.
+
+BibTeX:
+
+```bibtex
+@software{patel_2026_earlyact_kp26,
+  author  = {PATEL, KEYUR SHAILESHKUMAR},
+  title   = {{EARLY-ACT KP26}: open, preregistered early warning of food price spikes worldwide},
+  year    = {2026},
+  version = {0.1.0},
+  note    = {ORCID 0009-0008-5261-043X. Independent research; not an official Brunel University London project.}
+}
+```
+
+Once registered, also cite the OSF preregistration (DOI to be added) and the data sources listed in `docs/DATA_CARD.md`. Machine-readable citation: [`CITATION.cff`](CITATION.cff).

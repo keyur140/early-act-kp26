@@ -1,0 +1,81 @@
+# Every problem found while building or running EARLY-ACT KP26, in easy words. Rendered to ISSUES.md by
+# `python tools/issues_md.py`. Lessons carried over from MEWS are listed first (designed in from the start).
+issues:
+  - id: 1
+    date: "2026-11-08"
+    problem: "First real-data run stopped: some markets report exactly the same price for years, so their 'usual change' was zero, and longer horizons sometimes had too few past changes to measure it. Dividing by zero gave missing values and the linear model refused to train."
+    found_by: "First real-data run (East Africa, development years): error 'Input y contains NaN'."
+    action: "A market's usual change is never taken below 1% (min_sd in config.yaml); with too few past changes for a horizon, the 3-month spread scaled by the square root of the horizon is used. Both rules are past-only and are written into the preregistration (section 4.2)."
+    status: "fixed (v0.1.0)"
+  - id: 2
+    date: "2026-11-08"
+    problem: "Rwanda has many more price series (1,341 of 2,584 in East Africa) than the other countries, so pooled scores lean towards Rwanda."
+    found_by: "Data summary of the first real-data run."
+    action: "All tests resample whole countries, so each country counts as one unit of evidence. Scores by country are reported next to pooled scores. Author's decision (2026-11-08): the main tests count every forecast equally; a country-equal check is fixed in advance and reported next to every main result, flagged if it disagrees."
+    status: "decided (preregistration section 5.4)"
+  - id: 3
+    date: "2026-11-08"
+    problem: "Verification flagged tiny mismatches when scores were re-computed from the saved table: values were saved with 6 significant digits, which moved some boundary cases."
+    found_by: "Triple verification on the first synthetic run (4 of 7 checks passed)."
+    action: "Forecast tables are now saved with 12 significant digits; remaining boundary-rounding cases are counted and must stay below 1 in 100,000."
+    status: "fixed (v0.1.0)"
+  - id: 4
+    date: "2026-11-08"
+    problem: "Lesson from MEWS issue 12: a fixed 'normal weather' period can leak later years into earlier rows."
+    found_by: "Designed in from the start."
+    action: "Rainfall normals use only the same calendar months in EARLIER years (at least 10). A unit test makes later rainfall absurd and checks earlier anomalies do not move; the future-data guard checks every run."
+    status: "designed in"
+  - id: 5
+    date: "2026-11-08"
+    problem: "Lesson from MEWS issue 4: a public data service can be overloaded for long periods."
+    found_by: "Designed in from the start."
+    action: "8 retries with growing waits, resumable downloads, a rainfall backup (NASA POWER) used for all points or none, and a manual drop folder."
+    status: "designed in"
+  - id: 6
+    date: "2026-11-08"
+    problem: "Lesson from MEWS issue 3: simple models can project a past surge to impossible values."
+    found_by: "Designed in from the start."
+    action: "Safety cap: no forecast change beyond 5 times up or down (log 5); every use is counted and logged; a looser cap is a preregistered robustness check."
+    status: "designed in"
+  - id: 7
+    date: "2026-11-08"
+    problem: "Lesson from MEWS issues 10 and 11: the AI part never ran in the cloud, and a locked number was once seen on screen."
+    found_by: "Designed in from the start."
+    action: "The AI explainer is optional and not part of any test, so it cannot block the study. The loader removes locked months before anything is read; tools never print locked data."
+    status: "designed in"
+  - id: 8
+    date: "2026-11-08"
+    problem: "The comparison method for H2 (M2, 'each series' own past spike rate') actually gave every market the same spike chance (about 16%), because it was read from a normal curve centred on the same mean and spread that define a spike. That made H2 too easy to pass, and M2's AUC depended on floating-point noise."
+    found_by: "Triple verification on the first real East Africa run (AUC recomputed with scikit-learn did not match for M2 at 1 to 3 months), then reading the code."
+    action: "M2's spike chance is now what H2 says: the share of the series' own past changes (outcomes known at the origin) that were spikes, shrunk toward the all-series rate known at the origin as if 10 extra months at that rate had been seen. The future-data guard checks it, and a unit test recomputes it by hand. This makes H2 harder to pass, not easier."
+    status: "fixed (v0.1.0), before registration"
+  - id: 9
+    date: "2026-11-08"
+    problem: "Spike chances that were equal except for floating-point noise were ranked as different in memory but tied in the saved tables, so recomputed AUC could differ."
+    found_by: "Same verification check as issue 8."
+    action: "All spike chances are rounded to 10 decimals when made, so equal forecasts are exact ties everywhere."
+    status: "fixed (v0.1.0)"
+  - id: 10
+    date: "2026-11-08"
+    problem: "`live-final` checks that 12 issues have been scored, but not that every issue's 3-month forecasts are already scored."
+    found_by: "Code review while adding the 12-month horizon."
+    action: "Not changed in code (found after the code was frozen; issue 12 later needed a code change, but this one is handled by procedure to keep the change small). The live protocol says to run `live-final` only after the 3-month targets of the 12th issue have passed their vintage date. Will be fixed in the next version and recorded in docs/deviations.md."
+    status: "open (procedure in docs/LIVE_PROTOCOL.md)"
+  - id: 12
+    date: "2026-11-08"
+    problem: "Two runs started in the same second (East Africa and India, started together) were given the same folder name, so the second run wrote over the first one's files."
+    found_by: "Watching the logs of the final runs: both printed the same run id."
+    action: "A run folder is now never reused: a second run in the same second gets _2, _3 and so on, and the region is part of the folder name (for example ..._exploratory_india). A test checks it. Both runs were deleted and repeated with the fixed code."
+    status: "fixed (v0.1.0), before registration"
+  - id: 13
+    date: "2026-11-27"
+    problem: "`.env.example` mentioned an `earlyact osf-upload` command that does not exist."
+    found_by: "Pre-registration audit (reading every file before publishing)."
+    action: "The comment now points to `tools/osf_upload.py`, a helper outside the code fingerprint that uploads files to OSF with the token from the environment. No code inside the fingerprint was changed."
+    status: "fixed (documentation), before registration"
+  - id: 14
+    date: "2026-11-27"
+    problem: "The all-country exploratory run of 2026-11-20 was not yet listed in the preregistration's disclosure of prior runs (section 2.3)."
+    found_by: "The audit script tools/audit_release.py (check D: every run on disk must be disclosed)."
+    action: "Added to section 2.3 with its data and run fingerprints (preregistration draft v0.3). No method or setting changed."
+    status: "fixed (v0.3 of the plan), before registration"

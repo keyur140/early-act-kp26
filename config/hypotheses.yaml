@@ -1,0 +1,36 @@
+# Confirmatory hypotheses. One family per confirmatory stage (A: retrospective holdout, B: live 12 months);
+# Holm correction within each family, alpha 0.05. All at the primary horizon (3 months) unless stated.
+# Tests are paired by forecast (same series, same origin) and resampled by country cluster.
+family_alpha: 0.05
+hypotheses:
+  H1a:
+    text: "The primary model's forecast ranges are more accurate (lower mean WIS) than persistence ('no change')."
+    kind: wis_less
+    model: M7_ensemble_conformal
+    comparator: M0_persistence
+  H1b:
+    text: "The primary model's forecast ranges are more accurate (lower mean WIS) than the seasonal naive guess."
+    kind: wis_less
+    model: M7_ensemble_conformal
+    comparator: M1_seasonal_naive
+  H2:
+    text: "The primary model's spike probabilities are better (lower Brier score) than each series' own past spike rate."
+    kind: brier_less
+    model: M7_ensemble_conformal
+    comparator: M2_drift_climatology
+  H3:
+    text: "The primary model's 80% ranges are honest: they contain the real value between 75% and 85% of the time."
+    kind: coverage_equivalence
+    model: M7_ensemble_conformal
+    level: 0.8
+  H4:
+    text: "Rainfall information makes forecasts more accurate: boosted trees with rainfall beat the same model without it."
+    kind: wis_less
+    model: M4_boosted_trees
+    comparator: M4_boosted_trees_no_rain
+descriptive:
+  - "Model ladder: every step against the step below (no correction, reported as exploratory)."
+  - "Forecastable horizon per region: the longest horizon where WIS skill over persistence is above zero with 95% confidence."
+  - "Relative economic value of spike warnings across cost/loss ratios."
+  - "Ranking quality (NDCG@25): which markets will spike next."
+  - "Explainer faithfulness: share of AI explanations passing the number checker on the first try."

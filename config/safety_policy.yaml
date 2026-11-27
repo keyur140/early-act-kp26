@@ -1,0 +1,23 @@
+# SAFETY POLICY for public outputs (website, PDFs, issue bundles). Adapted from the Regional Opportunity
+# Finder's three-level policy. The science (all scores and tests) always uses ALL data; this policy only
+# changes what is SHOWN publicly. Status: CONFIRMED by the author on 2026-11-08 (rules S1 to S6).
+version: "0.1.0"
+rules:
+  - id: S1-AGGREGATE-ONLY
+    level: 1
+    text: "Only market-level prices, gridded rainfall and district or country conflict counts are ever stored or shown. No data about individual people is collected, stored or inferred."
+  - id: S2-NO-CONFLICT-POINTS
+    level: 1
+    text: "Conflict events are used as counts within 50 km of a market for modelling, but event coordinates are never shown on the website or in reports."
+  - id: S3-WARNING-NOT-PREDICTION
+    level: 2
+    text: "Every public spike warning carries the line: 'A warning means get ready, not that it will happen. Check the track record.'"
+  - id: S4-TRACK-RECORD-ALWAYS
+    level: 2
+    text: "The website always shows misses and false alarms next to hits. A page without the live track record must not be published."
+  - id: S5-NO-SPECULATION
+    level: 2
+    text: "Outputs are for humanitarian preparedness and research. Using them to hoard food or speculate on staple prices is contrary to the licence's intent and to this project's responsible-use statement."
+  - id: S6-UNCERTAIN-IS-GREY
+    level: 3
+    text: "If the forecast range is too wide to call (the 80% range contains both a spike and a fall), the traffic light is grey ('too uncertain'), not green."

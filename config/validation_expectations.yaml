@@ -1,0 +1,27 @@
+# Pre-stated expectations for the fake-world (synthetic) validation. Written BEFORE the worlds were run.
+# Each world plants a known truth; the pipeline must find planted effects and must NOT find effects that are not there.
+worlds:
+  W1_planted:
+    description: "Prices respond to rainfall shortfalls, currency falls and nearby conflict with a 1-3 month delay."
+    expect:
+      guard_passed: true
+      H1a_supported: true
+      H4_supported: true
+      coverage80_between: [0.70, 0.90]
+  W2_null:
+    description: "Pure random-walk prices; rainfall, currency and conflict have NO effect."
+    expect:
+      guard_passed: true
+      H4_supported: false
+      M7_beats_M0_by_more_than: null   # no claim of skill expected; checked only that H4 is not falsely supported
+      coverage80_between: [0.70, 0.90]
+  W3_leak_trap:
+    description: "Same as W1 plus a deliberately leaky feature that peeks at next month's price."
+    expect:
+      guard_passed: false            # the future-data guard must stop the run
+  W4_shock:
+    description: "Same as W1, but a sudden nationwide shock (like a currency collapse) hits half the countries mid-test."
+    expect:
+      guard_passed: true
+      H1a_supported: true
+      coverage_drop_reported: true   # coverage during shock months must be reported separately
