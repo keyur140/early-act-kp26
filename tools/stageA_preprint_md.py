@@ -104,11 +104,97 @@ def hyp_rows(h: pd.DataFrame, unit: str) -> list[str]:
     return rows
 
 
+def cname(iso3: str) -> str:
+    try:
+        import pycountry
+        c = pycountry.countries.get(alpha_3=iso3)
+        return getattr(c, "common_name", None) or c.name if c else iso3
+    except ImportError:
+        return iso3
+
+
+def appendix(S: dict, T: Path, details: str | None, ph: int, pm: str) -> list[str]:
+    """Full results, every country and every horizon. Every number is read from the run files."""
+    L = ["## Appendix A. Full results, every country", "",
+         "Descriptive detail behind the registered tests. Registered verdicts are only those in section 3.", ""]
+    D = S["data"]
+    useful = {r["group"]: r["useful_up_to_months"] for r in S.get("useful_by_country") or []}
+    SKC = pd.read_csv(T / "skill_by_horizon_country.csv")
+    hs = sorted(SKC["h"].unique())
+    det = pd.read_csv(details) if details else None
+    L += ["### A.1 Data by country", "",
+          "| Country | ISO3 | Markets | Price series | First month | Last month |", "|---|---|---|---|---|---|"]
+    for r in sorted(D["by_country"], key=lambda r: cname(r["iso3"])):
+        L.append(f"| {cname(r['iso3'])} | {r['iso3']} | {int(r['markets']):,} | {int(r['series']):,} | {r['first'][:7]} | {r['last'][:7]} |")
+    L += ["", f"Total: {D['countries']} countries, {D['markets']:,} markets, {D['series']:,} series, {D['price_rows']:,} price rows. "
+          "Countries with too little history are in the data but have no scored forecast in the hidden years.", "",
+          "### A.2 Error against 'no change' by country and forecast distance (main model)", "",
+          "Positive = less error than 'no change'. In brackets: 95% interval from resampling markets within the country. "
+          "'Useful up to' is the longest distance whose whole interval is above zero.", "",
+          "| Country | " + " | ".join(f"{h} month{'s' if h > 1 else ''}" for h in hs) + " | Useful up to |",
+          "|---|" + "---|" * len(hs) + "---|"]
+    for c in sorted(SKC["group"].unique(), key=cname):
+        g = SKC[SKC["group"] == c].set_index("h")
+        cells = [f"{pct(g.loc[h, 'skill'], sign=True)} ({pct(g.loc[h, 'lo95'], sign=True)} to {pct(g.loc[h, 'hi95'], sign=True)})"
+                 if h in g.index else "n/a" for h in hs]
+        u = useful.get(c)
+        L.append(f"| {cname(c)} | " + " | ".join(cells) + f" | {f'{u} months' if u else 'none'} |")
+    better = SKC[(SKC["h"] == ph)]
+    L += ["", f"At {ph} months the main model had less error than 'no change' in {int((better['skill'] > 0).sum())} of "
+          f"{len(better)} countries; the whole 95% interval was above zero in {int((better['lo95'] > 0).sum())}.", ""]
+    if det is not None:
+        d3 = det[det["h"] == ph]
+        L += [f"### A.3 Ranges and warnings by country ({ph} months ahead, main model)", "",
+              f"Warning = spike chance at or above {pct(S['warnings']['trigger_probability'], 0)}.", "",
+              "| Country | Forecasts | Series | Error vs 'no change' | 80% range held | 95% range held | Brier | Spikes | Hits | Missed | False alarms |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for _, r in sorted(d3.iterrows(), key=lambda t: cname(t[1]["iso3"])):
+            L.append(f"| {cname(r['iso3'])} | {int(r['forecasts']):,} | {int(r['series']):,} | {pct(r['skill_vs_no_change'], sign=True)} | "
+                     f"{pct(r['cov80'])} | {pct(r['cov95'])} | {num(r['brier']):.4f} | {int(r['spikes']):,} | {int(r['hits']):,} | "
+                     f"{int(r['misses']):,} | {int(r['false_alarms']):,} |")
+        tot = d3[["forecasts", "spikes", "hits", "misses", "false_alarms"]].sum()
+        W = S["warnings"]
+        chk = (int(tot["hits"]) == int(W["hits"]) and int(tot["misses"]) == int(W["misses"])
+               and int(tot["false_alarms"]) == int(W["false_alarms"]))
+        L += ["", f"Sum over countries: {int(tot['forecasts']):,} forecasts, {int(tot['hits']):,} hits, {int(tot['misses']):,} misses, "
+              f"{int(tot['false_alarms']):,} false alarms ({'matches' if chk else 'DOES NOT MATCH'} the run's own warning table).", ""]
+        inside = d3[(d3["cov80"] >= 0.75) & (d3["cov80"] <= 0.85)]
+        L += [f"80% ranges held the real price between 75% and 85% of the time in {len(inside)} of {len(d3)} countries.", ""]
+    LAD = pd.read_csv(T / "ladder.csv")
+    L += ["### A.4 The model ladder at every forecast distance", "",
+          "| Months | Model | Forecasts | Error (WIS) | vs 'no change' | 50% held | 80% held | 95% held | Brier | AUC | Average precision | Direction right |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for _, r in LAD.iterrows():
+        L.append(f"| {int(r['h'])} | {NICE.get(r['model'], r['model'])} | {int(r['n']):,} | {num(r['wis']):.5f} | "
+                 f"{pct(r['wis_skill_vs_persistence'], sign=True)} | {pct(r['cov50'])} | {pct(r['cov80'])} | {pct(r['cov95'])} | "
+                 f"{num(r['brier']):.4f} | {num(r['auc']):.3f} | {num(r['ap']):.3f} | {pct(r['dir_right'])} |")
+    RK = pd.read_csv(T / "ranking.csv")
+    L += ["", f"### A.5 Ranking markets by risk ({ph} months ahead)", "",
+          "| Model | Months | NDCG | Share of top-ranked that spiked |", "|---|---|---|---|"]
+    for _, r in RK.iterrows():
+        L.append(f"| {NICE.get(r['model'], r['model'])} | {int(r['months'])} | {num(r['ndcg']):.3f} | {pct(r['hits_in_top_k'])} |")
+    rel = S.get("reliability") or []
+    if rel:
+        L += ["", f"### A.6 Are the spike chances honest? (main model, {ph} months)", "",
+              "| Bin | Forecasts | Average spike chance given | Share that really spiked |", "|---|---|---|---|"]
+        for r in rel:
+            L.append(f"| {r['bin']} | {int(r['n']):,} | {pct(r['p_mean'])} | {pct(r['observed'])} |")
+    pit = S.get("pit") or []
+    if pit:
+        L += ["", "PIT histogram of the main model (share of real values in each tenth of the forecast range; 10% each is perfect): "
+              + ", ".join(pct(x) for x in pit) + "."]
+    ac = S.get("audit_counts") or {}
+    if ac:
+        L += ["", "Audit log counts: " + ", ".join(f"{k} {v:,}" for k, v in sorted(ac.items())) + "."]
+    return L
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("run")
     ap.add_argument("--out", default=str(ROOT / "docs" / "STAGE_A_PREPRINT.md"))
     ap.add_argument("--draft-from-practice", action="store_true")
+    ap.add_argument("--details", help="country_details.csv from tools/stageA_country_tables.py (adds the full appendix)")
     a = ap.parse_args()
     run = Path(a.run)
     T = run / "tables"
@@ -248,6 +334,7 @@ def main() -> None:
           f"- Code: {REPO} (MIT). Plan and data snapshot fingerprints: https://doi.org/{DOI}.",
           f"- Run folder `{S['run_id']}` with SHA256SUMS; re-check with `python -m earlyact verify-run runs/{S['run_id']}`.",
           "- Data sources and licences: `docs/DATA_CARD.md`.", "",
+          *appendix(S, T, a.details, ph, pm), "",
           "## How to cite", "",
           f"PATEL, KEYUR SHAILESHKUMAR (2026). EARLY-ACT KP26, Stage A: a preregistered test of food price spike forecasts on hidden years. "
           f"Preprint. Preregistration https://doi.org/{DOI}.", ""]
