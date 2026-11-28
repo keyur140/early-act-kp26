@@ -269,7 +269,7 @@ def main() -> None:
           f"{D['price_rows']:,} price rows, {D['first_month'][:7]} to {D['last_month'][:7]}; rainfall: {D['rain_source']}.",
           f"- Future-data guard: {'passed' if S['guard']['passed'] else 'FAILED'} at {len(S['guard']['points'])} cut-off points. "
           f"Re-running one seeded block gave identical forecasts: {S['reexecution_identical']}. "
-          f"Independent checks: {S.get('verification_line') or ver.get('line', 'n/a')}.",
+          f"Independent checks (frozen verifier): {S.get('verification_line') or (str(ver.get('passed')) + ' of ' + str(ver.get('applicable')) + ' passed' if ver else 'n/a')}.",
           "- Command: `python -m earlyact run --stage confirmatory --snapshot data/raw/20261127T185811Z --no-llm` "
           "(the plain-language explainer was not used, as registered).", ""]
 
@@ -279,6 +279,11 @@ def main() -> None:
           "(ISSUES #17: a 2-hour limit on background jobs; ISSUES #18: out of memory while joining the forecasts into one "
           "table). Each time the run was started again unchanged. Neither produced any score or result, and both "
           "folders are deposited as they are.",
+          "- **The third start (this run) wrote every result in one uninterrupted pass, then ran out of memory in its own "
+          "final self-check** (ISSUES #19, deviation #2). The frozen self-check was run on its own and passed, and the folder "
+          "was sealed with the frozen integrity functions by `tools/finish_stopped_run.py` (see `FINISHED_SEPARATELY.md` in "
+          "the run folder). No result was changed; the demo website of the run was not built. A full repeat on a computer "
+          "with more memory is planned as a reproduction check.",
           "- ISSUES #15: three runs deleted and repeated during development (development years only) were named in plan v0.4 before registration.",
           "- ISSUES #16: the frozen `score` command does not itself wait for the vintage date; this only affects the live stage and is handled there by procedure.",
           "- Deviation #1: OSF no longer creates projects, so each live issue is its own OSF registration.", ""]
