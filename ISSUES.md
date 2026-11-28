@@ -6,7 +6,7 @@
 Every problem found while building or running EARLY-ACT KP26, in easy words, with what was done. The source is
 `docs/issues_log.yaml`.
 
-Totals: 13 issues: 7 fixed, 1 open, 1 decided by the author, 4 designed in from earlier projects.
+Totals: 14 issues: 8 fixed, 1 open, 1 decided by the author, 4 designed in from earlier projects.
 
 | # | Date | Problem | How it was found | What was done | Status |
 |---|---|---|---|---|---|
@@ -23,5 +23,6 @@ Totals: 13 issues: 7 fixed, 1 open, 1 decided by the author, 4 designed in from 
 | 12 | 2026-11-08 | Two runs started in the same second (East Africa and India, started together) were given the same folder name, so the second run wrote over the first one's files. | Watching the logs of the final runs: both printed the same run id. | A run folder is now never reused: a second run in the same second gets _2, _3 and so on, and the region is part of the folder name (for example ..._exploratory_india). A test checks it. Both runs were deleted and repeated with the fixed code. | fixed (v0.1.0), before registration |
 | 13 | 2026-11-27 | `.env.example` mentioned an `earlyact osf-upload` command that does not exist. | Pre-registration audit (reading every file before publishing). | The comment now points to `tools/osf_upload.py`, a helper outside the code fingerprint that uploads files to OSF with the token from the environment. No code inside the fingerprint was changed. | fixed (documentation), before registration |
 | 14 | 2026-11-27 | The all-country exploratory run of 2026-11-20 was not yet listed in the preregistration's disclosure of prior runs (section 2.3). | The audit script tools/audit_release.py (check D: every run on disk must be disclosed). | Added to section 2.3 with its data and run fingerprints (preregistration draft v0.3). No method or setting changed. | fixed (v0.3 of the plan), before registration |
+| 15 | 2026-11-28 | Three runs that were deleted and repeated on 2026-11-08 (an India run hit by issue 12 and two early fake-world W1 runs) were in runs/index.csv but not named in the preregistration's list of prior runs (section 2.3). | Comparing runs/index.csv with the run folders while preparing the OSF deposit (the audit only checked folders on disk). | Named with their fingerprints in section 2.3 (plan draft v0.4) and in the OSF foreknowledge answer. All used development years only; no method or setting changed. | fixed (v0.4 of the plan), before registration |
 
 To add a problem: add an entry to `docs/issues_log.yaml` and run `python tools/issues_md.py`.

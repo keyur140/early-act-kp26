@@ -79,3 +79,9 @@ issues:
     found_by: "The audit script tools/audit_release.py (check D: every run on disk must be disclosed)."
     action: "Added to section 2.3 with its data and run fingerprints (preregistration draft v0.3). No method or setting changed."
     status: "fixed (v0.3 of the plan), before registration"
+  - id: 15
+    date: "2026-11-28"
+    problem: "Three runs that were deleted and repeated on 2026-11-08 (an India run hit by issue 12 and two early fake-world W1 runs) were in runs/index.csv but not named in the preregistration's list of prior runs (section 2.3)."
+    found_by: "Comparing runs/index.csv with the run folders while preparing the OSF deposit (the audit only checked folders on disk)."
+    action: "Named with their fingerprints in section 2.3 (plan draft v0.4) and in the OSF foreknowledge answer. All used development years only; no method or setting changed."
+    status: "fixed (v0.4 of the plan), before registration"

@@ -148,10 +148,15 @@ def main(argv: list[str]) -> int:
             check("C code fingerprint", f"{doc} names the current fingerprint", fp in found)
 
     # ---------------------------------------------------------------- D. runs disclosed
-    named = set(re.findall(r"`(\d{8}T\d{6}Z_[a-z_A-Z]+)`", pre))
+    named = set(re.findall(r"`(\d{8}T\d{6}Z_[A-Za-z0-9_]+)`", pre))
     runs = {p.name for p in (ROOT / "runs").iterdir() if p.is_dir() and re.match(r"\d{8}T\d{6}Z_", p.name)}
+    idx = ROOT / "runs" / "index.csv"
+    if idx.exists():  # runs that were deleted and repeated still have a row here and must be disclosed too
+        import csv
+        with open(idx, newline="") as fh:
+            runs |= {row["run_id"] for row in csv.DictReader(fh) if row.get("run_id")}
     for r in sorted(named):
-        check("D runs", f"run named in the plan exists: {r}", r in runs)
+        check("D runs", f"run named in the plan exists on disk or in runs/index.csv: {r}", r in runs)
     for r in sorted(runs - named):
         check("D runs", f"run on disk is disclosed in the plan: {r}", False, "add it to section 2.3")
     for r in sorted(runs & named):

@@ -5,7 +5,7 @@
 *Conducted independently; not an official Brunel University London project.*
 
 **Template:** OSF "Preregistration in secondary data analysis" (adapted; a prospective live arm is added). Submit at https://osf.io/registries
-**Version:** DRAFT v0.3, 2026-11-27 (v0.2 of 2026-11-08 plus explanatory pictures and the disclosure of the world exploratory run in section 2.3; no method changed) · Licence: CC BY 4.0
+**Version:** DRAFT v0.4, 2026-11-28 (v0.2 of 2026-11-08 plus explanatory pictures and, in section 2.3, the disclosure of the world exploratory run (v0.3) and of three runs that were deleted and repeated (v0.4); no method changed) · Licence: CC BY 4.0
 **Status:** all judgement calls were confirmed by the author on 2026-11-08. All blanks are filled (2026-11-27).
 
 > This document describes methods only. Plain-language impact and recognition information is in the README and in `docs/EARLY-ACT_Impact_and_Recognition.pdf`, not here.
@@ -73,6 +73,8 @@ The data are public. The author has seen headline food-price news and WFP/FAO pr
    - East Africa, final run with the deposited code: `20261108T173750Z_exploratory_east_africa` (fingerprint `10bc1870a91ab6ae45d60e30fa3e4dd311cb005c92e17ffdff99cea3534a733b`);
    - India, final run with the deposited code: `20261108T173750Z_exploratory_india` (fingerprint `fef36d0bb4ff1deb604204d0a3be4bfdb238c254aa8bec5e8e05a2aff6d7e26a`);
    - all countries, with the deposited code and a world data snapshot limited to years up to 2019 (snapshot fingerprint `a10cac23b5a9a307f2a532cb04e0fb5f9b7bb188a1a585d66323814119bb27a2`): `20261120T152825Z_exploratory` (fingerprint `c0d2cc977a867bb2c4268b7a0746d76758c7d61820abc7125050d6061efba2cd`), run on 2026-11-20 to check that the pipeline works at world scale. No code or setting was changed after it.
+
+   - runs that were deleted and repeated, listed here so that every run is disclosed (all on development years only; their rows remain in `runs/index.csv`): `20261108T172332Z_exploratory` (fingerprint `9746b61fc27614e04f9611ca942fb64a168242d6f5f88916e025b803687382ca`, with an earlier code version `56be5029bd69b3c5a867ff66a800baa71be89743667a452976a362880434b2d2`): an India run that was started in the same second as an East Africa run, so both wrote into one folder (`ISSUES.md` #12); both were deleted and repeated as the two final runs above; and two fake-world W1 runs made while the validation was being built (`20261108T164211Z_exploratory_SYNTHETIC_W1_planted`, fingerprint `4a8e0bd480c656cee357a964add94799deae15a19615ba3922869592916064f8`; `20261108T170755Z_exploratory_SYNTHETIC_W1_planted`, fingerprint `b76e1898f32b14d2b58ae1d1aa8cf56c90d931217ff052fa39b34495b44dbc05`).
 
    Problems found and what was changed are listed in `ISSUES.md`. After the first East Africa run the author also chose to add the 12-month horizon (for longer preparation time) and the India focus check (the author's country); neither choice was based on that run's results. No 2020 or later month was used in any of these runs.
 
