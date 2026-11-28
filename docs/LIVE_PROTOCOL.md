@@ -33,7 +33,7 @@ Run the whole routine once with `--practice`: `python -m earlyact issue --month 
 | 1 | Download new data | `python -m earlyact fetch` | about 25 minutes (the full download of 27 Nov 2026 took 22 minutes) |
 | 2 | Seal the forecasts | `python -m earlyact issue --month 2027-01` | up to a few hours (not yet timed for the whole world) |
 | 3 | Time-stamp the seal | `ots stamp live/issues/2027-01/ISSUE_ROOT.txt` | 1 minute |
-| 4 | Publish before the month ends | Upload the issue folder to OSF, "Live issues" | 5 minutes |
+| 4 | Publish before the month ends | `python tools/osf_register_issue.py live/issues/2027-01` (its own OSF registration) | 5 minutes |
 | 5 | Rebuild the website | `python -m earlyact site --issue 2027-01` | 1 minute |
 
 The same steps in detail:
@@ -43,14 +43,14 @@ The same steps in detail:
    - Uses the latest snapshot and the frozen code. Warns (and records a deviation) if the code fingerprint differs from `config/prereg_lock.yaml`.
    - Writes `live/issues/2027-01/`: `forecasts.csv` (primary and baseline models), `forecasts_all_models.csv`, `issue_manifest.json`, `SHA256SUMS`, `ISSUE_ROOT.txt` (SHA-256 of SHA256SUMS + Merkle root).
 3. **Timestamp:** `pip install opentimestamps-client` once, then `ots stamp live/issues/2027-01/ISSUE_ROOT.txt` (the issue command does this automatically if `ots` is installed). Keep the `.ots` file.
-4. **Publish before the month ends:** upload the whole issue folder to the OSF project's "Live issues" component. OSF records the upload time. Optionally also push it to the public GitHub repository.
+4. **Publish before the month ends:** register the whole issue folder on OSF with `python tools/osf_register_issue.py live/issues/2027-01` (OSF no longer creates projects, so each issue is its own public registration with its own date and DOI). OSF records the registration time. Optionally also push it to the public GitHub repository.
 5. **Website:** `python -m earlyact site --issue 2027-01` rebuilds `live/site/` from the sealed issue, with the live track record (hits, misses and false alarms) once issues are scored. Publish that folder (for example on GitHub Pages or as an OSF file).
 
 > **Important:** a published issue is never overwritten. The issue command refuses to run if the folder for that month already exists.
 
 ## Automated routine on GitHub (recommended)
 
-> **In easy words:** GitHub does the monthly routine for you, for free. On the 10th of every month (with a retry on the 20th) it downloads new data, seals the month's forecasts, time-stamps them, uploads them to OSF, keeps a copy as a GitHub release, scores older issues when they are old enough, and rebuilds the website. You get an email if anything fails.
+> **In easy words:** GitHub does the monthly routine for you, for free. On the 10th of every month (with a retry on the 20th) it downloads new data, seals the month's forecasts, time-stamps them, registers them on OSF, keeps a copy as a GitHub release, scores older issues when they are old enough, and rebuilds the website. You get an email if anything fails.
 
 The workflow is `.github/workflows/live-monthly.yml`; its helper is `tools/live_cycle.py` (both outside the code fingerprint). It does exactly the steps above, in this order:
 
@@ -59,7 +59,7 @@ The workflow is `.github/workflows/live-monthly.yml`; its helper is `tools/live_
 3. Plans the month: 2026-12 is the practice issue; counted issues start in the first live month (2027-01 for this registration) and stop after 12, within at most 3 extra months.
 4. `python -m earlyact fetch`, then scores every sealed issue under the vintage rule (`python tools/live_cycle.py score`, see below).
 5. `python -m earlyact issue --month YYYY-MM` (`--practice` in 2026-12). The OpenTimestamps proof is made automatically.
-6. Keeps the whole sealed folder as release `live-YYYY-MM` (or `practice-2026-12`) and uploads it to OSF under `live_issues/YYYY-MM/` (or `practice_issues/`).
+6. Keeps the whole sealed folder as release `live-YYYY-MM` (or `practice-2026-12`) and registers it on OSF as its own public registration (`tools/osf_register_issue.py`; OSF no longer creates projects, see `docs/deviations.md` #1). Any sealed issue not yet registered is registered on the next run.
 7. Commits the small public record to the repository: each issue's `SHA256SUMS`, `ISSUE_ROOT.txt`, `ISSUE_ROOT.txt.ots` and `issue_manifest.json`, the snapshot checksums and `live/scoring_progress.csv`. Scores are kept in release `live-scores`.
 8. Rebuilds the website and publishes it on GitHub Pages.
 
@@ -67,14 +67,12 @@ The workflow is `.github/workflows/live-monthly.yml`; its helper is `tools/live_
 
 | What | Where |
 |---|---|
-| An empty OSF project for the monthly issues (the registration itself cannot take new files) | osf.io, "Create new project"; note its 5-character id |
 | Repository secret `OSF_TOKEN` (an OSF token with `osf.full_write`) | GitHub repository, Settings, Secrets and variables, Actions, "New repository secret" |
-| Repository variable `OSF_NODE_ID` (the project id above) | same page, tab "Variables" |
 | Website: Pages source "GitHub Actions" | GitHub repository, Settings, Pages |
 
 To check everything without making an issue: Actions tab, "live-monthly", "Run workflow" with "dry run" ticked (the default). It installs, checks the fingerprint, runs the tests (synthetic data only), prints the plan and checks the OSF settings. Nothing is downloaded, sealed or committed.
 
-If the OSF upload fails, the issue is still sealed and released on GitHub and the job fails at the end so you get an email: upload the folder by hand before the month ends (step 4 of the table above). If a whole run fails, use "Run workflow" with "dry run" unticked; a sealed issue is never re-made.
+If the OSF registration fails, the issue is still sealed and released on GitHub and the job fails at the end so you get an email; the next run (on the 20th) tries again, or run `python tools/osf_register_issue.py live/issues/YYYY-MM` by hand before the month ends. OSF emails you an approval link for each registration; it approves itself after 48 hours. If a whole run fails, use "Run workflow" with "dry run" unticked; a sealed issue is never re-made.
 
 **Vintage rule in the routine.** The frozen `score` command scores every target month that already has a price. The routine therefore gives it only the prices of target months T with a snapshot fetch date on or after the first day of T + 3 months, so each forecast is first scored exactly as the rule says (`ISSUES.md` #16). Run by hand, use `python tools/live_cycle.py score` instead of `python -m earlyact score`.
 
