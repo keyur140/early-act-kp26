@@ -13,8 +13,9 @@ Licence: code MIT (`LICENSE`); documents, figures and derived data CC BY 4.0 (`L
 ![Code licence](https://img.shields.io/badge/code-MIT-0ca30c)
 ![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
 [![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2F8EYXK-2e7d32)](https://doi.org/10.17605/OSF.IO/8EYXK)
+[![live-monthly](https://github.com/keyur140/early-act-kp26/actions/workflows/live-monthly.yml/badge.svg)](https://github.com/keyur140/early-act-kp26/actions/workflows/live-monthly.yml)
 ![Status](https://img.shields.io/badge/results-practice%20years%20only-eb6834)
-![Tests](https://img.shields.io/badge/tests-28%20passing-0ca30c)
+![Tests](https://img.shields.io/badge/tests-33%20passing-0ca30c)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5261--043X-a6ce39)
 
 ```mermaid
@@ -127,7 +128,7 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install -r requirements.txt
 export PYTHONPATH=src                                    # Windows: set PYTHONPATH=src
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1        # one maths thread per run: much faster for parallel runs, identical reruns
-python -m pytest -q                                      # 28 tests, including the leak trap
+python -m pytest -q                                      # 33 tests, including the leak trap
 python -m earlyact validate --processes 2                # fake worlds with planted truths (about 30 to 60 minutes)
 python -m earlyact fetch --region east_africa --last-year 2019   # small download (about 250 MB, 10 minutes)
 python -m earlyact run --region east_africa              # exploratory run, development years only
@@ -166,7 +167,7 @@ Open `runs/<run>/reports/report.pdf` (easy-language report) and `runs/<run>/site
 4. `python -m earlyact hash-code` must print `ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059` (the registered code). Fetch the global snapshot, fill its fingerprint into the preregistration, submit on OSF (`prereg/OSF_SUBMISSION_GUIDE.md`).
 5. Put the OSF link and fingerprints into `config/prereg_lock.yaml`.
 6. Stage A: `python -m earlyact run --stage confirmatory` once.
-7. Stage B: a practice issue in December 2026, then 12 monthly issues from 2027-01 following `docs/LIVE_PROTOCOL.md`; score each; then `live-final`.
+7. Stage B: a practice issue in December 2026, then 12 monthly issues from 2027-01 following `docs/LIVE_PROTOCOL.md`; score each; then `live-final`. The GitHub workflow `.github/workflows/live-monthly.yml` does the monthly steps automatically on the 10th of each month (setup in `docs/LIVE_PROTOCOL.md`, "Automated routine on GitHub").
 8. Record any change after registration in `docs/deviations.md`.
 
 ## What every run saves

@@ -235,7 +235,7 @@ A local open model (Qwen2.5 7B through Ollama, temperature 0) may only re-word f
 ```bash
 pip install -r requirements.txt
 export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-python -m pytest -q                                   # 28 tests
+python -m pytest -q                                   # 33 tests
 python -m earlyact validate --processes 2             # the four fake worlds
 python -m earlyact fetch --region india --last-year 2019
 python -m earlyact run --region india                 # practice run, development years only

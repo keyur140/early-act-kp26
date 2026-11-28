@@ -85,3 +85,9 @@ issues:
     found_by: "Comparing runs/index.csv with the run folders while preparing the OSF deposit (the audit only checked folders on disk)."
     action: "Named with their fingerprints in section 2.3 (plan draft v0.4) and in the OSF foreknowledge answer. All used development years only; no method or setting changed."
     status: "fixed (v0.4 of the plan), before registration"
+  - id: 16
+    date: "2026-11-28"
+    problem: "`python -m earlyact score` scores every target month that already has a price; it does not itself wait for the vintage date (first snapshot fetched at least 2 full months after the end of the target month). Because the first valid scoring is kept, a forecast scored too early would keep its early score."
+    found_by: "Reading the scoring code while building the monthly GitHub routine, before any live issue exists."
+    action: "Handled outside the frozen code: `tools/live_cycle.py score` (used by the monthly routine) gives the frozen score command only the prices of target months that have passed their vintage date. docs/LIVE_PROTOCOL.md says to use it instead of `score`. No forecast has been scored yet, so no result is affected. A test checks the cut-off. Will be built into the score command in the next version and recorded in docs/deviations.md."
+    status: "handled by procedure (tools/live_cycle.py), before any live issue"

@@ -1,0 +1,235 @@
+# EARLY-ACT KP26: monthly live routine (docs/LIVE_PROTOCOL.md). Author: KEYUR SHAILESHKUMAR PATEL, ORCID 0009-0008-5261-043X.
+#
+# Every month on the 10th (and again on the 20th as a retry) this:
+#   1. checks that the code is the registered code (stops otherwise),
+#   2. downloads a fresh data snapshot,
+#   3. scores every sealed issue whose targets have passed the 2-month vintage wait,
+#   4. seals this month's issue (practice in 2026-12, counted from 2027-01, 12 in all),
+#      time-stamps it with OpenTimestamps, uploads it to OSF and keeps a copy as a GitHub release,
+#   5. commits the small public record (checksums, time stamps, progress) and rebuilds the website.
+# A sealed issue is never made again or changed. Repository secret OSF_TOKEN and variable OSF_NODE_ID are needed
+# for the OSF upload; without them the issue is still sealed and released, and the job fails at the end so you
+# get an email and can upload by hand before the month ends.
+name: live-monthly
+
+on:
+  schedule:
+    - cron: "0 6 10 * *"
+    - cron: "0 6 20 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check only: install, code fingerprint, tests, plan. No download, no issue, no commit."
+        type: boolean
+        default: true
+
+concurrency:
+  group: live-monthly
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  OMP_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    outputs:
+      site_issue: ${{ steps.plan.outputs.site_issue }}
+      site_practice: ${{ steps.plan.outputs.site_practice }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install (pinned versions)
+        run: |
+          pip install -r requirements.txt
+          pip install -e . opentimestamps-client==0.7.2
+
+      - name: Check the code is the registered code
+        run: python tools/live_cycle.py check-code
+
+      - name: Restore sealed issues and earlier scores from the releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # every released issue counts as sealed, even if its git commit failed, so no month is ever made twice
+          for tag in $(gh release list --limit 200 --json tagName --jq '.[].tagName'); do
+            case "$tag" in
+              live-scores) gh release download live-scores --pattern "*.zip" --dir /tmp/rel --clobber
+                           unzip -o -q /tmp/rel/live-scores.zip -d live ;;
+              live-*)      gh release download "$tag" --pattern "*.zip" --dir /tmp/rel --clobber
+                           mkdir -p live/issues && unzip -o -q "/tmp/rel/$tag.zip" -d live/issues ;;
+              practice-*)  gh release download "$tag" --pattern "*.zip" --dir /tmp/rel --clobber
+                           mkdir -p live/practice && unzip -o -q "/tmp/rel/$tag.zip" -d live/practice ;;
+            esac
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "src")
+          from earlyact.integrity import verify_sha256sums
+          for kind in ("issues", "practice"):
+              for d in sorted(Path("live", kind).glob("*/")):
+                  if (d / "ISSUE_ROOT.txt").exists() and (d / "forecasts.csv").exists():
+                      r = verify_sha256sums(d)
+                      print(d, "unchanged" if r["passed"] else f"CHANGED {r}")
+                      if not r["passed"]:
+                          raise SystemExit(f"Sealed issue {d} does not match its SHA256SUMS")
+          PY
+
+      - name: Plan this month
+        id: plan
+        run: |
+          python tools/live_cycle.py plan | tee plan.txt
+          cat plan.txt >> "$GITHUB_OUTPUT"
+          { echo "### Plan"; echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tests (synthetic data only)
+        if: inputs.dry_run == true
+        run: python -m pytest -q
+
+      - name: Check the OSF settings (dry run)
+        if: inputs.dry_run == true
+        env:
+          OSF_TOKEN: ${{ secrets.OSF_TOKEN }}
+          OSF_NODE_ID: ${{ vars.OSF_NODE_ID }}
+        run: |
+          if [ -z "$OSF_TOKEN" ]; then echo "::warning::Secret OSF_TOKEN is not set"; else echo "OSF_TOKEN is set"; fi
+          if [ -z "$OSF_NODE_ID" ]; then echo "::warning::Variable OSF_NODE_ID is not set"; else echo "OSF_NODE_ID=$OSF_NODE_ID"; fi
+          ots --version || true
+
+      - name: Decide
+        id: go
+        run: |
+          work=no
+          if [ "${{ inputs.dry_run }}" != "true" ] && { [ "${{ steps.plan.outputs.mode }}" != "none" ] || [ "${{ steps.plan.outputs.score }}" = "yes" ]; }; then work=yes; fi
+          echo "work=$work" >> "$GITHUB_OUTPUT"
+          echo "work=$work"
+
+      - name: Download a fresh data snapshot
+        if: steps.go.outputs.work == 'yes'
+        run: |
+          python -m earlyact fetch | tee fetch.json
+          python -m earlyact verify
+
+      - name: Score sealed issues (vintage rule)
+        if: steps.go.outputs.work == 'yes' && steps.plan.outputs.score == 'yes'
+        run: python tools/live_cycle.py score
+
+      - name: Seal this month's issue
+        id: issue
+        if: steps.go.outputs.work == 'yes' && steps.plan.outputs.mode != 'none'
+        run: |
+          m=${{ steps.plan.outputs.month }}
+          if [ "${{ steps.plan.outputs.mode }}" = practice ]; then
+            python -m earlyact issue --month "$m" --practice; kind=practice; tag="practice-$m"
+          else
+            python -m earlyact issue --month "$m"; kind=issues; tag="live-$m"
+          fi
+          test -s "live/$kind/$m/ISSUE_ROOT.txt"
+          test -s "live/$kind/$m/ISSUE_ROOT.txt.ots" || echo "::warning::No OpenTimestamps proof was made; stamp ISSUE_ROOT.txt by hand"
+          echo "kind=$kind" >> "$GITHUB_OUTPUT"; echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          { echo "### Sealed $tag"; echo '```'; cat "live/$kind/$m/ISSUE_ROOT.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the sealed issue as a GitHub release
+        if: steps.issue.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          m=${{ steps.plan.outputs.month }}; kind=${{ steps.issue.outputs.kind }}; tag=${{ steps.issue.outputs.tag }}
+          (cd "live/$kind" && zip -q -r "/tmp/${tag}.zip" "$m")
+          sha256sum "/tmp/${tag}.zip" | sed 's#/tmp/##' > "/tmp/${tag}.zip.sha256"
+          gh release create "$tag" "/tmp/${tag}.zip" "/tmp/${tag}.zip.sha256" "live/$kind/$m/ISSUE_ROOT.txt" \
+            --title "EARLY-ACT KP26 $tag" \
+            --notes "Sealed forecasts for $m. $(tr '\n' ' ' < live/$kind/$m/ISSUE_ROOT.txt) Never edited after sealing; scored later under the vintage rule (docs/LIVE_PROTOCOL.md)."
+
+      - name: Upload the sealed issue to OSF
+        id: osf
+        if: steps.issue.outcome == 'success'
+        continue-on-error: true
+        env:
+          OSF_TOKEN: ${{ secrets.OSF_TOKEN }}
+          OSF_NODE_ID: ${{ vars.OSF_NODE_ID }}
+        run: |
+          [ -n "$OSF_TOKEN" ] && [ -n "$OSF_NODE_ID" ] || { echo "::error::OSF_TOKEN or OSF_NODE_ID missing: upload live/${{ steps.issue.outputs.kind }}/${{ steps.plan.outputs.month }} to OSF by hand before the month ends"; exit 1; }
+          m=${{ steps.plan.outputs.month }}; kind=${{ steps.issue.outputs.kind }}
+          mkdir -p "/tmp/osf/$m" && cp -r "live/$kind/$m/." "/tmp/osf/$m/"
+          python tools/osf_upload.py "$OSF_NODE_ID" "/tmp/osf" "$([ "$kind" = practice ] && echo practice_issues || echo live_issues)"
+
+      - name: Keep scores as a release, record progress, upgrade time stamps
+        if: steps.go.outputs.work == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          snap=$(ls -d data/raw/*T*Z | sort | tail -1)
+          python tools/live_cycle.py record "$snap"
+          for f in live/issues/*/ISSUE_ROOT.txt.ots live/practice/*/ISSUE_ROOT.txt.ots; do [ -f "$f" ] && (ots upgrade "$f" || true); done
+          if [ -d live/scores ] || [ -d live/practice_scores ]; then
+            (cd live && zip -q -r /tmp/live-scores.zip scores practice_scores 2>/dev/null || true)
+            if [ -f /tmp/live-scores.zip ]; then
+              gh release view live-scores >/dev/null 2>&1 || gh release create live-scores --title "EARLY-ACT KP26 live scores" --notes "Scores of the sealed issues (first valid scoring of each forecast is kept). Updated every month."
+              gh release upload live-scores /tmp/live-scores.zip --clobber
+            fi
+          fi
+
+      - name: Commit the public record
+        if: steps.go.outputs.work == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live/snapshots live/scoring_progress.csv 2>/dev/null || true
+          for d in live/issues/*/ live/practice/*/; do
+            [ -d "$d" ] || continue
+            git add "$d/SHA256SUMS" "$d/ISSUE_ROOT.txt" "$d/issue_manifest.json" 2>/dev/null || true
+            [ -f "$d/ISSUE_ROOT.txt.ots" ] && git add "$d/ISSUE_ROOT.txt.ots"
+          done
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "live: ${{ steps.plan.outputs.month }} (${{ steps.plan.outputs.reason }})"
+          git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
+          git push
+
+      - name: Build the website
+        if: steps.go.outputs.work == 'yes' && steps.plan.outputs.site_issue != ''
+        run: |
+          if [ "${{ steps.plan.outputs.site_practice }}" = yes ]; then
+            python -m earlyact site --issue "${{ steps.plan.outputs.site_issue }}" --practice --no-llm; out=live/practice_site
+          else
+            python -m earlyact site --issue "${{ steps.plan.outputs.site_issue }}" --no-llm; out=live/site
+          fi
+          mkdir -p _site && cp -r "$out/." _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.go.outputs.work == 'yes' && steps.plan.outputs.site_issue != ''
+        with:
+          path: _site
+
+      - name: Fail loudly if OSF upload did not happen
+        if: steps.osf.outcome == 'failure'
+        run: |
+          echo "::error::The issue is sealed and released on GitHub, but it is NOT on OSF yet. Upload it by hand before the month ends (docs/LIVE_PROTOCOL.md)."
+          exit 1
+
+  pages:
+    needs: live
+    if: ${{ !cancelled() && needs.live.outputs.site_issue != '' && inputs.dry_run != true }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
