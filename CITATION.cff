@@ -5,6 +5,13 @@ type: software
 version: 0.1.0
 date-released: 2026-11-08
 license: MIT
+identifiers:
+  - type: doi
+    value: "10.17605/OSF.IO/8EYXK"
+    description: "OSF preregistration of this study (registered 2026-11-28)"
+  - type: url
+    value: "https://osf.io/8eyxk/"
+    description: "OSF registration with the deposited code, runs and data snapshot"
 authors:
   - given-names: "KEYUR SHAILESHKUMAR"
     family-names: "PATEL"

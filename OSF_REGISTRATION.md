@@ -1,0 +1,34 @@
+# OSF registration
+
+**Author:** KEYUR SHAILESHKUMAR PATEL · ORCID https://orcid.org/0009-0008-5261-043X
+**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) Independent researcher
+*Conducted independently; not an official Brunel University London project.*
+
+> **In easy words:** the plan was locked in public on 28 November 2026, before any test on the hidden years (2020 onward) and before any live forecast. Anyone can check that the code, the plan and the frozen data below are the ones that were registered.
+
+| What | Value |
+|---|---|
+| Registration | https://osf.io/8eyxk/ |
+| DOI | [10.17605/OSF.IO/8EYXK](https://doi.org/10.17605/OSF.IO/8EYXK) |
+| Registered | 2026-11-28 (public immediately) |
+| Template | OSF Preregistration |
+| Plan | DRAFT v0.4 of 2026-11-28 (`prereg/preregistration.md`) |
+| Code and configuration fingerprint | `ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059` |
+| Stage A data snapshot | `20261127T185811Z`, fingerprint `d299b091586bf6b94925b4a5fccaedb53af6097558d9f6a5e3ce69d27a038a63` (downloaded only; never analysed) |
+| Git commit registered | `bc377e3ee8c882af4de38b3e733ccc7990b018b2` |
+| Release zip on OSF | `early-act-kp26-v0.1.0-bc377e3.zip`, SHA-256 `ff85fa2dca1df3ece23ff45ae8ecf4452007dd7185e42d86ad25bae2c70d4ec9` |
+| Licence | CC BY 4.0 (documents), MIT (code) |
+
+The registration holds 280 files in seven folders: the plan, the freeze manifest and audit, the release zip, the issue and deviation logs, the reports, every kept run folder from before registration, and the Stage A and world-to-2019 data snapshots. Every file was checked against the local copy by SHA-256 before submission and again while signed out after it became public (280 of 280 matched; all 23 answers matched word for word).
+
+## What happens next
+
+1. **Stage A** (hidden years 2020 onward): `python -m earlyact run --stage confirmatory`, run once on the snapshot above.
+2. **Practice live issue** for 2026-12 (`issue --practice`, never counted).
+3. **Stage B**: 12 sealed monthly issues from 2027-01 (`docs/LIVE_PROTOCOL.md`).
+
+Any change after registration is recorded in `docs/deviations.md`.
+
+## Use of AI tools
+
+The research idea, questions, hypotheses and design choices are the author's. The code and the plan were written with help from an AI assistant (Claude, by Anthropic) under the author's direction and reviewed by the author, who takes full responsibility.

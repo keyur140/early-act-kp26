@@ -7,4 +7,4 @@ and reported with the results. Published live issues are never edited.
 
 | # | Date | Stage | Change | Reason | Expected effect on results |
 |---|---|---|---|---|---|
-| (none yet: the study is not registered) | | | | | |
+| (none yet; registered 2026-11-28, https://doi.org/10.17605/OSF.IO/8EYXK) | | | | | |

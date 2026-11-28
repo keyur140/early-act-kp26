@@ -12,7 +12,7 @@ Licence: code MIT (`LICENSE`); documents, figures and derived data CC BY 4.0 (`L
 ![Python](https://img.shields.io/badge/python-3.11%2B-2a78d6)
 ![Code licence](https://img.shields.io/badge/code-MIT-0ca30c)
 ![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
-![Preregistration](https://img.shields.io/badge/OSF%20preregistration-in%20preparation-fab219)
+[![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2F8EYXK-2e7d32)](https://doi.org/10.17605/OSF.IO/8EYXK)
 ![Status](https://img.shields.io/badge/results-practice%20years%20only-eb6834)
 ![Tests](https://img.shields.io/badge/tests-28%20passing-0ca30c)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5261--043X-a6ce39)
@@ -30,8 +30,8 @@ flowchart LR
 ```mermaid
 timeline
     title Study timeline
-    Nov 2026 : Software built : Fake-world checks 11 of 11 : Practice runs (East Africa, India, world)
-    Dec 2026 : OSF registration : Stage A on hidden years 2020 onward : Practice live issue
+    Nov 2026 : Software built : Fake-world checks 11 of 11 : Practice runs (East Africa, India, world) : OSF registration (28 Nov)
+    Dec 2026 : Stage A on hidden years 2020 onward : Practice live issue
     2027 : 12 sealed monthly live issues
     2028 : Main live result (about May)
 ```
@@ -227,4 +227,4 @@ BibTeX:
 }
 ```
 
-Once registered, also cite the OSF preregistration (DOI to be added) and the data sources listed in `docs/DATA_CARD.md`. Machine-readable citation: [`CITATION.cff`](CITATION.cff).
+Please also cite the OSF preregistration (KEYUR SHAILESHKUMAR PATEL, 2026, https://doi.org/10.17605/OSF.IO/8EYXK, registered 2026-11-28) and the data sources listed in `docs/DATA_CARD.md`. Machine-readable citation: [`CITATION.cff`](CITATION.cff).
