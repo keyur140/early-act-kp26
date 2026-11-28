@@ -157,7 +157,7 @@ def appendix(S: dict, T: Path, details: str | None, ph: int, pm: str) -> list[st
         chk = (int(tot["hits"]) == int(W["hits"]) and int(tot["misses"]) == int(W["misses"])
                and int(tot["false_alarms"]) == int(W["false_alarms"]))
         L += ["", f"Sum over countries: {int(tot['forecasts']):,} forecasts, {int(tot['hits']):,} hits, {int(tot['misses']):,} misses, "
-              f"{int(tot['false_alarms']):,} false alarms ({'matches' if chk else 'DOES NOT MATCH'} the run's own warning table).", ""]
+              f"{int(tot['false_alarms']):,} false alarms ({'matches' if chk else 'DOES NOT MATCH'} the warning table in section 4.3).", ""]
         inside = d3[(d3["cov80"] >= 0.75) & (d3["cov80"] <= 0.85)]
         L += [f"80% ranges held the real price between 75% and 85% of the time in {len(inside)} of {len(d3)} countries.", ""]
     LAD = pd.read_csv(T / "ladder.csv")
@@ -236,7 +236,8 @@ def main() -> None:
          "*Preprint of the first registered test (Stage A, hidden past years). Not peer reviewed. The second "
          "registered test (12 live monthly issues, 2027) is reported separately when it ends.*", "", "---", "",
          "> **In easy words**",
-         f"> - We built a computer system that forecasts local food prices in {D['countries']} countries and warns when a price spike is coming.",
+         f"> - We built a computer system that forecasts local food prices and warns when a price spike is coming. In this test it was scored in "
+         f"{int(H['n_clusters'].iloc[0])} countries ({D['countries']} countries are in the data).",
          "> - Before looking, we wrote down and published exactly how it would be judged. Then the code unlocked the years from 2020 onward, which it had never seen, and judged itself.",
          f"> - Three months ahead, its error was {pct(abs(hd['wis_skill']))} {'lower' if hd['wis_skill'] > 0 else 'higher'} than simply assuming the price stays the same.",
          f"> - Its 80% ranges held the real price {pct(hd['cov80'])} of the time (the honest answer is about 80%).",
@@ -272,11 +273,16 @@ def main() -> None:
           f"- Future-data guard: {'passed' if S['guard']['passed'] else 'FAILED'} at {len(S['guard']['points'])} cut-off points. "
           f"Re-running one seeded block gave identical forecasts: {S['reexecution_identical']}. "
           f"Independent checks (frozen verifier): {S.get('verification_line') or (str(ver.get('passed')) + ' of ' + str(ver.get('applicable')) + ' passed' if ver else 'n/a')}.",
+          *([f"- Registered Stage A results folder `results/stageA/registered` (made by `tools/stageA_registered.py` from the run's "
+             f"forecast table, SHA-256 `{RS['forecast_table_sha256']}`): {RS['rows']:,} forecast rows with target months "
+             f"{RS['first_target']} to {RS['last_target']} (rows whose real value is not yet known are not scored). "
+             "Every row-level score in it (WIS, coverage, Brier) is one of the rows the frozen verifier recomputed."] if RS else []),
           "- Command: `python -m earlyact run --stage confirmatory --snapshot data/raw/20261127T185811Z --no-llm` "
           "(the plain-language explainer was not used, as registered).", ""]
 
     L += ["## 2. Things that went wrong, and changes from the plan", "",
-          "All are logged in `ISSUES.md` and `docs/deviations.md`; none changed a method, setting or number.", "",
+          "All are logged in `ISSUES.md` and `docs/deviations.md`. None changed a model, a setting, the data or any forecast; "
+          "ISSUES #20 changed which months are scored, to match the plan.", "",
           "- **Two earlier starts of this same run were stopped by the computer before anything was scored** "
           "(ISSUES #17: a 2-hour limit on background jobs; ISSUES #18: out of memory while joining the forecasts into one "
           "table). Each time the run was started again unchanged. Neither produced any score or result, and both "
