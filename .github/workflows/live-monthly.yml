@@ -7,7 +7,8 @@
 #   4. seals this month's issue (practice in 2026-12, counted from 2027-01, 12 in all),
 #      time-stamps it with OpenTimestamps, registers it on OSF as its own public registration and keeps a copy
 #      as a GitHub release,
-#   5. commits the small public record (checksums, time stamps, progress) and rebuilds the website.
+#   5. commits the small public record (checksums, time stamps, progress, live/LIVE_RESULTS.md) and rebuilds
+#      the website.
 # A sealed issue is never made again or changed. Repository secret OSF_TOKEN is needed for the OSF registration
 # (OSF no longer creates projects, so each issue is its own registration); without it the issue is still sealed and
 # released, and the job fails at the end so you get an email and can register it by hand before the month ends.
@@ -188,6 +189,7 @@ jobs:
         run: |
           snap=$(ls -d data/raw/*T*Z | sort | tail -1)
           python tools/live_cycle.py record "$snap"
+          python tools/live_report.py
           for f in live/issues/*/ISSUE_ROOT.txt.ots live/practice/*/ISSUE_ROOT.txt.ots; do [ -f "$f" ] && (ots upgrade "$f" || true); done
           if [ -d live/scores ] || [ -d live/practice_scores ]; then
             (cd live && zip -q -r /tmp/live-scores.zip scores practice_scores 2>/dev/null || true)
@@ -202,7 +204,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add live/snapshots live/scoring_progress.csv 2>/dev/null || true
+          git add live/snapshots live/scoring_progress.csv live/LIVE_RESULTS.md 2>/dev/null || true
           for d in live/issues/*/ live/practice/*/; do
             [ -d "$d" ] || continue
             git add "$d/SHA256SUMS" "$d/ISSUE_ROOT.txt" "$d/issue_manifest.json" 2>/dev/null || true

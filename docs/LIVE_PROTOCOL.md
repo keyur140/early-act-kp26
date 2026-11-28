@@ -60,7 +60,7 @@ The workflow is `.github/workflows/live-monthly.yml`; its helper is `tools/live_
 4. `python -m earlyact fetch`, then scores every sealed issue under the vintage rule (`python tools/live_cycle.py score`, see below).
 5. `python -m earlyact issue --month YYYY-MM` (`--practice` in 2026-12). The OpenTimestamps proof is made automatically.
 6. Keeps the whole sealed folder as release `live-YYYY-MM` (or `practice-2026-12`) and registers it on OSF as its own public registration (`tools/osf_register_issue.py`; OSF no longer creates projects, see `docs/deviations.md` #1). Any sealed issue not yet registered is registered on the next run.
-7. Commits the small public record to the repository: each issue's `SHA256SUMS`, `ISSUE_ROOT.txt`, `ISSUE_ROOT.txt.ots` and `issue_manifest.json`, the snapshot checksums and `live/scoring_progress.csv`. Scores are kept in release `live-scores`.
+7. Commits the small public record to the repository: each issue's `SHA256SUMS`, `ISSUE_ROOT.txt`, `ISSUE_ROOT.txt.ots` and `issue_manifest.json`, the snapshot checksums, `live/scoring_progress.csv` and the monthly report `live/LIVE_RESULTS.md` (`tools/live_report.py`: descriptive running results; the registered test is `live-final` at the end). Scores are kept in release `live-scores`.
 8. Rebuilds the website and publishes it on GitHub Pages from the `gh-pages` branch (https://keyur140.github.io/early-act-kp26/).
 
 **One-time setup (the author):**
@@ -68,6 +68,7 @@ The workflow is `.github/workflows/live-monthly.yml`; its helper is `tools/live_
 | What | Where |
 |---|---|
 | Repository secret `OSF_TOKEN` (an OSF token with `osf.full_write`) | GitHub repository, Settings, Secrets and variables, Actions, "New repository secret" |
+| Website: Pages source "Deploy from a branch", branch `gh-pages`, folder `/ (root)` | GitHub repository, Settings, Pages |
 
 To check everything without making an issue: Actions tab, "live-monthly", "Run workflow" with "dry run" ticked (the default). It installs, checks the fingerprint, runs the tests (synthetic data only), prints the plan and checks the OSF settings. Nothing is downloaded, sealed or committed.
 

@@ -60,3 +60,21 @@ def test_vintage_cutoff():
     assert cut(dt.date(2027, 6, 1)) == "2027-03"      # protocol example: March 2027 scored from 1 June 2027
     assert cut(dt.date(2027, 5, 31)) == "2027-02"
     assert lc.snapshot_date(Path("20270610T060000Z")) == dt.date(2027, 6, 10)
+
+
+def test_live_report_counts(tmp_path, monkeypatch):
+    import pandas as pd
+    spec2 = importlib.util.spec_from_file_location("live_report", Path(__file__).resolve().parents[1] / "tools" / "live_report.py")
+    lr = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(lr)
+    monkeypatch.setattr(lr, "LIVE", tmp_path)
+    (tmp_path / "scores").mkdir()
+    rows = []
+    for sid, (y, p, sp) in enumerate([(0.3, 0.7, 1), (0.25, 0.2, 1), (0.0, 0.6, 0), (None, 0.9, None)]):
+        rows.append({"series_id": sid, "h": 3, "model": lr.M7, "y": y, "wis": None if y is None else 0.05, "cov80": None if y is None else 1.0, "p_spike": p, "spike": sp})
+        rows.append({"series_id": sid, "h": 3, "model": lr.M0, "y": y, "wis": None if y is None else 0.10, "cov80": 1.0, "p_spike": 0.1, "spike": sp})
+    pd.DataFrame(rows).to_csv(tmp_path / "scores" / "scores_2027-01.csv", index=False)
+    lr.main()
+    txt = (tmp_path / "LIVE_RESULTS.md").read_text()
+    assert "| 2027-01 | 3 | 4 | 3 | +50.0% lower | 100.0% | 2 | 1 | 1 | 1 |" in txt
+    assert "No forecasts are scored yet" in txt   # practice section is empty
