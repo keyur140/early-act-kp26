@@ -6,7 +6,10 @@
 # SPDX-License-Identifier: MIT
 """Upload files or a whole folder to an OSF project or draft registration, then check every upload by SHA-256.
 
-usage: python tools/osf_upload.py <osf-node-or-draft-id> <file-or-folder> [<osf-folder-name>]
+usage: python tools/osf_upload.py <osf-node-id or draft:<draft-node-id>> <file-or-folder> [<osf-folder-name>]
+
+For a registration draft made without a project, use the id of its draft node (the "branched_from" of the draft
+registration), written as draft:<id>.
 
 The token is read from the OSF_TOKEN environment variable and is never printed or written anywhere.
 A folder is uploaded with its sub-folders. Existing files with the same name are replaced (a new OSF version).
@@ -68,7 +71,7 @@ def list_folder(node: str, path: str = "/") -> dict:
     """name -> item for one osfstorage folder (path '/' or a folder id path like '/abc123/')."""
     out, url = {}, f"{API}/nodes/{node}/files/osfstorage{path}?page[size]=100"
     if node.startswith("draft:"):
-        url = f"{API}/draft_registrations/{node[6:]}/files/osfstorage{path}?page[size]=100"
+        url = f"{API}/draft_nodes/{node[6:]}/files/osfstorage{path}?page[size]=100"
     while url:
         j = _req("GET", url)
         for it in j.get("data", []):
