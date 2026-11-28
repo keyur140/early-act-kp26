@@ -91,3 +91,9 @@ issues:
     found_by: "Reading the scoring code while building the monthly GitHub routine, before any live issue exists."
     action: "Handled outside the frozen code: `tools/live_cycle.py score` (used by the monthly routine) gives the frozen score command only the prices of target months that have passed their vintage date. docs/LIVE_PROTOCOL.md says to use it instead of `score`. No forecast has been scored yet, so no result is affected. A test checks the cut-off. Will be built into the score command in the next version and recorded in docs/deviations.md."
     status: "handled by procedure (tools/live_cycle.py), before any live issue"
+  - id: 17
+    date: "2026-11-28"
+    problem: "The first Stage A (hidden years) run, runs/20261128T073435Z_confirmatory, was stopped part way by the computer it ran on: background jobs there end after 2 hours. It stopped while fitting the 6-month models for 2022. Nothing had been scored and no result was written; only the leakage audit (tables/leakage_audit.json) and the log exist."
+    found_by: "Watching the run: the process ended without its final lines."
+    action: "Started again unchanged (same code fingerprint, same data snapshot, same seed) as runs/20261128T093443Z_confirmatory, run so that it cannot be stopped by the 2-hour limit. The stopped folder is kept as it is and deposited with the results. No setting was changed and no result was seen before the restart."
+    status: "disclosed; the second run is the Stage A result"
