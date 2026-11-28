@@ -11,27 +11,29 @@ Run `20261128T120014Z_confirmatory` · run fingerprint `70ab362a47dbda9671c46ebd
 ---
 
 > **In easy words**
-> - We built a computer system that forecasts local food prices and warns when a price spike is coming. In this test it was scored in 81 countries (87 countries are in the data).
-> - Before looking, we wrote down and published exactly how it would be judged. Then the code unlocked the years from 2020 onward, which it had never seen, and judged itself.
+> - We built a computer system that forecasts local food prices a few months ahead and gives a chance that a price spike is coming. In this test it was scored in 81 countries (87 countries are in the data).
+> - **The price forecasts work; the red warnings mostly do not.** Of 73,144 real spikes, a red warning (spike chance of 50% or more) came before only 1,231 (1.7%), and 1,002 red warnings were false alarms.
+> - Before looking, we wrote down and published exactly how it would be judged (OSF, 2026-11-28 00:37 UTC). Then the code unlocked the years from 2020 onward, which it had never seen, and judged itself.
 > - Three months ahead, its error was 11.3% lower than simply assuming the price stays the same.
 > - Its 80% ranges held the real price 80.9% of the time (the honest answer is about 80%).
-> - Of 73,144 real spikes, a red warning (spike chance of 50% or more) came before 1,231 (1.7%). 1,002 red warnings were false alarms.
 > - Registered questions passed: H1a, H1b, H2, H3. Not passed: H4. Weak and failed results are reported in full.
 
 ## Abstract
 
 **Background.** Local food price spikes can push households into hunger long before a crisis is declared. Forecasts that are tested honestly, on years the builders could not see, are rare.
 **Methods.** We preregistered (https://doi.org/10.17605/OSF.IO/8EYXK) a ladder of eight forecasting models, from 'no change' to an ensemble with conformal calibration (primary model M7), for 28,187 monthly price series (4,759 markets, 87 countries; WFP prices, CHIRPS rainfall, conflict events). Models were refit every year on what was known at the time (rolling origin) and scored on target months from 2020-01 onward, which the code kept hidden until this single run. Five hypotheses (H1a to H4) were tested at 3 months ahead with Holm correction and resampling by country.
-**Results.** On 516,400 forecasts 3 months ahead, M7's weighted interval score was 11.3% lower than persistence; 80% interval coverage was 80.9% and 95% coverage 95.3%; spike AUC was 0.706. Supported: H1a, H1b, H2, H3; not supported: H4. At the registered trigger, warnings caught 1.7% of spikes with a false alarm ratio of 44.9%.
+**Results.** On 516,400 forecasts 3 months ahead, M7's weighted interval score was 11.3% lower than persistence; 80% interval coverage was 80.9% and 95% coverage 95.3%; spike AUC was 0.706. Supported: H1a, H1b, H2, H3; not supported: H4. At the registered trigger, warnings caught only 1.7% of spikes, with a false alarm ratio of 44.9%: as a spike alarm at this trigger the system is not yet useful, while its price forecasts are.
 **Conclusions.** On years it had never seen, the main model beat 'no change' at 3 months under the registered test. H4 was not supported. The live test in 2027 will check whether this holds on months that did not exist when the plan was registered.
 
 ## 1. What was registered and what was run
 
-- Plan: https://doi.org/10.17605/OSF.IO/8EYXK (registered 2026-11-28, plan draft v0.4). Hypotheses, models, horizons, spike rule, trigger (50%), seed (20261108) and the hidden-years lock were fixed before the run.
+- Plan: https://doi.org/10.17605/OSF.IO/8EYXK (plan draft v0.4). Hypotheses, models, horizons, spike rule, trigger (50%), seed (20261108), the hidden-years lock and the Stage A period (target months 2020-01 onward, plan section 2.2) were fixed before the run.
+- **Timing:** the plan became a public OSF registration at 2026-11-28 00:37:27 UTC. The first Stage A start was 6.95 hours later (2026-11-28 07:34:35 UTC); this run started 11.38 hours after registration (2026-11-28 12:00:14 UTC). No month from 2020 onward was read by any table, model or test before the registration (plan section 2.3).
 - Code fingerprint `ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059`: the same as the registered one. Config fingerprint `e4d74da75d873ff5ba66ce20ab12654cc89d9c07d749944f524b11da40ce71ea`.
 - Data: snapshot `data/raw/20261127T185811Z`, fingerprint `d299b091586bf6b94925b4a5fccaedb53af6097558d9f6a5e3ce69d27a038a63`, fetched before registration and never analysed before this run (matches the registered fingerprint). 1,375,487 price rows, 2005-01 to 2026-11; rainfall: CHIRPS v3.0 (5 km).
 - Future-data guard: passed at 3 cut-off points. Re-running one seeded block gave identical forecasts: True. Independent checks (frozen verifier): 7 of 7 passed.
 - Registered Stage A results folder `results/stageA/registered` (made by `tools/stageA_registered.py` from the run's forecast table, SHA-256 `b6f294e5df49d667a7c6e7516538aeb654161f263eb4c5ed7970da03f4c9a72b`): 22,145,912 forecast rows with target months 2020-01 to 2026-11 (rows whose real value is not yet known are not scored). Every row-level score in it (WIS, coverage, Brier) is one of the rows the frozen verifier recomputed.
+- Countries: Of the 87 countries in the data, 81 have scored 3-month forecasts for target months 2020-01 onward. The other 6 have none: Eritrea, Gabon, Georgia, Nicaragua have no price after 2020-01; Fiji (16 months of prices), Venezuela (34 months of prices) have fewer than the registered minimum of 36 months of prices.
 - Command: `python -m earlyact run --stage confirmatory --snapshot data/raw/20261127T185811Z --no-llm` (the plain-language explainer was not used, as registered).
 
 ## 2. Things that went wrong, and changes from the plan
@@ -41,7 +43,7 @@ All are logged in `ISSUES.md` and `docs/deviations.md`. None changed a model, a 
 - **Two earlier starts of this same run were stopped by the computer before anything was scored** (ISSUES #17: a 2-hour limit on background jobs; ISSUES #18: out of memory while joining the forecasts into one table). Each time the run was started again unchanged. Neither produced any score or result, and both folders are deposited as they are.
 - **The third start (this run) wrote every result in one uninterrupted pass, then ran out of memory in its own final self-check** (ISSUES #19, deviation #2). The frozen self-check was run on its own and passed, and the folder was sealed with the frozen integrity functions by `tools/finish_stopped_run.py` (see `FINISHED_SEPARATELY.md` in the run folder). No result was changed; the demo website of the run was not built. A full repeat on a computer with more memory is planned as a reproduction check.
 - ISSUES #15: three runs deleted and repeated during development (development years only) were named in plan v0.4 before registration.
-- **The frozen pipeline tested the hypotheses on every test month from 2012, but the plan defines Stage A as target months from 2020-01 only** (ISSUES #20, deviation #3). The registered tests in this paper are the frozen test functions, with the same settings and seed, applied by `tools/stageA_registered.py` to this run's own sealed forecasts with target months 2020-01 to 2026-11 (22,145,912 forecast rows, all models and horizons). Nothing was refit. The run's all-years results were read before this was found; they are shown in section 3.2, labelled as not the registered test.
+- **The frozen pipeline tested the hypotheses on every test month from 2012, but the plan defines Stage A as target months from 2020-01 only** (ISSUES #20, deviation #3). The registered tests in this paper are the frozen test functions, with the same settings and seed, applied by `tools/stageA_registered.py` to this run's own sealed forecasts with target months 2020-01 to 2026-11 (22,145,912 forecast rows, all models and horizons). Nothing was refit. The run's all-years results were read before this was found; they are shown in section 3.2, labelled as not the registered test. The 2020-01 boundary was not chosen after seeing them: it is written in the registered plan (section 2.2) and in the code's own lock setting (`periods.lock_start`).
 - ISSUES #16: the frozen `score` command does not itself wait for the vintage date; this only affects the live stage and is handled there by procedure.
 - Deviation #1: OSF no longer creates projects, so each live issue is its own OSF registration.
 
@@ -49,22 +51,22 @@ All are logged in `ISSUES.md` and `docs/deviations.md`. None changed a model, a 
 
 | Question | Plain question | Forecasts (countries) | Effect | p | p (Holm) | Verdict | Equal-weight check |
 |---|---|---|---|---|---|---|---|
-| H1a | Main model's ranges more accurate than 'no change' (M0) | 516,400 (81) | -11.3% (95% CI -13.6% to -9.1%) | < 0.001 | 0.002 | **supported** | -10.2%; better in 79 of 81 (agrees) |
-| H1b | Main model's ranges more accurate than 'same as last year' (M1) | 516,400 (81) | -31.8% (95% CI -35.2% to -28.1%) | < 0.001 | 0.002 | **supported** | -27.8%; better in 80 of 81 (agrees) |
-| H2 | Main model's spike chances better than each series' own past spike rate | 516,400 (81) | -9.3% (95% CI -11.1% to -7.7%) | < 0.001 | 0.002 | **supported** | -7.7%; better in 70 of 81 (agrees) |
-| H3 | Main model's 80% ranges hold the real value 75% to 85% of the time | 516,400 (81) | coverage 80.9% (90% CI 79.7% to 82.0%; allowed 75% to 85%) | < 0.001 | 0.002 | **supported** | 81.1%; 56 of 81 countries inside 75% to 85% (agrees) |
+| H1a | Main model's ranges more accurate than 'no change' (M0) | 516,400 (81) | -11.3% (95% CI -13.6% to -9.1%) | 0.0005 | 0.0025 | **supported** | -10.2%; better in 79 of 81 (agrees) |
+| H1b | Main model's ranges more accurate than 'same as last year' (M1) | 516,400 (81) | -31.8% (95% CI -35.2% to -28.1%) | 0.0005 | 0.0025 | **supported** | -27.8%; better in 80 of 81 (agrees) |
+| H2 | Main model's spike chances better than each series' own past spike rate | 516,400 (81) | -9.3% (95% CI -11.1% to -7.7%) | 0.0005 | 0.0025 | **supported** | -7.7%; better in 70 of 81 (agrees) |
+| H3 | Main model's 80% ranges hold the real value 75% to 85% of the time | 516,400 (81) | coverage 80.9% (90% CI 79.7% to 82.0%; allowed 75% to 85%) | 0.0005 | 0.0025 | **supported** | 81.1%; 56 of 81 countries inside 75% to 85% (agrees) |
 | H4 | Satellite rainfall makes the boosted trees more accurate | 516,400 (81) | -0.1% (95% CI -0.2% to +0.1%) | 0.131 | 0.131 | **not supported** | +0.0%; better in 42 of 81 (agrees) |
 
-Effect: relative change in mean error (WIS for H1a, H1b, H4; Brier score for H2) against the comparison; negative means less error. For H3 it is the coverage itself. p: resampling by country; Holm: corrected for the five questions. Equal-weight check: every country counts the same.
+Effect: relative change in mean error (WIS for H1a, H1b, H4; Brier score for H2) against the comparison; negative means less error. For H3 it is the coverage itself. p: resampling by country (2,000 resamples, so the smallest possible p is 1/2,001 = 0.0005); Holm: corrected for the five questions (smallest possible 0.0025). Equal-weight check: every country counts the same.
 
 ### 3.1 Registered focus check: IND only
 
 | Question | Plain question | Forecasts (markets) | Effect | p | p (Holm) | Verdict | Equal-weight check |
 |---|---|---|---|---|---|---|---|
-| H1a | Main model's ranges more accurate than 'no change' (M0) | 9,587 (60) | -13.7% (95% CI -15.4% to -12.1%) | < 0.001 | 0.002 | **supported** | -14.2%; better in 60 of 60 (not applicable (one country)) |
-| H1b | Main model's ranges more accurate than 'same as last year' (M1) | 9,587 (60) | -34.5% (95% CI -37.6% to -31.6%) | < 0.001 | 0.002 | **supported** | -34.2%; better in 60 of 60 (not applicable (one country)) |
-| H2 | Main model's spike chances better than each series' own past spike rate | 9,587 (60) | -3.9% (95% CI -5.3% to -2.3%) | < 0.001 | 0.002 | **supported** | -4.2%; better in 42 of 60 (not applicable (one country)) |
-| H3 | Main model's 80% ranges hold the real value 75% to 85% of the time | 9,587 (60) | coverage 77.1% (90% CI 76.1% to 78.3%; allowed 75% to 85%) | 0.002 | 0.004 | **supported** | 78.4%; 35 of 60 markets inside 75% to 85% (not applicable (one country)) |
+| H1a | Main model's ranges more accurate than 'no change' (M0) | 9,587 (60) | -13.7% (95% CI -15.4% to -12.1%) | 0.0005 | 0.0025 | **supported** | -14.2%; better in 60 of 60 (not applicable (one country)) |
+| H1b | Main model's ranges more accurate than 'same as last year' (M1) | 9,587 (60) | -34.5% (95% CI -37.6% to -31.6%) | 0.0005 | 0.0025 | **supported** | -34.2%; better in 60 of 60 (not applicable (one country)) |
+| H2 | Main model's spike chances better than each series' own past spike rate | 9,587 (60) | -3.9% (95% CI -5.3% to -2.3%) | 0.0005 | 0.0025 | **supported** | -4.2%; better in 42 of 60 (not applicable (one country)) |
+| H3 | Main model's 80% ranges hold the real value 75% to 85% of the time | 9,587 (60) | coverage 77.1% (90% CI 76.1% to 78.3%; allowed 75% to 85%) | 0.0020 | 0.0040 | **supported** | 78.4%; 35 of 60 markets inside 75% to 85% (not applicable (one country)) |
 | H4 | Satellite rainfall makes the boosted trees more accurate | 9,587 (60) | +1.0% (95% CI +0.8% to +1.2%) | 1.000 | 1.000 | **not supported** | +1.0%; better in 6 of 60 (not applicable (one country)) |
 
 ### 3.2 For comparison only: the run's own all-years test (not the registered test)
@@ -73,10 +75,10 @@ The frozen pipeline's table `tables/hypotheses.csv`, which scores every test mon
 
 | Question | Plain question | Forecasts (countries) | Effect | p | p (Holm) | Verdict | Equal-weight check |
 |---|---|---|---|---|---|---|---|
-| H1a | Main model's ranges more accurate than 'no change' (M0) | 758,716 (83) | -11.4% (95% CI -13.2% to -9.7%) | < 0.001 | 0.002 | **supported** | -10.9%; better in 82 of 83 (agrees) |
-| H1b | Main model's ranges more accurate than 'same as last year' (M1) | 758,716 (83) | -31.4% (95% CI -34.3% to -28.4%) | < 0.001 | 0.002 | **supported** | -30.3%; better in 83 of 83 (agrees) |
-| H2 | Main model's spike chances better than each series' own past spike rate | 758,716 (83) | -8.9% (95% CI -10.4% to -7.5%) | < 0.001 | 0.002 | **supported** | -8.3%; better in 74 of 83 (agrees) |
-| H3 | Main model's 80% ranges hold the real value 75% to 85% of the time | 758,716 (83) | coverage 80.5% (90% CI 79.6% to 81.3%; allowed 75% to 85%) | < 0.001 | 0.002 | **supported** | 81.1%; 59 of 83 countries inside 75% to 85% (agrees) |
+| H1a | Main model's ranges more accurate than 'no change' (M0) | 758,716 (83) | -11.4% (95% CI -13.2% to -9.7%) | 0.0005 | 0.0025 | **supported** | -10.9%; better in 82 of 83 (agrees) |
+| H1b | Main model's ranges more accurate than 'same as last year' (M1) | 758,716 (83) | -31.4% (95% CI -34.3% to -28.4%) | 0.0005 | 0.0025 | **supported** | -30.3%; better in 83 of 83 (agrees) |
+| H2 | Main model's spike chances better than each series' own past spike rate | 758,716 (83) | -8.9% (95% CI -10.4% to -7.5%) | 0.0005 | 0.0025 | **supported** | -8.3%; better in 74 of 83 (agrees) |
+| H3 | Main model's 80% ranges hold the real value 75% to 85% of the time | 758,716 (83) | coverage 80.5% (90% CI 79.6% to 81.3%; allowed 75% to 85%) | 0.0005 | 0.0025 | **supported** | 81.1%; 59 of 83 countries inside 75% to 85% (agrees) |
 | H4 | Satellite rainfall makes the boosted trees more accurate | 758,716 (83) | -0.1% (95% CI -0.2% to +0.0%) | 0.050 | 0.050 | **supported** | -0.0%; better in 47 of 83 (DISAGREES (see report)) |
 
 ## 4. Other registered results
@@ -119,6 +121,9 @@ Ranking the markets most at risk each month (NDCG): main model 0.577 vs random o
 
 - The verdicts are: H1a supported; H1b supported; H2 supported; H3 supported; H4 not supported.
 - The registered rules decide what counts; numbers that look good but were not registered are not claims.
+- The registered test is not the friendlier one: H4 is supported in the all-years table (Holm p = 0.050) but not supported in the registered test (Holm p = 0.131). The registered verdict is the one claimed.
+- The 80% ranges are honest overall (80.9%), but not everywhere: they were inside 75% to 85% in 56 of 81 countries (Appendix A.3).
+- In India, H2 passed but the gain is modest (-3.9% Brier score; better in 42 of 60 markets).
 - The red warnings are weak: 98.3% of spikes came without a red warning. This is reported as it is and is not a reason to change the trigger, which stays fixed for the live stage.
 - H4 did not pass, so it is not claimed.
 
@@ -239,17 +244,17 @@ Total: 87 countries, 4,759 markets, 28,187 series, 1,375,487 price rows. Countri
 
 ### A.2 Error against 'no change' by country and forecast distance (main model)
 
-Positive = less error than 'no change'. In brackets: 95% interval from resampling markets within the country. 'Useful up to' is the longest distance whose whole interval is above zero.
+Positive = less error than 'no change'. In brackets: 95% interval from resampling markets within the country. 'Useful up to' is the longest distance whose whole interval is above zero. A country with one market has no interval (there is nothing to resample), so it is not judged. 'Too few': fewer than 30 paired forecasts.
 
 | Country | 1 month | 2 months | 3 months | 6 months | 12 months | Useful up to |
 |---|---|---|---|---|---|---|
 | Afghanistan | +4.9% (+3.9% to +6.0%) | +2.8% (+2.0% to +3.7%) | +2.0% (+1.1% to +2.9%) | -0.7% (-1.8% to +0.5%) | -7.1% (-8.8% to -5.4%) | 3 months |
 | Algeria | +14.5% (+12.7% to +16.2%) | +13.5% (+10.8% to +15.9%) | +12.9% (+10.2% to +14.9%) | +10.8% (+8.0% to +12.6%) | +5.1% (+3.4% to +6.6%) | 12 months |
-| Angola | +18.5% (+18.5% to +18.5%) | +26.4% (+26.4% to +26.4%) | +27.0% (+27.0% to +27.0%) | +35.0% (+35.0% to +35.0%) | +41.3% (+41.3% to +41.3%) | 12 months |
-| Argentina | +7.7% (+7.7% to +7.7%) | +12.1% (+12.1% to +12.1%) | +14.9% (+14.9% to +14.9%) | +21.1% (+21.1% to +21.1%) | +18.2% (+18.2% to +18.2%) | 12 months |
+| Angola | +18.5% (one market: no interval) | +26.4% (one market: no interval) | +27.0% (one market: no interval) | +35.0% (one market: no interval) | +41.3% (one market: no interval) | not judged (one market) |
+| Argentina | +7.7% (one market: no interval) | +12.1% (one market: no interval) | +14.9% (one market: no interval) | +21.1% (one market: no interval) | +18.2% (one market: no interval) | not judged (one market) |
 | Armenia | +17.3% (+13.8% to +20.7%) | +20.6% (+18.4% to +22.5%) | +20.7% (+18.5% to +22.5%) | +14.0% (+12.5% to +15.6%) | +4.7% (+2.8% to +6.6%) | 12 months |
 | Bangladesh | +11.2% (+8.5% to +13.6%) | +7.3% (+4.9% to +10.0%) | +4.9% (+2.8% to +7.3%) | -1.7% (-3.5% to +0.1%) | -6.7% (-10.2% to -3.2%) | 3 months |
-| Belarus | +19.7% (+19.7% to +19.7%) | +27.9% (+27.9% to +27.9%) | +27.0% (+27.0% to +27.0%) | +15.0% (+15.0% to +15.0%) | -11.0% (-11.0% to -11.0%) | 6 months |
+| Belarus | +19.7% (one market: no interval) | +27.9% (one market: no interval) | +27.0% (one market: no interval) | +15.0% (one market: no interval) | -11.0% (one market: no interval) | not judged (one market) |
 | Benin | +11.4% (+10.3% to +12.6%) | +10.5% (+9.2% to +11.7%) | +9.8% (+8.4% to +11.3%) | +6.5% (+5.1% to +8.1%) | -0.6% (-2.0% to +0.8%) | 6 months |
 | Bolivia | +13.5% (+10.3% to +17.0%) | +8.7% (+6.1% to +11.8%) | +8.9% (+6.2% to +11.6%) | +7.7% (+3.8% to +12.0%) | +11.5% (+8.2% to +14.6%) | 12 months |
 | Burkina Faso | +9.7% (+8.9% to +10.5%) | +11.8% (+10.8% to +12.8%) | +13.0% (+11.9% to +14.2%) | +10.2% (+9.2% to +11.3%) | +8.1% (+6.5% to +9.6%) | 12 months |
@@ -263,10 +268,10 @@ Positive = less error than 'no change'. In brackets: 95% interval from resamplin
 | Congo, The Democratic Republic of the | +7.5% (+5.7% to +9.2%) | +3.8% (+1.5% to +6.0%) | +4.1% (+1.7% to +6.4%) | +8.2% (+5.4% to +10.7%) | +9.7% (+5.9% to +12.6%) | 12 months |
 | Côte d'Ivoire | +9.9% (+5.9% to +13.7%) | +11.4% (+5.9% to +16.5%) | +13.7% (+9.5% to +17.7%) | +13.0% (+9.9% to +15.8%) | +8.2% (+5.0% to +10.2%) | 12 months |
 | Djibouti | +17.2% (+11.9% to +24.3%) | +14.2% (+9.8% to +20.4%) | +11.2% (+7.4% to +16.9%) | +8.6% (+7.3% to +10.1%) | +6.2% (+4.2% to +7.9%) | 12 months |
-| Dominican Republic | +23.7% (+23.7% to +23.7%) | +21.1% (+21.1% to +21.1%) | +20.9% (+20.9% to +20.9%) | +13.9% (+13.9% to +13.9%) | +6.3% (+6.3% to +6.3%) | 12 months |
-| Ecuador | +45.9% (+43.1% to +49.9%) | +33.8% (+31.4% to +37.3%) | +23.4% (+21.7% to +26.0%) | n/a | n/a | 3 months |
-| Egypt | +20.1% (+20.1% to +20.1%) | +13.4% (+13.4% to +13.4%) | +6.1% (+6.1% to +6.1%) | -17.8% (-17.8% to -17.8%) | -45.1% (-45.1% to -45.1%) | 3 months |
-| El Salvador | +12.3% (+12.3% to +12.3%) | +6.7% (+6.7% to +6.7%) | +4.7% (+4.7% to +4.7%) | +6.4% (+6.4% to +6.4%) | +11.6% (+11.6% to +11.6%) | 12 months |
+| Dominican Republic | +23.7% (one market: no interval) | +21.1% (one market: no interval) | +20.9% (one market: no interval) | +13.9% (one market: no interval) | +6.3% (one market: no interval) | not judged (one market) |
+| Ecuador | +45.9% (+43.1% to +49.9%) | +33.8% (+31.4% to +37.3%) | +23.4% (+21.7% to +26.0%) | too few | too few | 3 months |
+| Egypt | +20.1% (one market: no interval) | +13.4% (one market: no interval) | +6.1% (one market: no interval) | -17.8% (one market: no interval) | -45.1% (one market: no interval) | not judged (one market) |
+| El Salvador | +12.3% (one market: no interval) | +6.7% (one market: no interval) | +4.7% (one market: no interval) | +6.4% (one market: no interval) | +11.6% (one market: no interval) | not judged (one market) |
 | Eswatini | +13.9% (+11.0% to +16.5%) | +13.5% (+8.9% to +17.3%) | +13.0% (+10.0% to +15.6%) | +12.3% (+9.8% to +14.3%) | +12.5% (+8.3% to +15.7%) | 12 months |
 | Ethiopia | +10.7% (+8.8% to +12.8%) | +8.5% (+7.0% to +10.2%) | +7.7% (+6.4% to +9.2%) | +7.6% (+6.0% to +9.3%) | +9.0% (+5.6% to +12.2%) | 12 months |
 | Gambia | +27.1% (+25.9% to +28.4%) | +17.9% (+16.9% to +18.9%) | +12.7% (+11.8% to +13.6%) | +5.6% (+4.0% to +6.9%) | +6.7% (+4.8% to +8.1%) | 12 months |
@@ -276,7 +281,7 @@ Positive = less error than 'no change'. In brackets: 95% interval from resamplin
 | Haiti | +8.5% (+7.4% to +9.8%) | +8.5% (+6.7% to +10.4%) | +7.5% (+5.3% to +9.9%) | +5.3% (+3.1% to +7.8%) | +12.0% (+10.7% to +13.3%) | 12 months |
 | India | +8.3% (+7.1% to +9.6%) | +11.0% (+9.8% to +12.3%) | +13.7% (+12.2% to +15.2%) | +18.0% (+16.7% to +19.4%) | +15.1% (+13.7% to +16.4%) | 12 months |
 | Indonesia | +12.4% (+11.7% to +13.0%) | +12.0% (+11.3% to +12.7%) | +13.8% (+12.9% to +14.6%) | +20.7% (+19.7% to +21.6%) | +34.7% (+33.6% to +35.8%) | 12 months |
-| Iran | +7.9% (+7.9% to +7.9%) | +9.5% (+9.5% to +9.5%) | +13.4% (+13.4% to +13.4%) | +22.0% (+22.0% to +22.0%) | +25.8% (+25.8% to +25.8%) | 12 months |
+| Iran | +7.9% (one market: no interval) | +9.5% (one market: no interval) | +13.4% (one market: no interval) | +22.0% (one market: no interval) | +25.8% (one market: no interval) | not judged (one market) |
 | Iraq | +21.2% (+17.8% to +25.0%) | +16.7% (+14.6% to +19.0%) | +14.8% (+13.0% to +16.6%) | +7.7% (+6.0% to +9.4%) | +5.3% (+3.0% to +7.4%) | 12 months |
 | Jordan | +21.8% (+20.1% to +23.7%) | +19.4% (+18.1% to +20.9%) | +17.4% (+16.4% to +18.4%) | +11.3% (+10.3% to +12.6%) | -4.5% (-8.1% to -1.3%) | 6 months |
 | Kazakhstan | +20.2% (+13.2% to +25.0%) | +25.8% (+17.4% to +33.3%) | +26.1% (+20.9% to +31.6%) | +28.4% (+22.1% to +32.8%) | +7.9% (+2.9% to +13.9%) | 12 months |
@@ -291,8 +296,8 @@ Positive = less error than 'no change'. In brackets: 95% interval from resamplin
 | Malawi | +12.0% (+10.8% to +13.3%) | +14.0% (+12.7% to +15.2%) | +16.1% (+14.8% to +17.3%) | +12.4% (+10.9% to +13.9%) | +0.7% (-1.0% to +2.4%) | 6 months |
 | Mali | +13.0% (+12.1% to +14.0%) | +11.0% (+10.2% to +11.7%) | +11.6% (+10.9% to +12.3%) | +9.0% (+8.1% to +10.0%) | +6.7% (+5.4% to +8.1%) | 12 months |
 | Mauritania | +14.5% (+12.3% to +16.7%) | +12.7% (+10.9% to +14.4%) | +12.9% (+11.0% to +14.8%) | +12.3% (+9.5% to +14.0%) | +10.2% (+5.1% to +14.9%) | 12 months |
-| Mexico | +22.4% (+22.4% to +22.4%) | +15.1% (+15.1% to +15.1%) | +14.1% (+14.1% to +14.1%) | +13.2% (+13.2% to +13.2%) | +12.3% (+12.3% to +12.3%) | 12 months |
-| Moldova | +25.0% (+25.0% to +25.0%) | +23.5% (+23.5% to +23.5%) | +22.9% (+22.9% to +22.9%) | +11.2% (+11.2% to +11.2%) | -20.7% (-20.7% to -20.7%) | 6 months |
+| Mexico | +22.4% (one market: no interval) | +15.1% (one market: no interval) | +14.1% (one market: no interval) | +13.2% (one market: no interval) | +12.3% (one market: no interval) | not judged (one market) |
+| Moldova | +25.0% (one market: no interval) | +23.5% (one market: no interval) | +22.9% (one market: no interval) | +11.2% (one market: no interval) | -20.7% (one market: no interval) | not judged (one market) |
 | Mongolia | +24.3% (+15.6% to +32.0%) | +24.7% (+13.1% to +33.0%) | +24.1% (+16.3% to +29.8%) | +17.9% (+13.1% to +21.2%) | +7.6% (+0.8% to +13.4%) | 12 months |
 | Mozambique | +14.6% (+12.9% to +16.7%) | +12.9% (+11.3% to +14.3%) | +13.9% (+12.0% to +15.7%) | +12.8% (+10.5% to +14.5%) | +3.2% (+0.9% to +5.1%) | 12 months |
 | Myanmar | +9.0% (+7.2% to +10.9%) | +8.0% (+6.4% to +9.7%) | +8.9% (+7.5% to +10.3%) | +10.5% (+8.4% to +12.3%) | +10.1% (+6.4% to +13.1%) | 12 months |
@@ -302,15 +307,15 @@ Positive = less error than 'no change'. In brackets: 95% interval from resamplin
 | Nigeria | +12.7% (+11.3% to +14.0%) | +11.2% (+9.4% to +13.0%) | +10.7% (+8.3% to +12.7%) | +9.8% (+7.6% to +11.8%) | +13.1% (+10.6% to +15.2%) | 12 months |
 | Pakistan | +8.9% (+7.4% to +10.2%) | +8.3% (+7.4% to +9.3%) | +9.3% (+7.9% to +10.7%) | +11.7% (+9.7% to +13.6%) | +15.8% (+13.9% to +18.0%) | 12 months |
 | Palestine, State of | +5.1% (+3.0% to +10.4%) | +7.1% (+5.3% to +11.5%) | +9.5% (+7.3% to +13.7%) | +10.8% (+4.2% to +12.9%) | +14.9% (-14.3% to +28.3%) | 6 months |
-| Panama | +60.8% (+60.8% to +60.8%) | +48.7% (+48.7% to +48.7%) | +42.1% (+42.1% to +42.1%) | +24.7% (+24.7% to +24.7%) | +6.8% (+6.8% to +6.8%) | 12 months |
-| Peru | +21.3% (+21.3% to +21.3%) | +16.2% (+16.2% to +16.2%) | +11.8% (+11.8% to +11.8%) | +8.1% (+8.1% to +8.1%) | +9.8% (+9.8% to +9.8%) | 12 months |
+| Panama | +60.8% (one market: no interval) | +48.7% (one market: no interval) | +42.1% (one market: no interval) | +24.7% (one market: no interval) | +6.8% (one market: no interval) | not judged (one market) |
+| Peru | +21.3% (one market: no interval) | +16.2% (one market: no interval) | +11.8% (one market: no interval) | +8.1% (one market: no interval) | +9.8% (one market: no interval) | not judged (one market) |
 | Philippines | +6.7% (+6.0% to +7.4%) | +9.6% (+8.8% to +10.3%) | +12.6% (+11.6% to +13.6%) | +12.8% (+11.5% to +14.1%) | +14.0% (+12.6% to +15.3%) | 12 months |
 | Rwanda | +9.3% (+8.4% to +10.2%) | +9.9% (+9.0% to +10.7%) | +11.3% (+10.2% to +12.3%) | +10.4% (+9.4% to +11.4%) | +11.3% (+10.0% to +12.3%) | 12 months |
 | Senegal | +10.6% (+9.6% to +11.4%) | +8.6% (+7.8% to +9.4%) | +8.8% (+7.7% to +9.7%) | +6.7% (+4.9% to +8.2%) | -2.2% (-3.5% to -0.8%) | 6 months |
 | Sierra Leone | +11.6% (+9.4% to +14.1%) | +9.3% (+7.4% to +11.2%) | +8.9% (+7.7% to +10.2%) | +7.1% (+6.1% to +8.2%) | +4.5% (+3.5% to +5.6%) | 12 months |
 | Somalia | +15.0% (+9.3% to +20.4%) | +10.6% (+4.1% to +16.7%) | +10.0% (+2.1% to +17.0%) | +9.9% (+4.7% to +15.3%) | +12.9% (+3.6% to +22.4%) | 12 months |
 | South Sudan | +9.4% (+8.6% to +10.2%) | +10.0% (+8.5% to +11.4%) | +10.3% (+8.9% to +11.8%) | +14.2% (+12.6% to +15.3%) | +18.5% (+16.9% to +20.0%) | 12 months |
-| Sri Lanka | +19.6% (+19.6% to +19.6%) | +17.4% (+17.4% to +17.4%) | +18.2% (+18.2% to +18.2%) | +10.7% (+10.7% to +10.7%) | +10.5% (+10.5% to +10.5%) | 12 months |
+| Sri Lanka | +19.6% (one market: no interval) | +17.4% (one market: no interval) | +18.2% (one market: no interval) | +10.7% (one market: no interval) | +10.5% (one market: no interval) | not judged (one market) |
 | Sudan | +5.9% (+2.0% to +8.5%) | +8.3% (+3.0% to +12.0%) | +12.4% (+7.5% to +16.8%) | +17.1% (+13.5% to +21.1%) | +20.9% (+16.0% to +24.4%) | 12 months |
 | Syria | +5.5% (+4.7% to +6.4%) | +2.3% (+1.7% to +3.0%) | -0.6% (-1.2% to +0.1%) | -5.2% (-6.4% to -4.1%) | -2.0% (-3.1% to -1.0%) | 2 months |
 | Tajikistan | +12.8% (+10.6% to +14.7%) | +11.5% (+10.4% to +12.5%) | +10.7% (+9.4% to +11.7%) | +5.2% (+3.4% to +6.5%) | -5.4% (-8.0% to -3.3%) | 6 months |

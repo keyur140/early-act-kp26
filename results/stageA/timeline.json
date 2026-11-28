@@ -1,0 +1,29 @@
+{
+ "osf_registration": "https://osf.io/8eyxk/",
+ "registered_utc": "2026-11-28T00:37:27+00:00",
+ "public": true,
+ "withdrawn": false,
+ "stage_a_starts": [
+  {
+   "run": "20261128T073435Z_confirmatory",
+   "started_utc": "2026-11-28T07:34:35+00:00",
+   "first_log_line_utc": "2026-11-28 07:35:02",
+   "sealed": false,
+   "hours_after_registration": 6.95
+  },
+  {
+   "run": "20261128T093443Z_confirmatory",
+   "started_utc": "2026-11-28T09:34:43+00:00",
+   "first_log_line_utc": "2026-11-28 09:35:07",
+   "sealed": false,
+   "hours_after_registration": 8.95
+  },
+  {
+   "run": "20261128T120014Z_confirmatory",
+   "started_utc": "2026-11-28T12:00:14+00:00",
+   "first_log_line_utc": "2026-11-28 12:00:38",
+   "sealed": true,
+   "hours_after_registration": 11.38
+  }
+ ]
+}

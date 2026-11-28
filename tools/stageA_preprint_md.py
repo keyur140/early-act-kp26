@@ -53,7 +53,7 @@ def pct(x, d=1, sign=False) -> str:
 
 def p_txt(p) -> str:
     v = num(p)
-    return "n/a" if not math.isfinite(v) else ("< 0.001" if v < 0.001 else f"{v:.3f}")
+    return "n/a" if not math.isfinite(v) else (f"{v:.4f}" if v < 0.01 else f"{v:.3f}")
 
 
 def interval(s) -> list[float] | None:
@@ -130,15 +130,18 @@ def appendix(S: dict, T: Path, details: str | None, ph: int, pm: str) -> list[st
           "Countries with too little history are in the data but have no scored forecast in the hidden years.", "",
           "### A.2 Error against 'no change' by country and forecast distance (main model)", "",
           "Positive = less error than 'no change'. In brackets: 95% interval from resampling markets within the country. "
-          "'Useful up to' is the longest distance whose whole interval is above zero.", "",
+          "'Useful up to' is the longest distance whose whole interval is above zero. A country with one market has no interval "
+          "(there is nothing to resample), so it is not judged. 'Too few': fewer than 30 paired forecasts.", "",
           "| Country | " + " | ".join(f"{h} month{'s' if h > 1 else ''}" for h in hs) + " | Useful up to |",
           "|---|" + "---|" * len(hs) + "---|"]
     for c in sorted(SKC["group"].unique(), key=cname):
         g = SKC[SKC["group"] == c].set_index("h")
-        cells = [f"{pct(g.loc[h, 'skill'], sign=True)} ({pct(g.loc[h, 'lo95'], sign=True)} to {pct(g.loc[h, 'hi95'], sign=True)})"
-                 if h in g.index else "n/a" for h in hs]
+        one = bool(len(g)) and int(g["clusters"].max()) < 2
+        cells = [(f"{pct(g.loc[h, 'skill'], sign=True)} (one market: no interval)" if int(g.loc[h, 'clusters']) < 2 else
+                  f"{pct(g.loc[h, 'skill'], sign=True)} ({pct(g.loc[h, 'lo95'], sign=True)} to {pct(g.loc[h, 'hi95'], sign=True)})")
+                 if h in g.index else "too few" for h in hs]
         u = useful.get(c)
-        L.append(f"| {cname(c)} | " + " | ".join(cells) + f" | {f'{u} months' if u else 'none'} |")
+        L.append(f"| {cname(c)} | " + " | ".join(cells) + " | " + ("not judged (one market)" if one else (f'{u} months' if u else 'none')) + " |")
     better = SKC[(SKC["h"] == ph)]
     L += ["", f"At {ph} months the main model had less error than 'no change' in {int((better['skill'] > 0).sum())} of "
           f"{len(better)} countries; the whole 95% interval was above zero in {int((better['lo95'] > 0).sum())}.", ""]
@@ -195,6 +198,7 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "docs" / "STAGE_A_PREPRINT.md"))
     ap.add_argument("--draft-from-practice", action="store_true")
     ap.add_argument("--registered", help="output folder of tools/stageA_registered.py (the registered Stage A period)")
+    ap.add_argument("--timeline", help="results/stageA/timeline.json from tools/stageA_timeline.py")
     ap.add_argument("--details", help="country_details.csv from tools/stageA_country_tables.py (adds the full appendix)")
     a = ap.parse_args()
     run = Path(a.run)
@@ -225,6 +229,41 @@ def main() -> None:
     sk = SK[SK["group"] == "all"].set_index("h")
     lad = LAD[LAD["h"] == ph].set_index("model")
 
+    TL = json.loads(Path(a.timeline).read_text()) if a.timeline else {}
+    CE = json.loads((run / "config_effective.json").read_text()) if (run / "config_effective.json").exists() else {}
+    B_RES = int(CE.get("evaluation", {}).get("bootstrap_resamples", 2000))
+    this_start = next((r for r in TL.get("stage_a_starts", []) if r["run"] == run.name), None)
+    nC = int(H["n_clusters"].iloc[0])
+    lock_m = RS.get("lock_start") or "2020-01"
+    minh = int(CE.get("unit", {}).get("min_history_months", 36))
+    det_all = pd.read_csv(a.details) if a.details else None
+    scored = set(det_all[det_all["h"] == ph]["iso3"]) if det_all is not None else set()
+    bc = {r["iso3"]: r for r in D["by_country"]}
+    unscored = sorted(set(bc) - scored) if det_all is not None else []
+    gone = [c for c in unscored if bc[c]["last"][:7] < lock_m]
+    def span(c):
+        f, l = bc[c]["first"][:7], bc[c]["last"][:7]
+        return (int(l[:4]) - int(f[:4])) * 12 + int(l[5:7]) - int(f[5:7]) + 1
+    short = [c for c in unscored if c not in gone and span(c) < minh]
+    other = [c for c in unscored if c not in gone and c not in short]
+    drop_txt = ""
+    if det_all is not None:
+        drop_txt = (f"Of the {D['countries']} countries in the data, {len(scored)} have scored {ph}-month forecasts for target months "
+                    f"{lock_m} onward. The other {len(unscored)} have none: "
+                    + "; ".join(x for x in [
+                        f"{', '.join(cname(c) for c in gone)} have no price after {lock_m}" if gone else "",
+                        f"{', '.join(cname(c) + ' (' + str(span(c)) + ' months of prices)' for c in short)} have fewer than the "
+                        f"registered minimum of {minh} months of prices" if short else "",
+                        f"{', '.join(cname(c) for c in other)} have no series that qualifies for another registered reason" if other else ""] if x)
+                    + ".")
+    HA = pd.read_csv(run / "tables" / "hypotheses.csv") if RS else None
+    va = dict(zip(HA["id"], HA["verdict"])) if HA is not None else {}
+    pa = dict(zip(HA["id"], HA["p_holm"])) if HA is not None else {}
+    ph_reg = dict(zip(H["id"], H["p_holm"]))
+    flips = [k for k in v if va and va.get(k) != v[k]]
+    h3 = H[H["id"] == "H3"].iloc[0] if (H["id"] == "H3").any() else None
+    f2 = F[F["id"] == "H2"].iloc[0] if F is not None and (F["id"] == "H2").any() else None
+
     L = [f"# EARLY-ACT KP26, Stage A: a preregistered test of food price spike forecasts on hidden years{tag}", "",
          "**KEYUR SHAILESHKUMAR PATEL** · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)  ",
          "1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; "
@@ -236,13 +275,15 @@ def main() -> None:
          "*Preprint of the first registered test (Stage A, hidden past years). Not peer reviewed. The second "
          "registered test (12 live monthly issues, 2027) is reported separately when it ends.*", "", "---", "",
          "> **In easy words**",
-         f"> - We built a computer system that forecasts local food prices and warns when a price spike is coming. In this test it was scored in "
-         f"{int(H['n_clusters'].iloc[0])} countries ({D['countries']} countries are in the data).",
-         "> - Before looking, we wrote down and published exactly how it would be judged. Then the code unlocked the years from 2020 onward, which it had never seen, and judged itself.",
+         f"> - We built a computer system that forecasts local food prices a few months ahead and gives a chance that a price spike is coming. "
+         f"In this test it was scored in {nC} countries ({D['countries']} countries are in the data).",
+         f"> - **The price forecasts work; the red warnings mostly do not.** Of {int(W['hits_plus_misses']):,} real spikes, a red warning "
+         f"(spike chance of {pct(W['trigger_probability'], 0)} or more) came before only {int(W['hits']):,} ({pct(W['hit_rate'])}), and "
+         f"{int(W['false_alarms']):,} red warnings were false alarms.",
+         f"> - Before looking, we wrote down and published exactly how it would be judged{(' (OSF, ' + TL['registered_utc'][:16].replace('T', ' ') + ' UTC)') if TL else ''}. "
+         f"Then the code unlocked the years from {lock_m[:4]} onward, which it had never seen, and judged itself.",
          f"> - Three months ahead, its error was {pct(abs(hd['wis_skill']))} {'lower' if hd['wis_skill'] > 0 else 'higher'} than simply assuming the price stays the same.",
          f"> - Its 80% ranges held the real price {pct(hd['cov80'])} of the time (the honest answer is about 80%).",
-         f"> - Of {int(W['hits_plus_misses']):,} real spikes, a red warning (spike chance of {pct(W['trigger_probability'], 0)} or more) came before {int(W['hits']):,} "
-         f"({pct(W['hit_rate'])}). {int(W['false_alarms']):,} red warnings were false alarms.",
          f"> - Registered questions passed: {', '.join(yes) or 'none'}. Not passed: {', '.join(no) or 'none'}. Weak and failed results are reported in full.",
          "", "## Abstract", "",
          f"**Background.** Local food price spikes can push households into hunger long before a crisis is declared. "
@@ -257,15 +298,23 @@ def main() -> None:
          f"{pct(abs(hd['wis_skill']))} {'lower' if hd['wis_skill'] > 0 else 'higher'} than persistence; 80% interval coverage was "
          f"{pct(hd['cov80'])} and 95% coverage {pct(hd['cov95'])}; spike AUC was {num(hd['auc']):.3f}. "
          f"Supported: {', '.join(yes) or 'none'}; not supported: {', '.join(no) or 'none'}. "
-         f"At the registered trigger, warnings caught {pct(W['hit_rate'])} of spikes with a false alarm ratio of {pct(W['false_alarm_ratio'])}.",
+         f"At the registered trigger, warnings caught only {pct(W['hit_rate'])} of spikes, with a false alarm ratio of {pct(W['false_alarm_ratio'])}: "
+         "as a spike alarm at this trigger the system is not yet useful, while its price forecasts are.",
          ("**Conclusions.** " + (f"On years it had never seen, the main model {'beat' if v.get('H1a') == 'supported' else 'did not beat'} "
           f"'no change' at {ph} months under the registered test. ") +
           (f"{', '.join(no)} {'was' if len(no) == 1 else 'were'} not supported. " if no else "All registered questions were supported. ") +
           "The live test in 2027 will check whether this holds on months that did not exist when the plan was registered."), ""]
 
     L += ["## 1. What was registered and what was run", "",
-          f"- Plan: https://doi.org/{DOI} (registered 2026-11-28, plan draft v0.4). Hypotheses, models, horizons, spike rule, "
-          f"trigger ({pct(W['trigger_probability'], 0)}), seed ({S['seed']}) and the hidden-years lock were fixed before the run.",
+          f"- Plan: https://doi.org/{DOI} (plan draft v0.4). Hypotheses, models, horizons, spike rule, "
+          f"trigger ({pct(W['trigger_probability'], 0)}), seed ({S['seed']}), the hidden-years lock and the Stage A period "
+          f"(target months {lock_m} onward, plan section 2.2) were fixed before the run.",
+          *([f"- **Timing:** the plan became a public OSF registration at {TL['registered_utc'][:19].replace('T', ' ')} UTC. "
+             f"The first Stage A start was {TL['stage_a_starts'][0]['hours_after_registration']} hours later "
+             f"({TL['stage_a_starts'][0]['started_utc'][:19].replace('T', ' ')} UTC); this run started "
+             f"{this_start['hours_after_registration']} hours after registration ({this_start['started_utc'][:19].replace('T', ' ')} UTC). "
+             "No month from 2020 onward was read by any table, model or test before the registration (plan section 2.3)."]
+            if TL and this_start else []),
           f"- Code fingerprint `{S['code_sha256']}`: {'the same as' if S['code_sha256'] == LOCK.get('code_sha256') else 'DIFFERENT FROM'} the registered one. Config fingerprint `{S['config_sha256']}`.",
           f"- Data: snapshot `{S['data_snapshot']['path']}`, fingerprint `{S['data_snapshot']['snapshot_sha256']}`, fetched before "
           f"registration and never analysed before this run ({'matches' if S['data_snapshot']['snapshot_sha256'] == LOCK.get('data_snapshot_sha256') else 'DOES NOT MATCH'} the registered fingerprint). "
@@ -277,6 +326,7 @@ def main() -> None:
              f"forecast table, SHA-256 `{RS['forecast_table_sha256']}`): {RS['rows']:,} forecast rows with target months "
              f"{RS['first_target']} to {RS['last_target']} (rows whose real value is not yet known are not scored). "
              "Every row-level score in it (WIS, coverage, Brier) is one of the rows the frozen verifier recomputed."] if RS else []),
+          *([f"- Countries: {drop_txt}"] if drop_txt else []),
           "- Command: `python -m earlyact run --stage confirmatory --snapshot data/raw/20261127T185811Z --no-llm` "
           "(the plain-language explainer was not used, as registered).", ""]
 
@@ -298,14 +348,16 @@ def main() -> None:
              f"the frozen test functions, with the same settings and seed, applied by `tools/stageA_registered.py` to this run's own "
              f"sealed forecasts with target months {RS['first_target']} to {RS['last_target']} ({RS['rows']:,} forecast rows, all models "
              "and horizons). Nothing was refit. The run's all-years results were read before this was found; they are shown in "
-             "section 3.2, labelled as not the registered test."] if RS else []),
+             "section 3.2, labelled as not the registered test. The 2020-01 boundary was not chosen after seeing them: it is written in "
+             "the registered plan (section 2.2) and in the code's own lock setting (`periods.lock_start`)."] if RS else []),
           "- ISSUES #16: the frozen `score` command does not itself wait for the vintage date; this only affects the live stage and is handled there by procedure.",
           "- Deviation #1: OSF no longer creates projects, so each live issue is its own OSF registration.", ""]
 
     L += [f"## 3. Results: the registered questions ({ph} months ahead)", ""] + hyp_rows(H, "countries") + [
           "", "Effect: relative change in mean error (WIS for H1a, H1b, H4; Brier score for H2) against the comparison; "
           "negative means less error. For H3 it is the coverage itself. "
-          "p: resampling by country; Holm: corrected for the five questions. Equal-weight check: every country counts the same.", ""]
+          f"p: resampling by country ({B_RES:,} resamples, so the smallest possible p is 1/{B_RES + 1:,} = {1 / (B_RES + 1):.4f}); "
+          f"Holm: corrected for the five questions (smallest possible {5 / (B_RES + 1):.4f}). Equal-weight check: every country counts the same.", ""]
     if F is not None:
         fc = F["focus_country"].iloc[0]
         L += [f"### 3.1 Registered focus check: {fc} only", ""] + hyp_rows(F.drop(columns=["focus_country"]), "markets") + [""]
@@ -341,6 +393,12 @@ def main() -> None:
     L += ["## 5. What this means", "",
           f"- The verdicts are: {'; '.join(f'{k} {x}' for k, x in v.items())}.",
           "- The registered rules decide what counts; numbers that look good but were not registered are not claims.",
+          *([f"- The registered test is not the friendlier one: {', '.join(k + ' is ' + va[k] + ' in the all-years table (Holm p = ' + p_txt(pa[k]) + ') but ' + v[k] + ' in the registered test (Holm p = ' + p_txt(ph_reg[k]) + ')' for k in flips)}. "
+             "The registered verdict is the one claimed."] if flips else []),
+          *([f"- The 80% ranges are honest overall ({pct(h3['estimate'])}), but not everywhere: they were inside 75% to 85% in "
+             f"{int(h3['countries_inside'])} of {int(h3['n_clusters'])} countries (Appendix A.3)."] if h3 is not None and math.isfinite(num(h3.get('countries_inside'))) else []),
+          *([f"- In India, H2 passed but the gain is modest ({pct(f2['rel_change'], sign=True)} Brier score; better in "
+             f"{int(f2['countries_better'])} of {int(f2['n_clusters'])} markets)."] if f2 is not None else []),
           *([f"- The red warnings are weak: {pct(1 - num(W['hit_rate']))} of spikes came without a red warning. "
              "This is reported as it is and is not a reason to change the trigger, which stays fixed for the live stage."]
             if num(W["hit_rate"]) < 0.25 else []),
