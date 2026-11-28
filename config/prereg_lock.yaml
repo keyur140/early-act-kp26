@@ -1,7 +1,7 @@
-# Fill in AFTER submitting the preregistration on OSF. This file is not part of the code fingerprint.
-osf_url: ""                  # e.g. https://osf.io/abcd1
-osf_registration_doi: ""     # e.g. 10.17605/OSF.IO/ABCD1
-data_snapshot_sha256: ""     # printed by `python -m earlyact fetch`
-code_sha256: ""              # printed by `python -m earlyact hash-code`
-explainer_model_digest: ""   # printed by `python -m earlyact llm-check`
-registered_on: ""            # YYYY-MM-DD
+# Filled after the OSF registration was submitted (2026-11-28). This file is not part of the code fingerprint.
+osf_url: "https://osf.io/8eyxk/"
+osf_registration_doi: "10.17605/OSF.IO/8EYXK"
+data_snapshot_sha256: "d299b091586bf6b94925b4a5fccaedb53af6097558d9f6a5e3ce69d27a038a63"   # Stage A snapshot 20261127T185811Z
+code_sha256: "ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059"
+explainer_model_digest: "not applicable"   # the optional local explainer was not installed for the registered runs
+registered_on: "2026-11-28"
