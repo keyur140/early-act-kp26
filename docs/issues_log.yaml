@@ -97,3 +97,9 @@ issues:
     found_by: "Watching the run: the process ended without its final lines."
     action: "Started again unchanged (same code fingerprint, same data snapshot, same seed) as runs/20261128T093443Z_confirmatory, run so that it cannot be stopped by the 2-hour limit. The stopped folder is kept as it is and deposited with the results. No setting was changed and no result was seen before the restart."
     status: "disclosed; the second run is the Stage A result"
+  - id: 18
+    date: "2026-11-28"
+    problem: "The second Stage A run, runs/20261128T093443Z_confirmatory, was stopped by the computer at 11:58 UTC because it ran out of memory (limit about 14.3 GB). It had finished fitting every horizon and year, and was stopped while putting all forecasts into one table. Nothing had been scored and no result was written; only the leakage audit and the logs exist."
+    found_by: "The run ended without its final lines; the system log shows the out-of-memory stop of the run's process."
+    action: "Started again unchanged (same code fingerprint, data snapshot, seed and command) with extra swap space added to the computer, so the memory limit is not reached. Swap only gives the computer more room; it does not change the code or any number. The stopped folder is kept as it is and deposited with the results. No result was seen before the restart. The code keeps every forecast in memory at once; using less memory is a note for the next version."
+    status: "disclosed; the third run is the Stage A result"
