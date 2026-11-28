@@ -43,11 +43,11 @@ jobs:
       site_issue: ${{ steps.plan.outputs.site_issue }}
       site_practice: ${{ steps.plan.outputs.site_practice }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
@@ -210,7 +210,7 @@ jobs:
           fi
           mkdir -p _site && cp -r "$out/." _site/
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         if: steps.go.outputs.work == 'yes' && steps.plan.outputs.site_issue != ''
         with:
           path: _site
