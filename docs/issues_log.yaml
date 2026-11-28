@@ -115,3 +115,9 @@ issues:
     found_by: "Checking the run's results against the registered plan while writing the Stage A report (the code's test-period setting first_test_origin 2012-01 was never compared with the plan's Stage A period)."
     action: "The registered analysis was run by tools/stageA_registered.py: it reads the run's own sealed forecast table (checked against the run's SHA256SUMS), keeps the forecasts whose target month is 2020-01 or later, and calls the frozen test functions with the same settings and seed as the pipeline. Nothing was refit and no forecast or score changed. The plan wins: the registered Stage A verdicts are these. The run's all-years tables are also reported, clearly labelled as not the registered test. Recorded as deviation #3. The live stage (B) is not affected: it scores only the 12 sealed live issues."
     status: "corrected by procedure; disclosed"
+  - id: 21
+    date: "2026-11-28"
+    problem: "OSF now refuses to register a draft that has no subject. The Stage A results registration was refused once for this reason, and the monthly routine's tool for registering live issues (tools/osf_register_issue.py) would have been refused in the same way on 10 December."
+    found_by: "The first submit of the Stage A results registration was refused by OSF with 'Registration must have at least one subject'."
+    action: "Both tools now attach the same subjects as the main registration and check they are stored before submitting. The Stage A results registration then went through (https://osf.io/q3my5/). No live issue existed yet, so nothing was lost; the monthly routine is checked again with a dry run."
+    status: "fixed before any live issue (tools outside the code fingerprint)"
