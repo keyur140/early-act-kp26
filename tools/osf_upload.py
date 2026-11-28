@@ -47,7 +47,7 @@ def _req(method: str, url: str, data: bytes | None = None, ctype: str | None = N
         except urllib.error.HTTPError as e:
             if e.code in (409,):
                 return {"_conflict": True, "_body": e.read().decode("utf-8", "ignore")[:400]}
-            if e.code >= 500 and attempt < 3:
+            if (e.code >= 500 or (e.code == 404 and method == "GET")) and attempt < 3:  # a just-made folder can briefly answer 404
                 time.sleep(2 ** (attempt + 1))
                 continue
             raise SystemExit(f"OSF {method} failed ({e.code}): {e.read().decode('utf-8', 'ignore')[:400]}")
