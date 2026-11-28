@@ -1,0 +1,2469 @@
+{
+  "audit_counts": {
+    "conformal_skipped": 101,
+    "design": 5,
+    "guard_future_data": 1,
+    "safety_cap": 576
+  },
+  "code_sha256": "ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059",
+  "config_sha256": "e4d74da75d873ff5ba66ce20ab12654cc89d9c07d749944f524b11da40ce71ea",
+  "coverage_periods": null,
+  "data": {
+    "by_country": [
+      {
+        "first": "2005-01-01",
+        "iso3": "AFG",
+        "last": "2026-11-01",
+        "markets": "40",
+        "series": "225"
+      },
+      {
+        "first": "2008-01-01",
+        "iso3": "AGO",
+        "last": "2020-12-01",
+        "markets": "2",
+        "series": "7"
+      },
+      {
+        "first": "2016-04-01",
+        "iso3": "ARG",
+        "last": "2022-05-01",
+        "markets": "1",
+        "series": "4"
+      },
+      {
+        "first": "2011-04-01",
+        "iso3": "ARM",
+        "last": "2026-10-01",
+        "markets": "13",
+        "series": "89"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "BDI",
+        "last": "2026-10-01",
+        "markets": "72",
+        "series": "560"
+      },
+      {
+        "first": "2007-01-01",
+        "iso3": "BEN",
+        "last": "2026-10-01",
+        "markets": "51",
+        "series": "1163"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "BFA",
+        "last": "2026-10-01",
+        "markets": "64",
+        "series": "259"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "BGD",
+        "last": "2026-08-01",
+        "markets": "105",
+        "series": "269"
+      },
+      {
+        "first": "2009-01-01",
+        "iso3": "BLR",
+        "last": "2022-05-01",
+        "markets": "1",
+        "series": "3"
+      },
+      {
+        "first": "2009-01-01",
+        "iso3": "BOL",
+        "last": "2026-10-01",
+        "markets": "9",
+        "series": "94"
+      },
+      {
+        "first": "2009-10-01",
+        "iso3": "BTN",
+        "last": "2022-06-01",
+        "markets": "1",
+        "series": "3"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "CAF",
+        "last": "2026-10-01",
+        "markets": "41",
+        "series": "167"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "CIV",
+        "last": "2026-10-01",
+        "markets": "17",
+        "series": "110"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "CMR",
+        "last": "2026-09-01",
+        "markets": "76",
+        "series": "729"
+      },
+      {
+        "first": "2007-01-01",
+        "iso3": "COD",
+        "last": "2026-09-01",
+        "markets": "196",
+        "series": "1530"
+      },
+      {
+        "first": "2011-01-01",
+        "iso3": "COG",
+        "last": "2026-09-01",
+        "markets": "13",
+        "series": "60"
+      },
+      {
+        "first": "2006-01-01",
+        "iso3": "CPV",
+        "last": "2022-05-01",
+        "markets": "3",
+        "series": "16"
+      },
+      {
+        "first": "2008-05-01",
+        "iso3": "DJI",
+        "last": "2026-09-01",
+        "markets": "7",
+        "series": "47"
+      },
+      {
+        "first": "2006-01-01",
+        "iso3": "DOM",
+        "last": "2025-02-01",
+        "markets": "1",
+        "series": "7"
+      },
+      {
+        "first": "2015-04-01",
+        "iso3": "DZA",
+        "last": "2026-09-01",
+        "markets": "7",
+        "series": "42"
+      },
+      {
+        "first": "2023-06-01",
+        "iso3": "ECU",
+        "last": "2026-08-01",
+        "markets": "2",
+        "series": "12"
+      },
+      {
+        "first": "2021-01-01",
+        "iso3": "EGY",
+        "last": "2026-09-01",
+        "markets": "1",
+        "series": "3"
+      },
+      {
+        "first": "2007-04-01",
+        "iso3": "ERI",
+        "last": "2009-02-01",
+        "markets": "2",
+        "series": "6"
+      },
+      {
+        "first": "2006-07-01",
+        "iso3": "ETH",
+        "last": "2026-09-01",
+        "markets": "112",
+        "series": "830"
+      },
+      {
+        "first": "2021-03-01",
+        "iso3": "FJI",
+        "last": "2022-06-01",
+        "markets": "10",
+        "series": "47"
+      },
+      {
+        "first": "2007-01-01",
+        "iso3": "GAB",
+        "last": "2017-06-01",
+        "markets": "1",
+        "series": "3"
+      },
+      {
+        "first": "2007-03-01",
+        "iso3": "GEO",
+        "last": "2011-03-01",
+        "markets": "1",
+        "series": "2"
+      },
+      {
+        "first": "2019-08-01",
+        "iso3": "GHA",
+        "last": "2023-07-01",
+        "markets": "20",
+        "series": "199"
+      },
+      {
+        "first": "2008-01-01",
+        "iso3": "GIN",
+        "last": "2026-08-01",
+        "markets": "19",
+        "series": "108"
+      },
+      {
+        "first": "2006-01-01",
+        "iso3": "GMB",
+        "last": "2026-09-01",
+        "markets": "28",
+        "series": "414"
+      },
+      {
+        "first": "2007-06-01",
+        "iso3": "GNB",
+        "last": "2026-09-01",
+        "markets": "45",
+        "series": "434"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "HTI",
+        "last": "2026-08-01",
+        "markets": "71",
+        "series": "322"
+      },
+      {
+        "first": "2016-07-01",
+        "iso3": "IDN",
+        "last": "2026-11-01",
+        "markets": "221",
+        "series": "838"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "IND",
+        "last": "2026-10-01",
+        "markets": "169",
+        "series": "699"
+      },
+      {
+        "first": "2012-04-01",
+        "iso3": "IRN",
+        "last": "2026-11-01",
+        "markets": "1",
+        "series": "5"
+      },
+      {
+        "first": "2012-01-01",
+        "iso3": "IRQ",
+        "last": "2026-11-01",
+        "markets": "19",
+        "series": "113"
+      },
+      {
+        "first": "2016-06-01",
+        "iso3": "JOR",
+        "last": "2026-09-01",
+        "markets": "12",
+        "series": "72"
+      },
+      {
+        "first": "2005-11-01",
+        "iso3": "KAZ",
+        "last": "2020-11-01",
+        "markets": "4",
+        "series": "8"
+      },
+      {
+        "first": "2006-01-01",
+        "iso3": "KEN",
+        "last": "2026-10-01",
+        "markets": "206",
+        "series": "897"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "KGZ",
+        "last": "2026-10-01",
+        "markets": "34",
+        "series": "274"
+      },
+      {
+        "first": "2013-04-01",
+        "iso3": "KHM",
+        "last": "2026-09-01",
+        "markets": "68",
+        "series": "105"
+      },
+      {
+        "first": "2006-01-01",
+        "iso3": "LAO",
+        "last": "2026-08-01",
+        "markets": "17",
+        "series": "102"
+      },
+      {
+        "first": "2021-03-01",
+        "iso3": "LBN",
+        "last": "2026-08-01",
+        "markets": "27",
+        "series": "143"
+      },
+      {
+        "first": "2006-04-01",
+        "iso3": "LBR",
+        "last": "2026-08-01",
+        "markets": "27",
+        "series": "195"
+      },
+      {
+        "first": "2017-06-01",
+        "iso3": "LBY",
+        "last": "2026-10-01",
+        "markets": "39",
+        "series": "234"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "LKA",
+        "last": "2025-09-01",
+        "markets": "40",
+        "series": "211"
+      },
+      {
+        "first": "2010-01-01",
+        "iso3": "LSO",
+        "last": "2026-09-01",
+        "markets": "10",
+        "series": "45"
+      },
+      {
+        "first": "2008-01-01",
+        "iso3": "MDA",
+        "last": "2026-03-01",
+        "markets": "4",
+        "series": "30"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "MDG",
+        "last": "2026-08-01",
+        "markets": "476",
+        "series": "2000"
+      },
+      {
+        "first": "2007-01-01",
+        "iso3": "MEX",
+        "last": "2022-06-01",
+        "markets": "1",
+        "series": "1"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "MLI",
+        "last": "2026-10-01",
+        "markets": "139",
+        "series": "1348"
+      },
+      {
+        "first": "2008-01-01",
+        "iso3": "MMR",
+        "last": "2026-10-01",
+        "markets": "298",
+        "series": "413"
+      },
+      {
+        "first": "2007-01-01",
+        "iso3": "MNG",
+        "last": "2022-05-01",
+        "markets": "5",
+        "series": "11"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "MOZ",
+        "last": "2026-03-01",
+        "markets": "98",
+        "series": "620"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "MRT",
+        "last": "2026-10-01",
+        "markets": "37",
+        "series": "342"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "MWI",
+        "last": "2026-11-01",
+        "markets": "129",
+        "series": "1024"
+      },
+      {
+        "first": "2010-01-01",
+        "iso3": "NAM",
+        "last": "2026-06-01",
+        "markets": "8",
+        "series": "56"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "NER",
+        "last": "2026-10-01",
+        "markets": "79",
+        "series": "364"
+      },
+      {
+        "first": "2014-05-01",
+        "iso3": "NGA",
+        "last": "2026-11-01",
+        "markets": "66",
+        "series": "471"
+      },
+      {
+        "first": "2013-04-01",
+        "iso3": "NIC",
+        "last": "2019-08-01",
+        "markets": "1",
+        "series": "4"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "NPL",
+        "last": "2026-10-01",
+        "markets": "42",
+        "series": "134"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "PAK",
+        "last": "2026-10-01",
+        "markets": "5",
+        "series": "20"
+      },
+      {
+        "first": "2006-01-01",
+        "iso3": "PAN",
+        "last": "2022-06-01",
+        "markets": "1",
+        "series": "3"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "PER",
+        "last": "2021-12-01",
+        "markets": "1",
+        "series": "9"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "PHL",
+        "last": "2026-10-01",
+        "markets": "108",
+        "series": "791"
+      },
+      {
+        "first": "2007-01-01",
+        "iso3": "PSE",
+        "last": "2026-10-01",
+        "markets": "13",
+        "series": "57"
+      },
+      {
+        "first": "2008-01-01",
+        "iso3": "RWA",
+        "last": "2026-08-01",
+        "markets": "108",
+        "series": "1409"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "SDN",
+        "last": "2026-10-01",
+        "markets": "19",
+        "series": "83"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "SEN",
+        "last": "2026-10-01",
+        "markets": "67",
+        "series": "697"
+      },
+      {
+        "first": "2012-02-01",
+        "iso3": "SLE",
+        "last": "2026-06-01",
+        "markets": "15",
+        "series": "90"
+      },
+      {
+        "first": "2006-01-01",
+        "iso3": "SLV",
+        "last": "2026-10-01",
+        "markets": "1",
+        "series": "3"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "SOM",
+        "last": "2021-11-01",
+        "markets": "30",
+        "series": "194"
+      },
+      {
+        "first": "2006-01-01",
+        "iso3": "SSD",
+        "last": "2026-11-01",
+        "markets": "42",
+        "series": "430"
+      },
+      {
+        "first": "2014-01-01",
+        "iso3": "SWZ",
+        "last": "2026-09-01",
+        "markets": "4",
+        "series": "24"
+      },
+      {
+        "first": "2011-04-01",
+        "iso3": "SYR",
+        "last": "2026-11-01",
+        "markets": "100",
+        "series": "887"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "TCD",
+        "last": "2026-09-01",
+        "markets": "72",
+        "series": "640"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "TGO",
+        "last": "2026-10-01",
+        "markets": "119",
+        "series": "538"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "TJK",
+        "last": "2026-09-01",
+        "markets": "15",
+        "series": "120"
+      },
+      {
+        "first": "2008-04-01",
+        "iso3": "TLS",
+        "last": "2026-09-01",
+        "markets": "22",
+        "series": "141"
+      },
+      {
+        "first": "2017-01-01",
+        "iso3": "TUR",
+        "last": "2026-10-01",
+        "markets": "4",
+        "series": "24"
+      },
+      {
+        "first": "2016-01-01",
+        "iso3": "TZA",
+        "last": "2022-12-01",
+        "markets": "26",
+        "series": "156"
+      },
+      {
+        "first": "2008-07-01",
+        "iso3": "UGA",
+        "last": "2026-10-01",
+        "markets": "42",
+        "series": "211"
+      },
+      {
+        "first": "2014-03-01",
+        "iso3": "UKR",
+        "last": "2026-10-01",
+        "markets": "27",
+        "series": "360"
+      },
+      {
+        "first": "2022-08-01",
+        "iso3": "VEN",
+        "last": "2025-05-01",
+        "markets": "50",
+        "series": "238"
+      },
+      {
+        "first": "2009-03-01",
+        "iso3": "YEM",
+        "last": "2026-10-01",
+        "markets": "24",
+        "series": "106"
+      },
+      {
+        "first": "2005-01-01",
+        "iso3": "ZMB",
+        "last": "2025-09-01",
+        "markets": "209",
+        "series": "1353"
+      },
+      {
+        "first": "2010-01-01",
+        "iso3": "ZWE",
+        "last": "2026-05-01",
+        "markets": "326",
+        "series": "1080"
+      }
+    ],
+    "commodities": [
+      "Amaranthus",
+      "Barley",
+      "Bread",
+      "Bread (bakery)",
+      "Bread (bakery, parallel market)",
+      "Bread (brotchen)",
+      "Bread (brown)",
+      "Bread (common)",
+      "Bread (first grade flour)",
+      "Bread (high grade flour)",
+      "Bread (khoboz)",
+      "Bread (pita)",
+      "Bread (rye)",
+      "Bread (shop)",
+      "Bread (traditional)",
+      "Bread (vetkoek)",
+      "Bread (wheat)",
+      "Buckwheat",
+      "Buckwheat grits",
+      "Bulgur",
+      "Bulgur (brown)",
+      "Cassava",
+      "Cassava (chikwangue)",
+      "Cassava (cossette)",
+      "Cassava (dry)",
+      "Cassava (fresh)",
+      "Cassava flour",
+      "Cassava meal",
+      "Cassava meal (attieke)",
+      "Cassava meal (foufou)"
+    ],
+    "conflict_rows": 118246,
+    "countries": 87,
+    "design_rows": 878639,
+    "first_month": "2005-01-01",
+    "last_month": "2026-11-01",
+    "lock": {
+      "hidden_from": null,
+      "stage": "confirmatory"
+    },
+    "markets": 4759,
+    "price_rows": 1375487,
+    "rain_source": "CHIRPS v3.0 (5 km)",
+    "series": 28187
+  },
+  "data_notes": [],
+  "data_snapshot": {
+    "path": "data/raw/20261127T185811Z",
+    "snapshot_sha256": "d299b091586bf6b94925b4a5fccaedb53af6097558d9f6a5e3ce69d27a038a63"
+  },
+  "explainer_first_try_pass": null,
+  "focus_hypotheses": [
+    {
+      "bounds": null,
+      "ci90": null,
+      "ci95": [
+        -0.0079134146477765,
+        -0.006234958643150361
+      ],
+      "comparison": "M7_ensemble_conformal vs M0_persistence (WIS)",
+      "countries_better": 61.0,
+      "countries_inside": null,
+      "country_equal_check": "not applicable (one country)",
+      "country_equal_estimate": null,
+      "country_equal_mean_diff": -0.006941416385545536,
+      "country_equal_p": 1.1495690692970338e-23,
+      "country_equal_rel_change": -0.1434080389880596,
+      "estimate": null,
+      "focus_country": "IND",
+      "id": "H1a",
+      "kind": "wis_less",
+      "mean_diff": -0.007037763217190195,
+      "n": 21360,
+      "n_clusters": 61,
+      "p": 0.0004997501249375312,
+      "p_cluster_t": 1.1495690692970338e-23,
+      "p_holm": 0.002498750624687656,
+      "rel_change": -0.1393120449730058,
+      "resampled_by": "market",
+      "testable": true,
+      "text": "The primary model's forecast ranges are more accurate (lower mean WIS) than persistence ('no change').",
+      "verdict": "supported"
+    },
+    {
+      "bounds": null,
+      "ci90": null,
+      "ci95": [
+        -0.023922591867949466,
+        -0.020996587312006612
+      ],
+      "comparison": "M7_ensemble_conformal vs M1_seasonal_naive (WIS)",
+      "countries_better": 61.0,
+      "countries_inside": null,
+      "country_equal_check": "not applicable (one country)",
+      "country_equal_estimate": null,
+      "country_equal_mean_diff": -0.021259498672678644,
+      "country_equal_p": 1.848440163854815e-30,
+      "country_equal_rel_change": -0.3389515976185364,
+      "estimate": null,
+      "focus_country": "IND",
+      "id": "H1b",
+      "kind": "wis_less",
+      "mean_diff": -0.022415878806421097,
+      "n": 21360,
+      "n_clusters": 61,
+      "p": 0.0004997501249375312,
+      "p_cluster_t": 1.848440163854815e-30,
+      "p_holm": 0.002498750624687656,
+      "rel_change": -0.34017005596452066,
+      "resampled_by": "market",
+      "testable": true,
+      "text": "The primary model's forecast ranges are more accurate (lower mean WIS) than the seasonal naive guess.",
+      "verdict": "supported"
+    },
+    {
+      "bounds": null,
+      "ci90": null,
+      "ci95": [
+        -0.006590670041195636,
+        -0.0043294770651741065
+      ],
+      "comparison": "M7_ensemble_conformal vs M2_drift_climatology (BRIER)",
+      "countries_better": 52.0,
+      "countries_inside": null,
+      "country_equal_check": "not applicable (one country)",
+      "country_equal_estimate": null,
+      "country_equal_mean_diff": -0.00630237070188726,
+      "country_equal_p": 0.00020707809712587402,
+      "country_equal_rel_change": -0.05489541375558658,
+      "estimate": null,
+      "focus_country": "IND",
+      "id": "H2",
+      "kind": "brier_less",
+      "mean_diff": -0.0054440220906782685,
+      "n": 21360,
+      "n_clusters": 61,
+      "p": 0.0004997501249375312,
+      "p_cluster_t": 0.00020707809712587402,
+      "p_holm": 0.002498750624687656,
+      "rel_change": -0.05089187916420363,
+      "resampled_by": "market",
+      "testable": true,
+      "text": "The primary model's spike probabilities are better (lower Brier score) than each series' own past spike rate.",
+      "verdict": "supported"
+    },
+    {
+      "bounds": [
+        0.75,
+        0.8500000000000001
+      ],
+      "ci90": [
+        0.7811639359375296,
+        0.7990982766218363
+      ],
+      "ci95": null,
+      "comparison": "M7_ensemble_conformal 80% range coverage in [0.75, 0.85]",
+      "countries_better": null,
+      "countries_inside": 46.0,
+      "country_equal_check": "not applicable (one country)",
+      "country_equal_estimate": 0.8011010729842156,
+      "country_equal_mean_diff": null,
+      "country_equal_p": 6.715736887424168e-08,
+      "country_equal_rel_change": null,
+      "estimate": 0.790121722846442,
+      "focus_country": "IND",
+      "id": "H3",
+      "kind": "coverage_equivalence",
+      "mean_diff": null,
+      "n": 21360,
+      "n_clusters": 61,
+      "p": 0.0004997501249375312,
+      "p_cluster_t": null,
+      "p_holm": 0.002498750624687656,
+      "rel_change": null,
+      "resampled_by": "market",
+      "testable": true,
+      "text": "The primary model's 80% ranges are honest: they contain the real value between 75% and 85% of the time.",
+      "verdict": "supported"
+    },
+    {
+      "bounds": null,
+      "ci90": null,
+      "ci95": [
+        0.00020744131293264195,
+        0.0003441365802669532
+      ],
+      "comparison": "M4_boosted_trees vs M4_boosted_trees_no_rain (WIS)",
+      "countries_better": 10.0,
+      "countries_inside": null,
+      "country_equal_check": "not applicable (one country)",
+      "country_equal_estimate": null,
+      "country_equal_mean_diff": 0.0002711485096570415,
+      "country_equal_p": 0.9999999971812136,
+      "country_equal_rel_change": 0.00658373451459281,
+      "estimate": null,
+      "focus_country": "IND",
+      "id": "H4",
+      "kind": "wis_less",
+      "mean_diff": 0.00027496936237785175,
+      "n": 21360,
+      "n_clusters": 61,
+      "p": 1.0,
+      "p_cluster_t": 0.9999999971812136,
+      "p_holm": 1.0,
+      "rel_change": 0.006341872183375889,
+      "resampled_by": "market",
+      "testable": true,
+      "text": "Rainfall information makes forecasts more accurate: boosted trees with rainfall beat the same model without it.",
+      "verdict": "not supported"
+    }
+  ],
+  "guard": {
+    "features_checked": [
+      "clim_p_1",
+      "clim_p_12",
+      "clim_p_2",
+      "clim_p_3",
+      "clim_p_6",
+      "commodity_d3",
+      "conflict_chg",
+      "conflict_ev3",
+      "conflict_fat3",
+      "country_d3",
+      "d1",
+      "d12",
+      "d3",
+      "d6",
+      "dev_ma12",
+      "fx_d1",
+      "fx_d3",
+      "global_d3",
+      "hist_mean_1",
+      "hist_mean_12",
+      "hist_mean_2",
+      "hist_mean_3",
+      "hist_mean_6",
+      "hist_sd_1",
+      "hist_sd_12",
+      "hist_sd_2",
+      "hist_sd_3",
+      "hist_sd_6",
+      "month_cos",
+      "month_sin",
+      "n_hist",
+      "rain_z1",
+      "rain_z3",
+      "sexp_1",
+      "sexp_12",
+      "sexp_2",
+      "sexp_3",
+      "sexp_6",
+      "snaive_1",
+      "snaive_12",
+      "snaive_2",
+      "snaive_3",
+      "snaive_6",
+      "spike_thr_1",
+      "spike_thr_12",
+      "spike_thr_2",
+      "spike_thr_3",
+      "spike_thr_6",
+      "vol12"
+    ],
+    "passed": true,
+    "points": [
+      {
+        "cutoff": "2013-11-01",
+        "leaky_features": [],
+        "passed": true,
+        "rows_checked": 96145
+      },
+      {
+        "cutoff": "2016-10-01",
+        "leaky_features": [],
+        "passed": true,
+        "rows_checked": 188050
+      },
+      {
+        "cutoff": "2021-03-01",
+        "leaky_features": [],
+        "passed": true,
+        "rows_checked": 394863
+      }
+    ]
+  },
+  "headline": {
+    "auc": 0.7064789008071386,
+    "cov80": 0.804601458253154,
+    "cov95": 0.9511332303523321,
+    "n": 758716,
+    "wis_skill": 0.11438128886774823
+  },
+  "hypotheses": [
+    {
+      "bounds": null,
+      "ci90": null,
+      "ci95": [
+        -0.008655466975048935,
+        -0.006367354861754652
+      ],
+      "comparison": "M7_ensemble_conformal vs M0_persistence (WIS)",
+      "countries_better": 82.0,
+      "countries_inside": null,
+      "country_equal_check": "agrees",
+      "country_equal_estimate": null,
+      "country_equal_mean_diff": -0.007106649137167586,
+      "country_equal_p": 4.276259274107239e-24,
+      "country_equal_rel_change": -0.10860816274402744,
+      "estimate": null,
+      "id": "H1a",
+      "kind": "wis_less",
+      "mean_diff": -0.007520995150234548,
+      "n": 758716,
+      "n_clusters": 83,
+      "p": 0.0004997501249375312,
+      "p_cluster_t": 4.276259274107239e-24,
+      "p_holm": 0.002498750624687656,
+      "rel_change": -0.11438128886774826,
+      "resampled_by": "country",
+      "testable": true,
+      "text": "The primary model's forecast ranges are more accurate (lower mean WIS) than persistence ('no change').",
+      "verdict": "supported"
+    },
+    {
+      "bounds": null,
+      "ci90": null,
+      "ci95": [
+        -0.029115658590622037,
+        -0.024104118649868743
+      ],
+      "comparison": "M7_ensemble_conformal vs M1_seasonal_naive (WIS)",
+      "countries_better": 83.0,
+      "countries_inside": null,
+      "country_equal_check": "agrees",
+      "country_equal_estimate": null,
+      "country_equal_mean_diff": -0.025345958046974777,
+      "country_equal_p": 1.3619454918478475e-33,
+      "country_equal_rel_change": -0.302916268783882,
+      "estimate": null,
+      "id": "H1b",
+      "kind": "wis_less",
+      "mean_diff": -0.026648414544253353,
+      "n": 758716,
+      "n_clusters": 83,
+      "p": 0.0004997501249375312,
+      "p_cluster_t": 1.3619454918478475e-33,
+      "p_holm": 0.002498750624687656,
+      "rel_change": -0.3139497771220246,
+      "resampled_by": "country",
+      "testable": true,
+      "text": "The primary model's forecast ranges are more accurate (lower mean WIS) than the seasonal naive guess.",
+      "verdict": "supported"
+    },
+    {
+      "bounds": null,
+      "ci90": null,
+      "ci95": [
+        -0.011962069196263414,
+        -0.008661560352198184
+      ],
+      "comparison": "M7_ensemble_conformal vs M2_drift_climatology (BRIER)",
+      "countries_better": 74.0,
+      "countries_inside": null,
+      "country_equal_check": "agrees",
+      "country_equal_estimate": null,
+      "country_equal_mean_diff": -0.008972361574692755,
+      "country_equal_p": 3.560422238815042e-19,
+      "country_equal_rel_change": -0.08267264215167762,
+      "estimate": null,
+      "id": "H2",
+      "kind": "brier_less",
+      "mean_diff": -0.010317643446880749,
+      "n": 758716,
+      "n_clusters": 83,
+      "p": 0.0004997501249375312,
+      "p_cluster_t": 3.560422238815042e-19,
+      "p_holm": 0.002498750624687656,
+      "rel_change": -0.0892843026162176,
+      "resampled_by": "country",
+      "testable": true,
+      "text": "The primary model's spike probabilities are better (lower Brier score) than each series' own past spike rate.",
+      "verdict": "supported"
+    },
+    {
+      "bounds": [
+        0.75,
+        0.8500000000000001
+      ],
+      "ci90": [
+        0.7961087175267834,
+        0.8132498068131088
+      ],
+      "ci95": null,
+      "comparison": "M7_ensemble_conformal 80% range coverage in [0.75, 0.85]",
+      "countries_better": null,
+      "countries_inside": 59.0,
+      "country_equal_check": "agrees",
+      "country_equal_estimate": 0.8105164548646372,
+      "country_equal_mean_diff": null,
+      "country_equal_p": 2.7610637476201223e-09,
+      "country_equal_rel_change": null,
+      "estimate": 0.804601458253154,
+      "id": "H3",
+      "kind": "coverage_equivalence",
+      "mean_diff": null,
+      "n": 758716,
+      "n_clusters": 83,
+      "p": 0.0004997501249375312,
+      "p_cluster_t": null,
+      "p_holm": 0.002498750624687656,
+      "rel_change": null,
+      "resampled_by": "country",
+      "testable": true,
+      "text": "The primary model's 80% ranges are honest: they contain the real value between 75% and 85% of the time.",
+      "verdict": "supported"
+    },
+    {
+      "bounds": null,
+      "ci90": null,
+      "ci95": [
+        -0.00010696547345185001,
+        1.0518565337984309e-05
+      ],
+      "comparison": "M4_boosted_trees vs M4_boosted_trees_no_rain (WIS)",
+      "countries_better": 47.0,
+      "countries_inside": null,
+      "country_equal_check": "DISAGREES (see report)",
+      "country_equal_estimate": null,
+      "country_equal_mean_diff": -1.2113879620088879e-05,
+      "country_equal_p": 0.35825882918260804,
+      "country_equal_rel_change": -0.00020872463835406682,
+      "estimate": null,
+      "id": "H4",
+      "kind": "wis_less",
+      "mean_diff": -4.9250665437093365e-05,
+      "n": 758716,
+      "n_clusters": 83,
+      "p": 0.04997501249375312,
+      "p_cluster_t": 0.35825882918260804,
+      "p_holm": 0.04997501249375312,
+      "rel_change": -0.0008466259310082145,
+      "resampled_by": "country",
+      "testable": true,
+      "text": "Rainfall information makes forecasts more accurate: boosted trees with rainfall beat the same model without it.",
+      "verdict": "supported"
+    }
+  ],
+  "ladder_all": [
+    {
+      "ap": 0.1181166998737559,
+      "auc": 0.54410644341919,
+      "brier": 0.09089296345367857,
+      "cov50": 0.7230202343556719,
+      "cov80": 0.8650093337431684,
+      "cov95": 0.9335779848610934,
+      "dir_right": null,
+      "h": 1,
+      "median_abs_err": 0.016584128015534993,
+      "model": "M0_persistence",
+      "n": 800322,
+      "spike_rate": 0.09749575795742214,
+      "wis": 0.040369174089045196,
+      "wis_skill_vs_persistence": 0.0
+    },
+    {
+      "ap": 0.11039603573746141,
+      "auc": 0.534850181670832,
+      "brier": 0.13644415438379567,
+      "cov50": 0.5782709959241406,
+      "cov80": 0.7693640809574146,
+      "cov95": 0.8790374374314338,
+      "dir_right": 0.5559752323606689,
+      "h": 1,
+      "median_abs_err": 0.04386891265287618,
+      "model": "M1_seasonal_naive",
+      "n": 800322,
+      "spike_rate": 0.09749575795742214,
+      "wis": 0.05447647230184539,
+      "wis_skill_vs_persistence": -0.3494571918088467
+    },
+    {
+      "ap": 0.11749858922175832,
+      "auc": 0.5650934642438279,
+      "brier": 0.0883025737205264,
+      "cov50": 0.7231501820517242,
+      "cov80": 0.8652592331586536,
+      "cov95": 0.9336367112237325,
+      "dir_right": 0.5287825095928298,
+      "h": 1,
+      "median_abs_err": 0.020393772458564455,
+      "model": "M2_drift_climatology",
+      "n": 800322,
+      "spike_rate": 0.09749575795742214,
+      "wis": 0.04079922501856553,
+      "wis_skill_vs_persistence": -0.010652953379024943
+    },
+    {
+      "ap": 0.1583981859863931,
+      "auc": 0.6245950447801942,
+      "brier": 0.08671791033518055,
+      "cov50": 0.5031987125182115,
+      "cov80": 0.7958234310689948,
+      "cov95": 0.9447347442654331,
+      "dir_right": 0.5954875889713493,
+      "h": 1,
+      "median_abs_err": 0.028517870518616296,
+      "model": "M3_pooled_linear",
+      "n": 800322,
+      "spike_rate": 0.09749575795742214,
+      "wis": 0.03857177269279209,
+      "wis_skill_vs_persistence": 0.044524106247218365
+    },
+    {
+      "ap": 0.21736986367947347,
+      "auc": 0.7027608445814817,
+      "brier": 0.08314765361357963,
+      "cov50": 0.532405706703052,
+      "cov80": 0.7880740501947966,
+      "cov95": 0.9308078498404392,
+      "dir_right": 0.6162082720974176,
+      "h": 1,
+      "median_abs_err": 0.01807846711999938,
+      "model": "M4_boosted_trees",
+      "n": 800322,
+      "spike_rate": 0.09749575795742214,
+      "wis": 0.03492042266917889,
+      "wis_skill_vs_persistence": 0.1349730714789359
+    },
+    {
+      "ap": 0.19812158222564777,
+      "auc": 0.6885595508430642,
+      "brier": 0.08410729568050461,
+      "cov50": 0.501559372352628,
+      "cov80": 0.7886150824293222,
+      "cov95": 0.9386396975217475,
+      "dir_right": 0.5962309318562391,
+      "h": 1,
+      "median_abs_err": 0.019133232889848903,
+      "model": "M5_neural_net",
+      "n": 800322,
+      "spike_rate": 0.09749575795742214,
+      "wis": 0.03520931308523761,
+      "wis_skill_vs_persistence": 0.12781685828959766
+    },
+    {
+      "ap": 0.20742851446488927,
+      "auc": 0.6982744867222695,
+      "brier": 0.08355643069906551,
+      "cov50": 0.5293594328282866,
+      "cov80": 0.799804328757675,
+      "cov95": 0.9435027401470908,
+      "dir_right": 0.6090655860219566,
+      "h": 1,
+      "median_abs_err": 0.022035500969010788,
+      "model": "M6_ensemble",
+      "n": 800322,
+      "spike_rate": 0.09749575795742214,
+      "wis": 0.0354835764834062,
+      "wis_skill_vs_persistence": 0.1210229764637365
+    },
+    {
+      "ap": 0.2072081679510203,
+      "auc": 0.6975462278599288,
+      "brier": 0.08362697005306373,
+      "cov50": 0.5050692096431186,
+      "cov80": 0.80451118424834,
+      "cov95": 0.9518306381681373,
+      "dir_right": 0.6090655860219566,
+      "h": 1,
+      "median_abs_err": 0.022035500969010788,
+      "model": "M7_ensemble_conformal",
+      "n": 800322,
+      "spike_rate": 0.09749575795742214,
+      "wis": 0.03551809916523672,
+      "wis_skill_vs_persistence": 0.12016780212317724
+    },
+    {
+      "ap": 0.14725921848898976,
+      "auc": 0.5558841456099892,
+      "brier": 0.10352419259787542,
+      "cov50": 0.6659362493477652,
+      "cov80": 0.8406503584399828,
+      "cov95": 0.9267080841132306,
+      "dir_right": null,
+      "h": 2,
+      "median_abs_err": 0.040781993720234055,
+      "model": "M0_persistence",
+      "n": 778094,
+      "spike_rate": 0.1165527558366984,
+      "wis": 0.05514930735165553,
+      "wis_skill_vs_persistence": 0.0
+    },
+    {
+      "ap": 0.13474094279913965,
+      "auc": 0.5491513880877165,
+      "brier": 0.15009128766490087,
+      "cov50": 0.5295015769302938,
+      "cov80": 0.7449973910607202,
+      "cov95": 0.8714679717360627,
+      "dir_right": 0.572500873783546,
+      "h": 2,
+      "median_abs_err": 0.07283732395226594,
+      "model": "M1_seasonal_naive",
+      "n": 778094,
+      "spike_rate": 0.1165527558366984,
+      "wis": 0.0723640387576558,
+      "wis_skill_vs_persistence": -0.3121477355324118
+    },
+    {
+      "ap": 0.1337100703834319,
+      "auc": 0.5483145799835754,
+      "brier": 0.10437938595645237,
+      "cov50": 0.6640444470719477,
+      "cov80": 0.8407171884116829,
+      "cov95": 0.926376504638257,
+      "dir_right": 0.5340160962111237,
+      "h": 2,
+      "median_abs_err": 0.043919446630225935,
+      "model": "M2_drift_climatology",
+      "n": 778094,
+      "spike_rate": 0.1165527558366984,
+      "wis": 0.055896770492086266,
+      "wis_skill_vs_persistence": -0.013553445660968944
+    },
+    {
+      "ap": 0.1955966458722467,
+      "auc": 0.6417964336345194,
+      "brier": 0.10070435469863143,
+      "cov50": 0.4964374484316805,
+      "cov80": 0.7850208329584857,
+      "cov95": 0.9393171005045663,
+      "dir_right": 0.6202199221986603,
+      "h": 2,
+      "median_abs_err": 0.04900177957709246,
+      "model": "M3_pooled_linear",
+      "n": 778094,
+      "spike_rate": 0.1165527558366984,
+      "wis": 0.0524335907571626,
+      "wis_skill_vs_persistence": 0.049242986447252446
+    },
+    {
+      "ap": 0.25368120470757316,
+      "auc": 0.706286589903475,
+      "brier": 0.09636902292453181,
+      "cov50": 0.49273738134467043,
+      "cov80": 0.765861194148779,
+      "cov95": 0.9222227648587445,
+      "dir_right": 0.6425866763414007,
+      "h": 2,
+      "median_abs_err": 0.043059973315503236,
+      "model": "M4_boosted_trees",
+      "n": 778094,
+      "spike_rate": 0.1165527558366984,
+      "wis": 0.04849103739961867,
+      "wis_skill_vs_persistence": 0.1207317058323305
+    },
+    {
+      "ap": 0.23076287286227914,
+      "auc": 0.6891706746422641,
+      "brier": 0.09783593239535567,
+      "cov50": 0.4832693736232383,
+      "cov80": 0.7731199572288181,
+      "cov95": 0.9319940778363539,
+      "dir_right": 0.627908773013889,
+      "h": 2,
+      "median_abs_err": 0.04408272954549395,
+      "model": "M5_neural_net",
+      "n": 778094,
+      "spike_rate": 0.1165527558366984,
+      "wis": 0.04918450230451832,
+      "wis_skill_vs_persistence": 0.10815738825336596
+    },
+    {
+      "ap": 0.2430720542896754,
+      "auc": 0.7004687821018061,
+      "brier": 0.09682331299586884,
+      "cov50": 0.5123802522574393,
+      "cov80": 0.7848935989739029,
+      "cov95": 0.9378751153459608,
+      "dir_right": 0.6393525215217605,
+      "h": 2,
+      "median_abs_err": 0.04462621327986362,
+      "model": "M6_ensemble",
+      "n": 778094,
+      "spike_rate": 0.1165527558366984,
+      "wis": 0.048880757037212515,
+      "wis_skill_vs_persistence": 0.11366507786710833
+    },
+    {
+      "ap": 0.24255329795698286,
+      "auc": 0.6995383347892311,
+      "brier": 0.09691272854087268,
+      "cov50": 0.5063552732703247,
+      "cov80": 0.8048217824581606,
+      "cov95": 0.9517449048572537,
+      "dir_right": 0.6393525215217605,
+      "h": 2,
+      "median_abs_err": 0.04462621327986362,
+      "model": "M7_ensemble_conformal",
+      "n": 778094,
+      "spike_rate": 0.1165527558366984,
+      "wis": 0.048930411342876644,
+      "wis_skill_vs_persistence": 0.11276471650177855
+    },
+    {
+      "ap": 0.173678778538103,
+      "auc": 0.5676952517254531,
+      "brier": 0.1124873752397891,
+      "cov50": 0.6266257730165173,
+      "cov80": 0.8239169860659324,
+      "cov95": 0.921129908951439,
+      "dir_right": null,
+      "h": 3,
+      "median_abs_err": 0.06077242693875906,
+      "model": "M0_persistence",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.06575371920254013,
+      "wis_skill_vs_persistence": 0.0
+    },
+    {
+      "ap": 0.15285218066327724,
+      "auc": 0.5592474483567833,
+      "brier": 0.1584671988979293,
+      "cov50": 0.5009647878784683,
+      "cov80": 0.7293269154729833,
+      "cov95": 0.86504172839376,
+      "dir_right": 0.5820245747451532,
+      "h": 3,
+      "median_abs_err": 0.09352432747092698,
+      "model": "M1_seasonal_naive",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.08488113859655892,
+      "wis_skill_vs_persistence": -0.2908948668759088
+    },
+    {
+      "ap": 0.14774606133593846,
+      "auc": 0.5413760357863465,
+      "brier": 0.1155594336804133,
+      "cov50": 0.6232938279936102,
+      "cov80": 0.822859937051545,
+      "cov95": 0.9204221342373168,
+      "dir_right": 0.5374706011686243,
+      "h": 3,
+      "median_abs_err": 0.06377412827855643,
+      "model": "M2_drift_climatology",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.06681003809906068,
+      "wis_skill_vs_persistence": -0.016064777921790174
+    },
+    {
+      "ap": 0.2267825683335064,
+      "auc": 0.6559652097707022,
+      "brier": 0.10934417419109248,
+      "cov50": 0.48852139667543587,
+      "cov80": 0.776310239931674,
+      "cov95": 0.9357216666051592,
+      "dir_right": 0.6350097319435464,
+      "h": 3,
+      "median_abs_err": 0.06410600102912747,
+      "model": "M3_pooled_linear",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.061988579014492166,
+      "wis_skill_vs_persistence": 0.05726125052257891
+    },
+    {
+      "ap": 0.2826112763330194,
+      "auc": 0.7133849883785105,
+      "brier": 0.10480166607994684,
+      "cov50": 0.4689027251303518,
+      "cov80": 0.7477527823322561,
+      "cov95": 0.914375075785933,
+      "dir_right": 0.6552678944572929,
+      "h": 3,
+      "median_abs_err": 0.060541282911593816,
+      "model": "M4_boosted_trees",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.05812362549303662,
+      "wis_skill_vs_persistence": 0.11604048869084738
+    },
+    {
+      "ap": 0.28263374092228155,
+      "auc": 0.712905217473283,
+      "brier": 0.10481089763893599,
+      "cov50": 0.47134237316729843,
+      "cov80": 0.7488296015900547,
+      "cov95": 0.9142525002767834,
+      "dir_right": 0.6535248490470653,
+      "h": 3,
+      "median_abs_err": 0.060585944062994335,
+      "model": "M4_boosted_trees_no_rain",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.058172876158473705,
+      "wis_skill_vs_persistence": 0.11529147150924302
+    },
+    {
+      "ap": 0.26066867705655977,
+      "auc": 0.6941626435797468,
+      "brier": 0.1065293527505085,
+      "cov50": 0.46957491340633384,
+      "cov80": 0.759696645385098,
+      "cov95": 0.9258971736460019,
+      "dir_right": 0.6448231213027341,
+      "h": 3,
+      "median_abs_err": 0.06234306016079767,
+      "model": "M5_neural_net",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.05889746808530821,
+      "wis_skill_vs_persistence": 0.10427168531885944
+    },
+    {
+      "ap": 0.27381137531495653,
+      "auc": 0.7081262396270761,
+      "brier": 0.10516817857112763,
+      "cov50": 0.49526173166244025,
+      "cov80": 0.7727278718255579,
+      "cov95": 0.933831631335045,
+      "dir_right": 0.6541677816986272,
+      "h": 3,
+      "median_abs_err": 0.06115994605146993,
+      "model": "M6_ensemble",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.05818008257741035,
+      "wis_skill_vs_persistence": 0.11518187437885952
+    },
+    {
+      "ap": 0.2727154013231192,
+      "auc": 0.7064789008071386,
+      "brier": 0.10524179023353254,
+      "cov50": 0.5071291497740921,
+      "cov80": 0.804601458253154,
+      "cov95": 0.9511332303523321,
+      "dir_right": 0.6541677816986272,
+      "h": 3,
+      "median_abs_err": 0.06115994605146993,
+      "model": "M7_ensemble_conformal",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.058232724052305576,
+      "wis_skill_vs_persistence": 0.11438128886774823
+    },
+    {
+      "ap": 0.23065295982740108,
+      "auc": 0.5909391987716414,
+      "brier": 0.12945229379580472,
+      "cov50": 0.5674902474392071,
+      "cov80": 0.7905561240747525,
+      "cov95": 0.90675442918567,
+      "dir_right": null,
+      "h": 6,
+      "median_abs_err": 0.09531017980432566,
+      "model": "M0_persistence",
+      "n": 712377,
+      "spike_rate": 0.15465547034786356,
+      "wis": 0.0856883798638375,
+      "wis_skill_vs_persistence": 0.0
+    },
+    {
+      "ap": 0.18310154353832203,
+      "auc": 0.5675283609512188,
+      "brier": 0.1740590786711394,
+      "cov50": 0.4511670084800604,
+      "cov80": 0.688685906479294,
+      "cov95": 0.8415445754144224,
+      "dir_right": 0.5758852455417578,
+      "h": 6,
+      "median_abs_err": 0.13353139262452274,
+      "model": "M1_seasonal_naive",
+      "n": 712377,
+      "spike_rate": 0.15465547034786356,
+      "wis": 0.1122072146377613,
+      "wis_skill_vs_persistence": -0.30947994134167756
+    },
+    {
+      "ap": 0.16836943109021849,
+      "auc": 0.520040839241053,
+      "brier": 0.13727702194015892,
+      "cov50": 0.5585595829174721,
+      "cov80": 0.7866705410197129,
+      "cov95": 0.9044466623711883,
+      "dir_right": 0.5452727284798109,
+      "h": 6,
+      "median_abs_err": 0.10008864233088355,
+      "model": "M2_drift_climatology",
+      "n": 712377,
+      "spike_rate": 0.15465547034786356,
+      "wis": 0.08787558641775005,
+      "wis_skill_vs_persistence": -0.025525124379619735
+    },
+    {
+      "ap": 0.28317827747639224,
+      "auc": 0.6721169220470453,
+      "brier": 0.123973380907832,
+      "cov50": 0.46959124171611377,
+      "cov80": 0.7564800660324519,
+      "cov95": 0.9278864983007593,
+      "dir_right": 0.6387381751375406,
+      "h": 6,
+      "median_abs_err": 0.09377821118992712,
+      "model": "M3_pooled_linear",
+      "n": 712377,
+      "spike_rate": 0.15465547034786356,
+      "wis": 0.08115944366197322,
+      "wis_skill_vs_persistence": 0.05285356321429979
+    },
+    {
+      "ap": 0.32620747854061466,
+      "auc": 0.7185459031694259,
+      "brier": 0.12019871970286793,
+      "cov50": 0.4309319363202349,
+      "cov80": 0.7088774623549048,
+      "cov95": 0.8952198063665727,
+      "dir_right": 0.6508325066314967,
+      "h": 6,
+      "median_abs_err": 0.09177927478214118,
+      "model": "M4_boosted_trees",
+      "n": 712377,
+      "spike_rate": 0.15465547034786356,
+      "wis": 0.07799256633181985,
+      "wis_skill_vs_persistence": 0.08981163541948889
+    },
+    {
+      "ap": 0.30478553470536196,
+      "auc": 0.7020803515222356,
+      "brier": 0.1221299125868593,
+      "cov50": 0.43797876686080545,
+      "cov80": 0.7218579488108122,
+      "cov95": 0.9057282871288658,
+      "dir_right": 0.636777199865967,
+      "h": 6,
+      "median_abs_err": 0.09474365137648087,
+      "model": "M5_neural_net",
+      "n": 712377,
+      "spike_rate": 0.15465547034786356,
+      "wis": 0.08003239088391534,
+      "wis_skill_vs_persistence": 0.06600648756470562
+    },
+    {
+      "ap": 0.32608114883191186,
+      "auc": 0.7175102121702176,
+      "brier": 0.11972792985051844,
+      "cov50": 0.46163899171365724,
+      "cov80": 0.7434827345633,
+      "cov95": 0.9227642105233606,
+      "dir_right": 0.6499395035827414,
+      "h": 6,
+      "median_abs_err": 0.09164577163493749,
+      "model": "M6_ensemble",
+      "n": 712377,
+      "spike_rate": 0.15465547034786356,
+      "wis": 0.07723854294958037,
+      "wis_skill_vs_persistence": 0.0986112344250677
+    },
+    {
+      "ap": 0.32350262105769245,
+      "auc": 0.7137586217477825,
+      "brier": 0.11964866638787432,
+      "cov50": 0.5088850426108648,
+      "cov80": 0.8045318700631828,
+      "cov95": 0.9496320066481653,
+      "dir_right": 0.6499395035827414,
+      "h": 6,
+      "median_abs_err": 0.09164577163493749,
+      "model": "M7_ensemble_conformal",
+      "n": 712377,
+      "spike_rate": 0.15465547034786356,
+      "wis": 0.07720140854768474,
+      "wis_skill_vs_persistence": 0.09904460009208849
+    },
+    {
+      "ap": 0.3213718557964372,
+      "auc": 0.6403778173325853,
+      "brier": 0.14870471902967122,
+      "cov50": 0.5149624135637464,
+      "cov80": 0.7405908412082879,
+      "cov95": 0.8704507234918364,
+      "dir_right": null,
+      "h": 12,
+      "median_abs_err": 0.13322882365904354,
+      "model": "M0_persistence",
+      "n": 637464,
+      "spike_rate": 0.18421903040799167,
+      "wis": 0.10957033633021313,
+      "wis_skill_vs_persistence": 0.0
+    },
+    {
+      "ap": 0.193687165787365,
+      "auc": 0.5083508341078848,
+      "brier": 0.21538525073477427,
+      "cov50": 0.3676866458341177,
+      "cov80": 0.5904113800936209,
+      "cov95": 0.7577102393233186,
+      "dir_right": 0.48523131672597863,
+      "h": 12,
+      "median_abs_err": 0.1988576638040458,
+      "model": "M1_seasonal_naive",
+      "n": 637464,
+      "spike_rate": 0.18421903040799167,
+      "wis": 0.16771894461154266,
+      "wis_skill_vs_persistence": -0.5306966303917016
+    },
+    {
+      "ap": 0.16693795254828295,
+      "auc": 0.4670966976331301,
+      "brier": 0.17024187921546077,
+      "cov50": 0.4839237980497722,
+      "cov80": 0.724371886098666,
+      "cov95": 0.8587418269894457,
+      "dir_right": 0.5540125378074948,
+      "h": 12,
+      "median_abs_err": 0.14368611898173925,
+      "model": "M2_drift_climatology",
+      "n": 637464,
+      "spike_rate": 0.18421903040799167,
+      "wis": 0.11685895146104726,
+      "wis_skill_vs_persistence": -0.06651996676243077
+    },
+    {
+      "ap": 0.3387193167917987,
+      "auc": 0.6671931994779212,
+      "brier": 0.14089767595884298,
+      "cov50": 0.45006933724884857,
+      "cov80": 0.7387758367531343,
+      "cov95": 0.9196252651130103,
+      "dir_right": 0.6167906568888826,
+      "h": 12,
+      "median_abs_err": 0.1315236288004234,
+      "model": "M3_pooled_linear",
+      "n": 637464,
+      "spike_rate": 0.18421903040799167,
+      "wis": 0.10707573946086218,
+      "wis_skill_vs_persistence": 0.022767082340907963
+    },
+    {
+      "ap": 0.3870798931494928,
+      "auc": 0.7137985726273187,
+      "brier": 0.13659002745663962,
+      "cov50": 0.39115934390020457,
+      "cov80": 0.665756811365034,
+      "cov95": 0.8682968763726265,
+      "dir_right": 0.6243149304499713,
+      "h": 12,
+      "median_abs_err": 0.13134870941396393,
+      "model": "M4_boosted_trees",
+      "n": 637464,
+      "spike_rate": 0.18421903040799167,
+      "wis": 0.10407780580198867,
+      "wis_skill_vs_persistence": 0.05012789694896591
+    },
+    {
+      "ap": 0.3514467621934496,
+      "auc": 0.6998386635641808,
+      "brier": 0.13964943185583437,
+      "cov50": 0.4168549125911424,
+      "cov80": 0.7041574112420466,
+      "cov95": 0.9010155867625466,
+      "dir_right": 0.6099222821744019,
+      "h": 12,
+      "median_abs_err": 0.13503988401595052,
+      "model": "M5_neural_net",
+      "n": 637464,
+      "spike_rate": 0.18421903040799167,
+      "wis": 0.10553890786832004,
+      "wis_skill_vs_persistence": 0.03679306459134646
+    },
+    {
+      "ap": 0.3817847145661295,
+      "auc": 0.7103859494129039,
+      "brier": 0.13590475243762587,
+      "cov50": 0.4340511777920008,
+      "cov80": 0.7206932469912026,
+      "cov95": 0.9135229597279219,
+      "dir_right": 0.6253739153802091,
+      "h": 12,
+      "median_abs_err": 0.13009759526188291,
+      "model": "M6_ensemble",
+      "n": 637464,
+      "spike_rate": 0.18421903040799167,
+      "wis": 0.10174549389705005,
+      "wis_skill_vs_persistence": 0.07141387619347328
+    },
+    {
+      "ap": 0.37597563374878284,
+      "auc": 0.7053143804144181,
+      "brier": 0.13608375811417436,
+      "cov50": 0.5095424996548825,
+      "cov80": 0.8005314809934365,
+      "cov95": 0.9478605850683333,
+      "dir_right": 0.6253739153802091,
+      "h": 12,
+      "median_abs_err": 0.13009759526188291,
+      "model": "M7_ensemble_conformal",
+      "n": 637464,
+      "spike_rate": 0.18421903040799167,
+      "wis": 0.1018265611032084,
+      "wis_skill_vs_persistence": 0.07067401165646914
+    }
+  ],
+  "ladder_primary": [
+    {
+      "ap": 0.173678778538103,
+      "auc": 0.5676952517254531,
+      "brier": 0.1124873752397891,
+      "cov50": 0.6266257730165173,
+      "cov80": 0.8239169860659324,
+      "cov95": 0.921129908951439,
+      "dir_right": null,
+      "h": 3,
+      "median_abs_err": 0.06077242693875906,
+      "model": "M0_persistence",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.06575371920254013,
+      "wis_skill_vs_persistence": 0.0
+    },
+    {
+      "ap": 0.15285218066327724,
+      "auc": 0.5592474483567833,
+      "brier": 0.1584671988979293,
+      "cov50": 0.5009647878784683,
+      "cov80": 0.7293269154729833,
+      "cov95": 0.86504172839376,
+      "dir_right": 0.5820245747451532,
+      "h": 3,
+      "median_abs_err": 0.09352432747092698,
+      "model": "M1_seasonal_naive",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.08488113859655892,
+      "wis_skill_vs_persistence": -0.2908948668759088
+    },
+    {
+      "ap": 0.14774606133593846,
+      "auc": 0.5413760357863465,
+      "brier": 0.1155594336804133,
+      "cov50": 0.6232938279936102,
+      "cov80": 0.822859937051545,
+      "cov95": 0.9204221342373168,
+      "dir_right": 0.5374706011686243,
+      "h": 3,
+      "median_abs_err": 0.06377412827855643,
+      "model": "M2_drift_climatology",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.06681003809906068,
+      "wis_skill_vs_persistence": -0.016064777921790174
+    },
+    {
+      "ap": 0.2267825683335064,
+      "auc": 0.6559652097707022,
+      "brier": 0.10934417419109248,
+      "cov50": 0.48852139667543587,
+      "cov80": 0.776310239931674,
+      "cov95": 0.9357216666051592,
+      "dir_right": 0.6350097319435464,
+      "h": 3,
+      "median_abs_err": 0.06410600102912747,
+      "model": "M3_pooled_linear",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.061988579014492166,
+      "wis_skill_vs_persistence": 0.05726125052257891
+    },
+    {
+      "ap": 0.2826112763330194,
+      "auc": 0.7133849883785105,
+      "brier": 0.10480166607994684,
+      "cov50": 0.4689027251303518,
+      "cov80": 0.7477527823322561,
+      "cov95": 0.914375075785933,
+      "dir_right": 0.6552678944572929,
+      "h": 3,
+      "median_abs_err": 0.060541282911593816,
+      "model": "M4_boosted_trees",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.05812362549303662,
+      "wis_skill_vs_persistence": 0.11604048869084738
+    },
+    {
+      "ap": 0.28263374092228155,
+      "auc": 0.712905217473283,
+      "brier": 0.10481089763893599,
+      "cov50": 0.47134237316729843,
+      "cov80": 0.7488296015900547,
+      "cov95": 0.9142525002767834,
+      "dir_right": 0.6535248490470653,
+      "h": 3,
+      "median_abs_err": 0.060585944062994335,
+      "model": "M4_boosted_trees_no_rain",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.058172876158473705,
+      "wis_skill_vs_persistence": 0.11529147150924302
+    },
+    {
+      "ap": 0.26066867705655977,
+      "auc": 0.6941626435797468,
+      "brier": 0.1065293527505085,
+      "cov50": 0.46957491340633384,
+      "cov80": 0.759696645385098,
+      "cov95": 0.9258971736460019,
+      "dir_right": 0.6448231213027341,
+      "h": 3,
+      "median_abs_err": 0.06234306016079767,
+      "model": "M5_neural_net",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.05889746808530821,
+      "wis_skill_vs_persistence": 0.10427168531885944
+    },
+    {
+      "ap": 0.27381137531495653,
+      "auc": 0.7081262396270761,
+      "brier": 0.10516817857112763,
+      "cov50": 0.49526173166244025,
+      "cov80": 0.7727278718255579,
+      "cov95": 0.933831631335045,
+      "dir_right": 0.6541677816986272,
+      "h": 3,
+      "median_abs_err": 0.06115994605146993,
+      "model": "M6_ensemble",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.05818008257741035,
+      "wis_skill_vs_persistence": 0.11518187437885952
+    },
+    {
+      "ap": 0.2727154013231192,
+      "auc": 0.7064789008071386,
+      "brier": 0.10524179023353254,
+      "cov50": 0.5071291497740921,
+      "cov80": 0.804601458253154,
+      "cov95": 0.9511332303523321,
+      "dir_right": 0.6541677816986272,
+      "h": 3,
+      "median_abs_err": 0.06115994605146993,
+      "model": "M7_ensemble_conformal",
+      "n": 758716,
+      "spike_rate": 0.12990631540655528,
+      "wis": 0.058232724052305576,
+      "wis_skill_vs_persistence": 0.11438128886774823
+    }
+  ],
+  "n_fans": 3,
+  "outlook_examples": [
+    {
+      "series_id": "MWI|806|Cassava|KG|MWK",
+      "source": "template",
+      "text": "Cassava in Ngabu (MWI): a price spike by February 2027 is likely (71% chance). Middle forecast: +127% change; 8 times in 10 the change should land between +24% and +381%. Signals the model saw: this price already fell 83% in the last 3 months. A warning means get ready, not that it will happen."
+    },
+    {
+      "series_id": "SDN|1027|Sorghum (food aid)|3 KG|SDG",
+      "source": "template",
+      "text": "Sorghum (food aid) in Eddein (SDN): a price spike by February 2027 is about as likely as not (64% chance). Middle forecast: +50% change; 8 times in 10 the change should land between +8% and +125%. A warning means get ready, not that it will happen."
+    },
+    {
+      "series_id": "SDN|1025|Sorghum (food aid)|3 KG|SDG",
+      "source": "template",
+      "text": "Sorghum (food aid) in Al Fashir (SDN): a price spike by February 2027 is about as likely as not (62% chance). Middle forecast: +55% change; 8 times in 10 the change should land between +9% and +134%. A warning means get ready, not that it will happen."
+    },
+    {
+      "series_id": "BEN|2765|Cassava meal (gari, fine)|KG|XOF",
+      "source": "template",
+      "text": "Cassava meal (gari, fine) in Cov\u00e8 (BEN): a price spike by February 2027 is about as likely as not (60% chance). Middle forecast: +20% change; 8 times in 10 the change should land between +0% and +116%. Signals the model saw: this price already fell 56% in the last 3 months. A warning means get ready, not that it will happen."
+    },
+    {
+      "series_id": "CMR|2311|Potatoes|KG|XAF",
+      "source": "template",
+      "text": "Potatoes in Mokolo (CMR): a price spike by February 2027 is about as likely as not (57% chance). Middle forecast: +191% change; 8 times in 10 the change should land between +26% and +422%. Signals the model saw: this price already fell 86% in the last 3 months. A warning means get ready, not that it will happen."
+    },
+    {
+      "series_id": "TLS|9093|Rice (white, imported)|KG|USD",
+      "source": "template",
+      "text": "Rice (white, imported) in Atauro (TLS): a price spike by February 2027 is about as likely as not (54% chance). Middle forecast: +3% change; 8 times in 10 the change should land between -1% and +15%. A warning means get ready, not that it will happen."
+    }
+  ],
+  "outlook_origin": "2026-11-01",
+  "pit": [
+    0.0933933118584556,
+    0.07921804733259875,
+    0.10679885490750163,
+    0.10105098613974135,
+    0.12673780439584773,
+    0.12105583643945825,
+    0.08454415090758598,
+    0.09980677882106084,
+    0.0853889993093595,
+    0.10200522988839039
+  ],
+  "primary_horizon": 3,
+  "primary_model": "M7_ensemble_conformal",
+  "ranking": [
+    {
+      "hits_in_top_k": 0.5011363636363636,
+      "model": "M7_ensemble_conformal",
+      "months": 176,
+      "ndcg": 0.5257418838776812
+    },
+    {
+      "hits_in_top_k": 0.5290909090909091,
+      "model": "M4_boosted_trees",
+      "months": 176,
+      "ndcg": 0.5458279816215271
+    },
+    {
+      "hits_in_top_k": 0.1293181818181818,
+      "model": "M2_drift_climatology",
+      "months": 176,
+      "ndcg": 0.12837742498412708
+    },
+    {
+      "hits_in_top_k": 0.2793181818181818,
+      "model": "M0_persistence",
+      "months": 176,
+      "ndcg": 0.28240085917447916
+    },
+    {
+      "hits_in_top_k": null,
+      "model": "random order",
+      "months": 176,
+      "ndcg": 0.12323583979720673
+    }
+  ],
+  "ranking_primary": {
+    "hits_in_top_k": 0.5011363636363636,
+    "model": "M7_ensemble_conformal",
+    "months": 176,
+    "ndcg": 0.5257418838776812
+  },
+  "ranking_random": {
+    "hits_in_top_k": null,
+    "model": "random order",
+    "months": 176,
+    "ndcg": 0.12323583979720673
+  },
+  "reexecution_identical": true,
+  "reliability": [
+    {
+      "bin": 0,
+      "n": 342709,
+      "observed": 0.06101969892824525,
+      "p_mean": 0.06904218919682382
+    },
+    {
+      "bin": 1,
+      "n": 278278,
+      "observed": 0.13873895888284377,
+      "p_mean": 0.14651104724113118
+    },
+    {
+      "bin": 2,
+      "n": 102577,
+      "observed": 0.24980258732464392,
+      "p_mean": 0.23422758948152414
+    },
+    {
+      "bin": 3,
+      "n": 24368,
+      "observed": 0.3478742613263296,
+      "p_mean": 0.3416048789995281
+    },
+    {
+      "bin": 4,
+      "n": 7602,
+      "observed": 0.4223888450407787,
+      "p_mean": 0.4402993355117469
+    },
+    {
+      "bin": 5,
+      "n": 2034,
+      "observed": 0.5098328416912488,
+      "p_mean": 0.5433848431097836
+    },
+    {
+      "bin": 6,
+      "n": 866,
+      "observed": 0.5981524249422633,
+      "p_mean": 0.6437280420532333
+    },
+    {
+      "bin": 7,
+      "n": 238,
+      "observed": 0.6050420168067226,
+      "p_mean": 0.7389761186306723
+    },
+    {
+      "bin": 8,
+      "n": 33,
+      "observed": 0.7272727272727273,
+      "p_mean": 0.8447052938545455
+    },
+    {
+      "bin": 9,
+      "n": 11,
+      "observed": 0.6363636363636364,
+      "p_mean": 0.9197191722
+    }
+  ],
+  "run_id": "20261128T120014Z_confirmatory",
+  "seed": 20261108,
+  "skill_all": [
+    {
+      "clusters": 83,
+      "group": "all",
+      "h": 1,
+      "hi95": 0.12946636121892222,
+      "lo95": 0.11144609854424406,
+      "n": 800322,
+      "skill": 0.12016780212317746
+    },
+    {
+      "clusters": 83,
+      "group": "all",
+      "h": 2,
+      "hi95": 0.12342494194720466,
+      "lo95": 0.10013014968302132,
+      "n": 778094,
+      "skill": 0.11276471650177866
+    },
+    {
+      "clusters": 83,
+      "group": "all",
+      "h": 3,
+      "hi95": 0.1295523157353188,
+      "lo95": 0.09440175924874725,
+      "n": 758716,
+      "skill": 0.11438128886774834
+    },
+    {
+      "clusters": 82,
+      "group": "all",
+      "h": 6,
+      "hi95": 0.1183167880048416,
+      "lo95": 0.07355775372660273,
+      "n": 712377,
+      "skill": 0.0990446000920886
+    },
+    {
+      "clusters": 82,
+      "group": "all",
+      "h": 12,
+      "hi95": 0.09635843459752219,
+      "lo95": 0.04781174452116044,
+      "n": 637464,
+      "skill": 0.07067401165646958
+    }
+  ],
+  "stage": "confirmatory",
+  "synthetic": false,
+  "useful_by_country": [
+    {
+      "group": "AFG",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "AGO",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "ARG",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "ARM",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "BDI",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "BEN",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "BFA",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "BGD",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "BLR",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "BOL",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "BTN",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "CAF",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "CIV",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "CMR",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "COD",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "COG",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "CPV",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "DJI",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "DOM",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "DZA",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "ECU",
+      "useful_up_to_months": 3
+    },
+    {
+      "group": "EGY",
+      "useful_up_to_months": 3
+    },
+    {
+      "group": "ETH",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "GAB",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "GHA",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "GIN",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "GMB",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "GNB",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "HTI",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "IDN",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "IND",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "IRN",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "IRQ",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "JOR",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "KAZ",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "KEN",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "KGZ",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "KHM",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "LAO",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "LBN",
+      "useful_up_to_months": 3
+    },
+    {
+      "group": "LBR",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "LBY",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "LKA",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "LSO",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "MDA",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "MDG",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "MEX",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "MLI",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "MMR",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "MNG",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "MOZ",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "MRT",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "MWI",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "NAM",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "NER",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "NGA",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "NIC",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "NPL",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "PAK",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "PAN",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "PER",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "PHL",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "PSE",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "RWA",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "SDN",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "SEN",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "SLE",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "SLV",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "SOM",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "SSD",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "SWZ",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "SYR",
+      "useful_up_to_months": 2
+    },
+    {
+      "group": "TCD",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "TGO",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "TJK",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "TLS",
+      "useful_up_to_months": 6
+    },
+    {
+      "group": "TUR",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "TZA",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "UGA",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "UKR",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "YEM",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "ZMB",
+      "useful_up_to_months": 12
+    },
+    {
+      "group": "ZWE",
+      "useful_up_to_months": 12
+    }
+  ],
+  "warnings": {
+    "correct_quiet": 658702,
+    "d_prime": 0.7408901646164621,
+    "economic_value": [
+      {
+        "cost_loss": 0.05,
+        "value": 0.036200644092136094
+      },
+      {
+        "cost_loss": 0.1,
+        "value": 0.20236035834062968
+      },
+      {
+        "cost_loss": 0.2,
+        "value": 0.14579909092753787
+      },
+      {
+        "cost_loss": 0.3,
+        "value": 0.041632967791122064
+      },
+      {
+        "cost_loss": 0.4,
+        "value": 0.0106092273560467
+      },
+      {
+        "cost_loss": 0.5,
+        "value": 0.0028205596477345377
+      },
+      {
+        "cost_loss": 0.6,
+        "value": 0.00010653192914098965
+      },
+      {
+        "cost_loss": 0.7,
+        "value": -0.0007575603850030677
+      },
+      {
+        "cost_loss": 0.8,
+        "value": -0.0002130638582819794
+      }
+    ],
+    "false_alarm_rate": 0.0021994867864165027,
+    "false_alarm_ratio": 0.45631678189817726,
+    "false_alarms": 1452,
+    "h": 3,
+    "hit_rate": 0.017552403563239383,
+    "hits": 1730,
+    "hits_plus_misses": 98562,
+    "misses": 96832,
+    "model": "M7_ensemble_conformal",
+    "n": 758716,
+    "trigger_probability": 0.5
+  },
+  "world": null
+}

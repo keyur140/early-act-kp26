@@ -1,0 +1,45 @@
+{
+  "applicable": 7,
+  "checks": [
+    {
+      "checked": 133,
+      "mismatches": [],
+      "name": "number provenance",
+      "passed": true
+    },
+    {
+      "checked": 30254500,
+      "name": "WIS recomputed (pinball form)",
+      "passed": true
+    },
+    {
+      "boundary_rounding_mismatches": 0,
+      "checked": 30254500,
+      "name": "80% coverage recomputed",
+      "passed": true
+    },
+    {
+      "checked": 30254500,
+      "name": "Brier recomputed",
+      "passed": true
+    },
+    {
+      "checked": 41,
+      "mismatches": [],
+      "name": "AUC recomputed (scikit-learn)",
+      "passed": true
+    },
+    {
+      "checked": 5,
+      "name": "Holm recomputed (statsmodels)",
+      "passed": true
+    },
+    {
+      "name": "re-execution of a seeded block",
+      "passed": true,
+      "rows": 129560
+    }
+  ],
+  "not_applicable": 0,
+  "passed": 7
+}

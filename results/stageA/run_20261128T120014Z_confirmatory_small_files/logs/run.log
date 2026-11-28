@@ -1,0 +1,84 @@
+2026-11-28 12:00:38,135 INFO [20261128T120014Z_confirmatory] data {"rows": 1375487, "lock": {"stage": "confirmatory", "hidden_from": null}}
+2026-11-28 12:02:30,114 INFO [20261128T120014Z_confirmatory] guard {"passed": true}
+2026-11-28 12:02:57,241 INFO [20261128T120014Z_confirmatory] design {"rows": 878639, "series": 14513}
+2026-11-28 12:03:17,603 INFO   h=1 year=2012: trained on 50,160 rows, forecast 22,031 rows, models 7
+2026-11-28 12:03:43,151 INFO   h=1 year=2013: trained on 71,957 rows, forecast 24,530 rows, models 7
+2026-11-28 12:04:18,615 INFO   h=1 year=2014: trained on 96,145 rows, forecast 28,794 rows, models 7
+2026-11-28 12:05:00,496 INFO   h=1 year=2015: trained on 124,823 rows, forecast 33,849 rows, models 7
+2026-11-28 12:05:56,183 INFO   h=1 year=2016: trained on 158,066 rows, forecast 32,212 rows, models 7
+2026-11-28 12:06:57,524 INFO   h=1 year=2017: trained on 190,584 rows, forecast 36,704 rows, models 7
+2026-11-28 12:08:16,161 INFO   h=1 year=2018: trained on 226,500 rows, forecast 42,847 rows, models 7
+2026-11-28 12:09:42,235 INFO   h=1 year=2019: trained on 269,047 rows, forecast 48,534 rows, models 7
+2026-11-28 12:11:26,209 INFO   h=1 year=2020: trained on 316,720 rows, forecast 58,484 rows, models 7
+2026-11-28 12:13:23,858 INFO   h=1 year=2021: trained on 374,893 rows, forecast 59,361 rows, models 7
+2026-11-28 12:15:35,003 INFO   h=1 year=2022: trained on 433,922 rows, forecast 72,802 rows, models 7
+2026-11-28 12:18:47,013 INFO   h=1 year=2023: trained on 505,564 rows, forecast 89,709 rows, models 7
+2026-11-28 12:21:48,243 INFO   h=1 year=2024: trained on 593,768 rows, forecast 92,974 rows, models 7
+2026-11-28 12:25:39,778 INFO   h=1 year=2025: trained on 686,949 rows, forecast 96,137 rows, models 7
+2026-11-28 12:31:03,824 INFO   h=1 year=2026: trained on 782,495 rows, forecast 80,757 rows, models 7
+2026-11-28 12:31:24,557 INFO   h=2 year=2012: trained on 48,538 rows, forecast 22,031 rows, models 7
+2026-11-28 12:31:50,552 INFO   h=2 year=2013: trained on 70,017 rows, forecast 24,530 rows, models 7
+2026-11-28 12:32:22,321 INFO   h=2 year=2014: trained on 94,079 rows, forecast 28,794 rows, models 7
+2026-11-28 12:33:03,731 INFO   h=2 year=2015: trained on 122,438 rows, forecast 33,849 rows, models 7
+2026-11-28 12:33:54,624 INFO   h=2 year=2016: trained on 155,009 rows, forecast 32,212 rows, models 7
+2026-11-28 12:34:51,113 INFO   h=2 year=2017: trained on 188,050 rows, forecast 36,704 rows, models 7
+2026-11-28 12:36:00,416 INFO   h=2 year=2018: trained on 223,342 rows, forecast 42,847 rows, models 7
+2026-11-28 12:37:20,347 INFO   h=2 year=2019: trained on 265,493 rows, forecast 48,534 rows, models 7
+2026-11-28 12:38:55,671 INFO   h=2 year=2020: trained on 312,275 rows, forecast 58,484 rows, models 7
+2026-11-28 12:40:49,403 INFO   h=2 year=2021: trained on 369,996 rows, forecast 59,361 rows, models 7
+2026-11-28 12:42:57,571 INFO   h=2 year=2022: trained on 428,682 rows, forecast 72,802 rows, models 7
+2026-11-28 12:45:30,782 INFO   h=2 year=2023: trained on 499,268 rows, forecast 89,709 rows, models 7
+2026-11-28 12:48:26,894 INFO   h=2 year=2024: trained on 585,933 rows, forecast 92,974 rows, models 7
+2026-11-28 12:51:44,899 INFO   h=2 year=2025: trained on 679,214 rows, forecast 96,137 rows, models 7
+2026-11-28 12:58:40,975 INFO   h=2 year=2026: trained on 774,174 rows, forecast 72,973 rows, models 7
+2026-11-28 12:59:22,629 INFO   h=3 year=2012: trained on 46,932 rows, forecast 22,031 rows, models 8
+2026-11-28 13:00:18,409 INFO   h=3 year=2013: trained on 68,092 rows, forecast 24,530 rows, models 8
+2026-11-28 13:01:19,265 INFO   h=3 year=2014: trained on 92,041 rows, forecast 28,794 rows, models 8
+2026-11-28 13:02:35,452 INFO   h=3 year=2015: trained on 120,044 rows, forecast 33,849 rows, models 8
+2026-11-28 13:04:04,045 INFO   h=3 year=2016: trained on 152,008 rows, forecast 32,212 rows, models 8
+2026-11-28 13:05:48,284 INFO   h=3 year=2017: trained on 185,467 rows, forecast 36,704 rows, models 8
+2026-11-28 13:07:51,664 INFO   h=3 year=2018: trained on 220,164 rows, forecast 42,847 rows, models 8
+2026-11-28 13:10:27,201 INFO   h=3 year=2019: trained on 261,885 rows, forecast 48,534 rows, models 8
+2026-11-28 13:13:22,462 INFO   h=3 year=2020: trained on 307,959 rows, forecast 58,484 rows, models 8
+2026-11-28 13:16:37,002 INFO   h=3 year=2021: trained on 365,124 rows, forecast 59,361 rows, models 8
+2026-11-28 13:20:35,811 INFO   h=3 year=2022: trained on 423,779 rows, forecast 72,802 rows, models 8
+2026-11-28 13:25:07,180 INFO   h=3 year=2023: trained on 493,004 rows, forecast 89,709 rows, models 8
+2026-11-28 13:30:41,942 INFO   h=3 year=2024: trained on 578,199 rows, forecast 92,974 rows, models 8
+2026-11-28 13:37:23,067 INFO   h=3 year=2025: trained on 671,497 rows, forecast 96,137 rows, models 8
+2026-11-28 13:45:04,886 INFO   h=3 year=2026: trained on 766,011 rows, forecast 64,926 rows, models 8
+2026-11-28 13:45:24,113 INFO   h=6 year=2012: trained on 42,153 rows, forecast 22,031 rows, models 7
+2026-11-28 13:45:47,867 INFO   h=6 year=2013: trained on 62,294 rows, forecast 24,530 rows, models 7
+2026-11-28 13:46:19,399 INFO   h=6 year=2014: trained on 85,891 rows, forecast 28,794 rows, models 7
+2026-11-28 13:46:56,568 INFO   h=6 year=2015: trained on 112,944 rows, forecast 33,849 rows, models 7
+2026-11-28 13:47:41,397 INFO   h=6 year=2016: trained on 143,485 rows, forecast 32,212 rows, models 7
+2026-11-28 13:48:36,574 INFO   h=6 year=2017: trained on 177,640 rows, forecast 36,704 rows, models 7
+2026-11-28 13:49:38,916 INFO   h=6 year=2018: trained on 210,891 rows, forecast 42,847 rows, models 7
+2026-11-28 13:50:52,220 INFO   h=6 year=2019: trained on 251,186 rows, forecast 48,534 rows, models 7
+2026-11-28 13:52:19,681 INFO   h=6 year=2020: trained on 295,539 rows, forecast 58,484 rows, models 7
+2026-11-28 13:54:09,093 INFO   h=6 year=2021: trained on 350,558 rows, forecast 59,361 rows, models 7
+2026-11-28 13:56:15,274 INFO   h=6 year=2022: trained on 409,600 rows, forecast 72,802 rows, models 7
+2026-11-28 13:58:43,453 INFO   h=6 year=2023: trained on 474,374 rows, forecast 89,709 rows, models 7
+2026-11-28 14:01:23,771 INFO   h=6 year=2024: trained on 554,243 rows, forecast 92,974 rows, models 7
+2026-11-28 14:04:34,393 INFO   h=6 year=2025: trained on 648,619 rows, forecast 96,137 rows, models 7
+2026-11-28 14:08:14,824 INFO   h=6 year=2026: trained on 742,130 rows, forecast 40,506 rows, models 7
+2026-11-28 14:08:33,245 INFO   h=12 year=2012: trained on 32,633 rows, forecast 22,031 rows, models 7
+2026-11-28 14:08:55,236 INFO   h=12 year=2013: trained on 51,897 rows, forecast 24,530 rows, models 7
+2026-11-28 14:09:23,864 INFO   h=12 year=2014: trained on 73,928 rows, forecast 28,794 rows, models 7
+2026-11-28 14:09:58,078 INFO   h=12 year=2015: trained on 98,458 rows, forecast 33,849 rows, models 7
+2026-11-28 14:10:41,068 INFO   h=12 year=2016: trained on 127,252 rows, forecast 32,212 rows, models 7
+2026-11-28 14:11:34,915 INFO   h=12 year=2017: trained on 161,101 rows, forecast 36,704 rows, models 7
+2026-11-28 14:12:33,634 INFO   h=12 year=2018: trained on 193,313 rows, forecast 42,847 rows, models 7
+2026-11-28 14:13:49,269 INFO   h=12 year=2019: trained on 230,017 rows, forecast 48,534 rows, models 7
+2026-11-28 14:15:13,258 INFO   h=12 year=2020: trained on 272,864 rows, forecast 58,484 rows, models 7
+2026-11-28 14:16:51,420 INFO   h=12 year=2021: trained on 321,398 rows, forecast 59,361 rows, models 7
+2026-11-28 14:18:36,747 INFO   h=12 year=2022: trained on 379,882 rows, forecast 72,802 rows, models 7
+2026-11-28 14:20:41,720 INFO   h=12 year=2023: trained on 439,243 rows, forecast 89,709 rows, models 7
+2026-11-28 14:23:03,432 INFO   h=12 year=2024: trained on 512,045 rows, forecast 92,974 rows, models 7
+2026-11-28 14:25:45,542 INFO   h=12 year=2025: trained on 601,754 rows, forecast 87,767 rows, models 7
+2026-11-28 15:07:17,908 INFO [20261128T120014Z_confirmatory] backtest {"rows": 32368950}
+2026-11-28 15:38:16,927 INFO   forecast h=1: 7,017 series, 8 models
+2026-11-28 15:58:12,686 INFO   forecast h=2: 7,017 series, 8 models
+2026-11-28 16:16:21,658 INFO   forecast h=3: 7,017 series, 8 models
+2026-11-28 16:31:29,122 INFO   forecast h=6: 7,017 series, 8 models
+2026-11-28 16:43:40,134 INFO   forecast h=12: 7,017 series, 8 models
+2026-11-28 16:44:07,950 INFO [20261128T120014Z_confirmatory] outlook {"origin": "2026-11-01", "series": 7017, "explainer": "template"}

@@ -1,0 +1,232 @@
+{
+  "project": {
+    "name": "EARLY-ACT KP26",
+    "package": "earlyact",
+    "version": "0.1.0",
+    "master_seed": 20261108
+  },
+  "periods": {
+    "data_start": "2005-01",
+    "dev_start": "2008-01",
+    "dev_end": "2019-12",
+    "lock_start": "2020-01",
+    "first_test_origin": "2012-01",
+    "live_first_issue": "2027-01",
+    "live_n_issues": 12
+  },
+  "unit": {
+    "categories": [
+      "cereals and tubers"
+    ],
+    "price_types": [
+      "Retail"
+    ],
+    "price_flags": [
+      "actual",
+      "aggregate",
+      "actual,aggregate"
+    ],
+    "min_history_months": 36,
+    "max_gap_fill_months": 2,
+    "min_series_per_country": 1
+  },
+  "target": {
+    "horizons": [
+      1,
+      2,
+      3,
+      6,
+      12
+    ],
+    "primary_horizon": 3,
+    "spike_z": 1.0,
+    "severe_z": 2.0,
+    "min_changes_for_threshold": 24,
+    "min_sd": 0.01
+  },
+  "quantiles": [
+    0.025,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.975
+  ],
+  "publication_lag_months": {
+    "prices": 1,
+    "fx": 1,
+    "rainfall": 1,
+    "conflict": 1,
+    "global_index": 1
+  },
+  "features": {
+    "rain_window_months": 3,
+    "rain_clim_min_years": 10,
+    "conflict_radius_km": 50,
+    "conflict_window_months": 3
+  },
+  "models": {
+    "ladder": [
+      "M0_persistence",
+      "M1_seasonal_naive",
+      "M2_drift_climatology",
+      "M3_pooled_linear",
+      "M4_boosted_trees",
+      "M5_neural_net",
+      "M6_ensemble",
+      "M7_ensemble_conformal"
+    ],
+    "primary": "M7_ensemble_conformal",
+    "climatology_prior_months": 10,
+    "baseline_primary": "M0_persistence",
+    "baseline_secondary": "M1_seasonal_naive",
+    "ensemble_members": [
+      "M3_pooled_linear",
+      "M4_boosted_trees",
+      "M5_neural_net"
+    ],
+    "refit_every_months": 12,
+    "safety_cap_log": 1.6094,
+    "gbm": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "nn": {
+      "hidden": [
+        64,
+        32
+      ],
+      "epochs": 60,
+      "batch_size": 512,
+      "learning_rate": 0.002,
+      "weight_decay": 0.0001,
+      "patience": 8
+    },
+    "conformal": {
+      "calibration_months": 24,
+      "min_calibration_points": 200
+    }
+  },
+  "evaluation": {
+    "trigger_probability": 0.5,
+    "ndcg_k": 25,
+    "bootstrap_resamples": 2000,
+    "cluster": "country",
+    "alpha": 0.05,
+    "coverage_equivalence_margin": 0.05,
+    "cost_loss_ratios": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ]
+  },
+  "focus_country": "IND",
+  "regions": {
+    "east_africa": [
+      "BDI",
+      "DJI",
+      "ETH",
+      "KEN",
+      "RWA",
+      "SDN",
+      "SOM",
+      "SSD",
+      "TZA",
+      "UGA"
+    ],
+    "india": [
+      "IND"
+    ],
+    "sahel_west_africa": [
+      "BFA",
+      "MLI",
+      "NER",
+      "TCD",
+      "MRT",
+      "SEN",
+      "NGA",
+      "GMB",
+      "GNB",
+      "GIN"
+    ],
+    "southern_africa": [
+      "MOZ",
+      "MWI",
+      "ZMB",
+      "ZWE",
+      "MDG",
+      "LSO",
+      "SWZ",
+      "AGO",
+      "NAM"
+    ],
+    "asia": [
+      "AFG",
+      "PAK",
+      "BGD",
+      "NPL",
+      "MMR",
+      "LKA",
+      "IND",
+      "IDN",
+      "PHL",
+      "KHM",
+      "LAO",
+      "TJK",
+      "KGZ"
+    ],
+    "middle_east_north_africa": [
+      "YEM",
+      "SYR",
+      "IRQ",
+      "LBN",
+      "JOR",
+      "PSE",
+      "LBY",
+      "EGY",
+      "DZA",
+      "TUN"
+    ],
+    "latin_america_caribbean": [
+      "HTI",
+      "COL",
+      "VEN",
+      "ECU",
+      "PER",
+      "BOL",
+      "GTM",
+      "HND",
+      "NIC",
+      "SLV",
+      "DOM"
+    ]
+  },
+  "explainer": {
+    "enabled": true,
+    "model": "qwen2.5:7b",
+    "temperature": 0,
+    "max_retries": 1,
+    "timeout_s": 120
+  },
+  "site": {
+    "title": "EARLY-ACT KP26",
+    "traffic_light": {
+      "green_below": 0.2,
+      "red_from": 0.5
+    },
+    "map_raster_step": 4
+  }
+}
