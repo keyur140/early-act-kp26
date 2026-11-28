@@ -6,7 +6,7 @@
 Every problem found while building or running EARLY-ACT KP26, in easy words, with what was done. The source is
 `docs/issues_log.yaml`.
 
-Totals: 14 issues: 8 fixed, 1 open, 1 decided by the author, 4 designed in from earlier projects.
+Totals: 15 issues: 8 fixed, 1 open, 1 decided by the author, 4 designed in from earlier projects.
 
 | # | Date | Problem | How it was found | What was done | Status |
 |---|---|---|---|---|---|
@@ -24,5 +24,6 @@ Totals: 14 issues: 8 fixed, 1 open, 1 decided by the author, 4 designed in from 
 | 13 | 2026-11-27 | `.env.example` mentioned an `earlyact osf-upload` command that does not exist. | Pre-registration audit (reading every file before publishing). | The comment now points to `tools/osf_upload.py`, a helper outside the code fingerprint that uploads files to OSF with the token from the environment. No code inside the fingerprint was changed. | fixed (documentation), before registration |
 | 14 | 2026-11-27 | The all-country exploratory run of 2026-11-20 was not yet listed in the preregistration's disclosure of prior runs (section 2.3). | The audit script tools/audit_release.py (check D: every run on disk must be disclosed). | Added to section 2.3 with its data and run fingerprints (preregistration draft v0.3). No method or setting changed. | fixed (v0.3 of the plan), before registration |
 | 15 | 2026-11-28 | Three runs that were deleted and repeated on 2026-11-08 (an India run hit by issue 12 and two early fake-world W1 runs) were in runs/index.csv but not named in the preregistration's list of prior runs (section 2.3). | Comparing runs/index.csv with the run folders while preparing the OSF deposit (the audit only checked folders on disk). | Named with their fingerprints in section 2.3 (plan draft v0.4) and in the OSF foreknowledge answer. All used development years only; no method or setting changed. | fixed (v0.4 of the plan), before registration |
+| 16 | 2026-11-28 | `python -m earlyact score` scores every target month that already has a price; it does not itself wait for the vintage date (first snapshot fetched at least 2 full months after the end of the target month). Because the first valid scoring is kept, a forecast scored too early would keep its early score. | Reading the scoring code while building the monthly GitHub routine, before any live issue exists. | Handled outside the frozen code: `tools/live_cycle.py score` (used by the monthly routine) gives the frozen score command only the prices of target months that have passed their vintage date. docs/LIVE_PROTOCOL.md says to use it instead of `score`. No forecast has been scored yet, so no result is affected. A test checks the cut-off. Will be built into the score command in the next version and recorded in docs/deviations.md. | handled by procedure (tools/live_cycle.py), before any live issue |
 
 To add a problem: add an entry to `docs/issues_log.yaml` and run `python tools/issues_md.py`.
