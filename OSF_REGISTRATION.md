@@ -32,3 +32,8 @@ Any change after registration is recorded in `docs/deviations.md`.
 ## Use of AI tools
 
 The research idea, questions, hypotheses and design choices are the author's. The code and the plan were written with help from an AI assistant (Claude, by Anthropic) under the author's direction and reviewed by the author, who takes full responsibility.
+
+## Stage A results (28 Nov 2026)
+
+- **Results registration:** https://osf.io/q3my5/ (Open-Ended Registration, submitted 2026-11-28 19:15 UTC, public after the author's email approval or automatically within 48 hours). It holds the preprint, the registered Stage A results (target months 2020-01 onward), the full sealed run `20261128T120014Z_confirmatory` with its 3.9 GB forecast table, the two stopped starts, the disclosures and the tools: 61 files, each checked by SHA-256 after upload.
+- **Preprint:** submitted to SocArXiv on 2026-11-28 (https://osf.io/preprints/socarxiv/zbfeq_v1/, pre-moderation: public after the SocArXiv moderators accept it). Same PDF as in the results registration (SHA-256 `84da9025d89ca65188f7...`). OSF's general preprint server no longer takes new submissions.

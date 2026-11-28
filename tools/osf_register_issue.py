@@ -32,6 +32,10 @@ API = "https://api.osf.io/v2"
 SCHEMA = "6afb9b928dd335a001daa56c"          # Open-Ended Registration
 CC_BY = "563c1cf88c5e4a3877f9e96a"           # CC-By Attribution 4.0 International
 MAIN_DOI = "10.17605/OSF.IO/8EYXK"
+# OSF refuses to register without a subject. The same subjects as the main registration (osf.io/8eyxk):
+SUBJECTS = ["584240da54be81056cecac48", "584240da54be81056cecabde", "584240d954be81056ceca975",   # Social and Behavioral
+            "584240d954be81056ceca9a1", "584240d954be81056ceca973", "584240da54be81056cecaad3",   # Sci. > Agri. Econ. > Food
+            "584240da54be81056cecabbb", "584240da54be81056cecaca8"]                               # Security; Stats; AI
 NOT_YET = ("Data does not yet exist. No part of the data that will be used for this analysis plan exists, "
            "and no part will be generated until after this plan is registered.")
 
@@ -46,6 +50,15 @@ def call(method: str, url: str, body: dict | None = None) -> dict:
             return json.loads(b) if b else {}
     except urllib.error.HTTPError as e:
         sys.exit(f"OSF {method} {url.split('?')[0]} failed ({e.code}): {e.read().decode('utf-8', 'ignore')[:400]}")
+
+
+def set_subjects(draft: str) -> None:
+    """Attach SUBJECTS to a draft registration and check they are stored."""
+    call("PUT", f"{API}/draft_registrations/{draft}/relationships/subjects/",
+         {"data": [{"type": "subjects", "id": i} for i in SUBJECTS]})
+    got = {x["id"] for x in call("GET", f"{API}/draft_registrations/{draft}/subjects/?page%5Bsize%5D=50")["data"]}
+    if got != set(SUBJECTS):
+        sys.exit(f"subjects not stored: {sorted(set(SUBJECTS) - got)}")
 
 
 def main() -> None:
@@ -83,6 +96,7 @@ def main() -> None:
                        "node_license": {"year": month[:4], "copyright_holders": ["KEYUR SHAILESHKUMAR PATEL"]},
                        "registration_responses": answers},
         "relationships": {"license": {"data": {"type": "licenses", "id": CC_BY}}}}})
+    set_subjects(draft)
     done = []
     for f in sorted(p for p in folder.rglob("*") if p.is_file()):
         rel = f.relative_to(folder)

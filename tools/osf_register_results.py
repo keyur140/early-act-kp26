@@ -41,15 +41,20 @@ def main() -> None:
     ap.add_argument("--title", required=True)
     ap.add_argument("--summary-file", required=True)
     ap.add_argument("--submit", action="store_true")
+    ap.add_argument("--resume", nargs=2, metavar=("DRAFT", "NODE"),
+                    help="continue an interrupted upload: files already on OSF with the same SHA-256 are kept")
     a = ap.parse_args()
     folder = Path(a.folder).resolve()
     summary = Path(a.summary_file).read_text(encoding="utf-8").strip()
     for c in "<>&":
         summary = summary.replace(c, " ")
     answers = {"432-2": summary, "432-4": option("Analyses in this plan have been conducted already")}
-    d = ori.call("POST", f"{ori.API}/draft_registrations/", {"data": {"type": "draft_registrations", "relationships": {
-        "registration_schema": {"data": {"type": "registration-schemas", "id": ori.SCHEMA}}}}})["data"]
-    draft, node = d["id"], d["relationships"]["branched_from"]["data"]["id"]
+    if a.resume:
+        draft, node = a.resume
+    else:
+        d = ori.call("POST", f"{ori.API}/draft_registrations/", {"data": {"type": "draft_registrations", "relationships": {
+            "registration_schema": {"data": {"type": "registration-schemas", "id": ori.SCHEMA}}}}})["data"]
+        draft, node = d["id"], d["relationships"]["branched_from"]["data"]["id"]
     print(f"draft {draft} (files in draft node {node})")
     ori.call("PATCH", f"{ori.API}/draft_registrations/{draft}/", {"data": {"id": draft, "type": "draft_registrations",
         "attributes": {"title": a.title, "description": summary[:1000], "category": "data",
@@ -57,11 +62,19 @@ def main() -> None:
                        "node_license": {"year": "2026", "copyright_holders": ["KEYUR SHAILESHKUMAR PATEL"]},
                        "registration_responses": answers},
         "relationships": {"license": {"data": {"type": "licenses", "id": ori.CC_BY}}}}})
+    ori.set_subjects(draft)
     done = []
     for f in sorted(p for p in folder.rglob("*") if p.is_file()):
         base = "/"
         for part in f.relative_to(folder).parts[:-1]:
             base = osf_upload.ensure_folder(f"draft:{node}", base, part)
+        if a.resume:
+            have = osf_upload.list_folder(f"draft:{node}", base).get(f.name)
+            h = ((have or {}).get("attributes", {}).get("extra") or {}).get("hashes", {}).get("sha256")
+            if h and h == osf_upload.sha256(f):
+                print(f"kept {f.name} (already on OSF, SHA-256 matches)")
+                done.append({"name": f.name, "osf_path": have["attributes"]["path"], "sha256": h, "bytes": f.stat().st_size})
+                continue
         done.append(osf_upload.upload_file(f"draft:{node}", base, f))
     stored = ori.call("GET", f"{ori.API}/draft_registrations/{draft}/")["data"]["attributes"]["registration_responses"]
     bad = [k for k, v in answers.items() if stored.get(k) != v]
