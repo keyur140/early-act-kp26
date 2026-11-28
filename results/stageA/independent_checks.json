@@ -1,0 +1,100 @@
+{
+ "checks": [
+  {
+   "name": "Appendix A.1 dates against the run summary and the raw WFP files",
+   "passed": true,
+   "countries": 87,
+   "identical_to_raw_first_and_last": 80,
+   "problems": [],
+   "latest_month_printed": "2026-11",
+   "snapshot_last_month": "2026-11"
+  },
+  {
+   "name": "Holm recomputed with statsmodels",
+   "passed": true,
+   "values": [
+    {
+     "table": "hypotheses.csv",
+     "id": "H1a",
+     "p": 0.0004997501249375312,
+     "p_holm_table": 0.002498750624687656,
+     "p_holm_statsmodels": 0.002498750624687656,
+     "same": true
+    },
+    {
+     "table": "hypotheses.csv",
+     "id": "H1b",
+     "p": 0.0004997501249375312,
+     "p_holm_table": 0.002498750624687656,
+     "p_holm_statsmodels": 0.002498750624687656,
+     "same": true
+    },
+    {
+     "table": "hypotheses.csv",
+     "id": "H2",
+     "p": 0.0004997501249375312,
+     "p_holm_table": 0.002498750624687656,
+     "p_holm_statsmodels": 0.002498750624687656,
+     "same": true
+    },
+    {
+     "table": "hypotheses.csv",
+     "id": "H3",
+     "p": 0.0004997501249375312,
+     "p_holm_table": 0.002498750624687656,
+     "p_holm_statsmodels": 0.002498750624687656,
+     "same": true
+    },
+    {
+     "table": "hypotheses.csv",
+     "id": "H4",
+     "p": 0.13143428285857073,
+     "p_holm_table": 0.13143428285857073,
+     "p_holm_statsmodels": 0.13143428285857073,
+     "same": true
+    },
+    {
+     "table": "hypotheses_focus_IND.csv",
+     "id": "H1a",
+     "p": 0.0004997501249375312,
+     "p_holm_table": 0.002498750624687656,
+     "p_holm_statsmodels": 0.002498750624687656,
+     "same": true
+    },
+    {
+     "table": "hypotheses_focus_IND.csv",
+     "id": "H1b",
+     "p": 0.0004997501249375312,
+     "p_holm_table": 0.002498750624687656,
+     "p_holm_statsmodels": 0.002498750624687656,
+     "same": true
+    },
+    {
+     "table": "hypotheses_focus_IND.csv",
+     "id": "H2",
+     "p": 0.0004997501249375312,
+     "p_holm_table": 0.002498750624687656,
+     "p_holm_statsmodels": 0.002498750624687656,
+     "same": true
+    },
+    {
+     "table": "hypotheses_focus_IND.csv",
+     "id": "H3",
+     "p": 0.001999000499750125,
+     "p_holm_table": 0.00399800099950025,
+     "p_holm_statsmodels": 0.00399800099950025,
+     "same": true
+    },
+    {
+     "table": "hypotheses_focus_IND.csv",
+     "id": "H4",
+     "p": 1.0,
+     "p_holm_table": 1.0,
+     "p_holm_statsmodels": 1.0,
+     "same": true
+    }
+   ]
+  }
+ ],
+ "passed": true
+}

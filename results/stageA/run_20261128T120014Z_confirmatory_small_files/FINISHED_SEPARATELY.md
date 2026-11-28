@@ -1,0 +1,3 @@
+# How this run folder was sealed
+
+This run wrote every result (all tables, summary.json, the report PDF, figures and the outlook) in one uninterrupted pass of the frozen code, then ran out of memory inside its own final self-check, which reloads the 32-million-row forecast table while the first copy is still in memory. The frozen self-check was then run on its own (python -m earlyact verify-run) and stored here as verification.json, and the folder was sealed by tools/finish_stopped_run.py with the frozen integrity functions. Not done: the demo website (site/ is empty), and the verification line was not added to summary.json or the report PDF (see verification.json). No result file was changed. See ISSUES.md #19 and docs/deviations.md #2.

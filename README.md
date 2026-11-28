@@ -54,6 +54,12 @@ Before a famine or forced displacement, the price of staple food usually jumps: 
 
 ![The Easy view of the example website for India (57 city markets). A practice example made from December 2019 data, not a current warning. The map background in this screenshot is simplified.](docs/img/website_india_easy.png)
 
+## Stage A result (registered test on the hidden years, 28 Nov 2026)
+
+> **Key result (from `results/stageA/registered`, target months 2020-01 to 2026-11):** three months ahead the main model had 11.3% less error than "no change" over 516,400 forecasts in 81 countries, and its 80% ranges held the real price 80.9% of the time. Supported: H1a, H1b, H2, H3. Not supported: H4 (rainfall). The red warnings are weak: they came before 1.7% of spikes.
+
+Full paper: [`docs/STAGE_A_PREPRINT.md`](docs/STAGE_A_PREPRINT.md) ([PDF](docs/Stage_A_Preprint.pdf)). Every number in it is read from the run files. Problems and changes are disclosed in [`ISSUES.md`](ISSUES.md) (#17 to #20) and [`docs/deviations.md`](docs/deviations.md) (#2, #3).
+
 ## Results so far (practice runs, not findings)
 
 > **Honest note:** these numbers come from the years 2012 to 2019, which were also used to build the models. They are a rehearsal. The registered tests (hidden years from 2020, then 12 live months in 2027) will give the real answer.

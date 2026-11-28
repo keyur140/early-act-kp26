@@ -48,6 +48,7 @@ JOBS = [  # source, PDF, small label on the banner
     ("docs/IMPACT.md", "docs/EARLY-ACT_Impact_and_Recognition.pdf", "IMPACT AND RECOGNITION"),
     ("docs/EXPLORATORY_RESULTS.md", "docs/Exploratory_Results.pdf", "PRACTICE RESULTS"),
     ("docs/LIVE_PROTOCOL.md", "docs/Live_Protocol.pdf", "LIVE PROTOCOL"),
+    ("docs/STAGE_A_PREPRINT.md", "docs/Stage_A_Preprint.pdf", "STAGE A PREPRINT"),
     ("docs/DATA_CARD.md", "docs/Data_Card.pdf", "DATA CARD"),
     ("docs/MODEL_CARD.md", "docs/Model_Card.pdf", "MODEL CARD"),
     ("prereg/OSF_SUBMISSION_GUIDE.md", "prereg/OSF_Submission_Guide.pdf", "REGISTRATION GUIDE"),
