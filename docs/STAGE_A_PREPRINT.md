@@ -20,7 +20,7 @@ Run `20261128T120014Z_confirmatory` · run fingerprint `70ab362a47dbda9671c46ebd
 
 ## Abstract
 
-**Background.** Local food price spikes can push households into hunger long before a crisis is declared. Forecasts that are tested honestly, on years the builders could not see, are rare.
+**Background.** This project asks, under rules fixed in advance, whether free open data can forecast local staple food prices a few months ahead and warn of sudden price spikes (plan, section 1). Stage A answers this on past years that the code kept hidden from the author until after registration.
 **Methods.** We preregistered (https://doi.org/10.17605/OSF.IO/8EYXK) a ladder of eight forecasting models, from 'no change' to an ensemble with conformal calibration (primary model M7), for 28,187 monthly price series (4,759 markets, 87 countries; WFP prices, CHIRPS rainfall, conflict events). Models were refit every year on what was known at the time (rolling origin) and scored on target months from 2020-01 onward, which the code kept hidden until this single run. Five hypotheses (H1a to H4) were tested at 3 months ahead with Holm correction and resampling by country.
 **Results.** On 516,400 forecasts 3 months ahead, M7's weighted interval score was 11.3% lower than persistence; 80% interval coverage was 80.9% and 95% coverage 95.3%; spike AUC was 0.706. Supported: H1a, H1b, H2, H3; not supported: H4. At the registered trigger, warnings caught only 1.7% of spikes, with a false alarm ratio of 44.9%: as a spike alarm at this trigger the system is not yet useful, while its price forecasts are.
 **Conclusions.** On years it had never seen, the main model beat 'no change' at 3 months under the registered test. H4 was not supported. The live test in 2027 will check whether this holds on months that did not exist when the plan was registered.
@@ -34,6 +34,7 @@ Run `20261128T120014Z_confirmatory` · run fingerprint `70ab362a47dbda9671c46ebd
 - Future-data guard: passed at 3 cut-off points. Re-running one seeded block gave identical forecasts: True. Independent checks (frozen verifier): 7 of 7 passed.
 - Registered Stage A results folder `results/stageA/registered` (made by `tools/stageA_registered.py` from the run's forecast table, SHA-256 `b6f294e5df49d667a7c6e7516538aeb654161f263eb4c5ed7970da03f4c9a72b`): 22,145,912 forecast rows with target months 2020-01 to 2026-11 (rows whose real value is not yet known are not scored). Every row-level score in it (WIS, coverage, Brier) is one of the rows the frozen verifier recomputed.
 - Countries: Of the 87 countries in the data, 81 have scored 3-month forecasts for target months 2020-01 onward. The other 6 have none: Eritrea, Gabon, Georgia, Nicaragua have no price after 2020-01; Fiji (16 months of prices), Venezuela (34 months of prices) have fewer than the registered minimum of 36 months of prices.
+- Checks written without the project's code (`tools/stageA_independent_checks.py`): Appendix A.1 dates against the run summary and the raw WFP files: passed; Holm recomputed with statsmodels: passed (all 87 countries; 80 identical to the raw first and last month, the rest start later or end earlier because of the registered series filters; no month after 2026-11).
 - Command: `python -m earlyact run --stage confirmatory --snapshot data/raw/20261127T185811Z --no-llm` (the plain-language explainer was not used, as registered).
 
 ## 2. Things that went wrong, and changes from the plan
@@ -58,6 +59,8 @@ All are logged in `ISSUES.md` and `docs/deviations.md`. None changed a model, a 
 | H4 | Satellite rainfall makes the boosted trees more accurate | 516,400 (81) | -0.1% (95% CI -0.2% to +0.1%) | 0.131 | 0.131 | **not supported** | +0.0%; better in 42 of 81 (agrees) |
 
 Effect: relative change in mean error (WIS for H1a, H1b, H4; Brier score for H2) against the comparison; negative means less error. For H3 it is the coverage itself. p: resampling by country (2,000 resamples, so the smallest possible p is 1/2,001 = 0.0005); Holm: corrected for the five questions (smallest possible 0.0025). Equal-weight check: every country counts the same.
+
+Exact values, unrounded: H1a p = 0.0004997501249, Holm p = 0.002498750625; H1b p = 0.0004997501249, Holm p = 0.002498750625; H2 p = 0.0004997501249, Holm p = 0.002498750625; H3 p = 0.0004997501249, Holm p = 0.002498750625; H4 p = 0.1314342829, Holm p = 0.1314342829. When several raw p-values sit at the resampling floor, Holm gives each of them the same adjusted value.
 
 ### 3.1 Registered focus check: IND only
 
@@ -131,7 +134,7 @@ Ranking the markets most at risk each month (NDCG): main model 0.577 vs random o
 
 - This is an observational forecasting test on past years; it says nothing about cause and effect.
 - Prices are WFP market series, which are uneven across countries and years; some countries have few markets.
-- The hidden years include the COVID-19 period and the 2022 price shock, which may not be typical.
+- The hidden years (2020-01 to 2026-11) are one stretch of time; results on other years may differ. The live stage tests months that did not exist at registration.
 - The author saw the development years (to 2019) while building the models (disclosed in the plan).
 
 ## 7. Use of AI assistants
@@ -143,6 +146,7 @@ An AI coding assistant (Claude, by Anthropic) helped write code, documents and t
 - Code: https://github.com/keyur140/early-act-kp26 (MIT). Plan and data snapshot fingerprints: https://doi.org/10.17605/OSF.IO/8EYXK.
 - Run folder `20261128T120014Z_confirmatory` with SHA256SUMS; re-check with `python -m earlyact verify-run runs/20261128T120014Z_confirmatory`.
 - Data sources and licences: `docs/DATA_CARD.md`.
+- Every table in this paper is also a machine-readable file: `results/stageA/registered/tables/*.csv`, `results/stageA/registered/country_details.csv` and `summary.json` (Appendix A.1 is `data.by_country` in it). If a PDF reader garbles a table, use those files or the Markdown version `docs/STAGE_A_PREPRINT.md`.
 
 ## Appendix A. Full results, every country
 

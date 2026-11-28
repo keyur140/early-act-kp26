@@ -198,6 +198,7 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "docs" / "STAGE_A_PREPRINT.md"))
     ap.add_argument("--draft-from-practice", action="store_true")
     ap.add_argument("--registered", help="output folder of tools/stageA_registered.py (the registered Stage A period)")
+    ap.add_argument("--checks", help="results/stageA/independent_checks.json from tools/stageA_independent_checks.py")
     ap.add_argument("--timeline", help="results/stageA/timeline.json from tools/stageA_timeline.py")
     ap.add_argument("--details", help="country_details.csv from tools/stageA_country_tables.py (adds the full appendix)")
     a = ap.parse_args()
@@ -230,6 +231,7 @@ def main() -> None:
     lad = LAD[LAD["h"] == ph].set_index("model")
 
     TL = json.loads(Path(a.timeline).read_text()) if a.timeline else {}
+    IC = json.loads(Path(a.checks).read_text()) if a.checks else {}
     CE = json.loads((run / "config_effective.json").read_text()) if (run / "config_effective.json").exists() else {}
     B_RES = int(CE.get("evaluation", {}).get("bootstrap_resamples", 2000))
     this_start = next((r for r in TL.get("stage_a_starts", []) if r["run"] == run.name), None)
@@ -286,8 +288,9 @@ def main() -> None:
          f"> - Its 80% ranges held the real price {pct(hd['cov80'])} of the time (the honest answer is about 80%).",
          f"> - Registered questions passed: {', '.join(yes) or 'none'}. Not passed: {', '.join(no) or 'none'}. Weak and failed results are reported in full.",
          "", "## Abstract", "",
-         f"**Background.** Local food price spikes can push households into hunger long before a crisis is declared. "
-         f"Forecasts that are tested honestly, on years the builders could not see, are rare.",
+         "**Background.** This project asks, under rules fixed in advance, whether free open data can forecast local staple food "
+         "prices a few months ahead and warn of sudden price spikes (plan, section 1). Stage A answers this on past years that "
+         "the code kept hidden from the author until after registration.",
          f"**Methods.** We preregistered (https://doi.org/{DOI}) a ladder of eight forecasting models, from 'no change' "
          f"to an ensemble with conformal calibration (primary model M7), for {D['series']:,} monthly price series "
          f"({D['markets']:,} markets, {D['countries']} countries; WFP prices, CHIRPS rainfall, conflict events). Models were refit every "
@@ -327,6 +330,11 @@ def main() -> None:
              f"{RS['first_target']} to {RS['last_target']} (rows whose real value is not yet known are not scored). "
              "Every row-level score in it (WIS, coverage, Brier) is one of the rows the frozen verifier recomputed."] if RS else []),
           *([f"- Countries: {drop_txt}"] if drop_txt else []),
+          *([f"- Checks written without the project's code (`tools/stageA_independent_checks.py`): "
+             + "; ".join(f"{c['name']}: {'passed' if c['passed'] else 'FAILED'}" for c in IC["checks"])
+             + (f" (all {IC['checks'][0]['countries']} countries; {IC['checks'][0]['identical_to_raw_first_and_last']} identical to the raw first "
+                f"and last month, the rest start later or end earlier because of the registered series filters; no month after "
+                f"{IC['checks'][0]['snapshot_last_month']})." if IC['checks'][0].get('countries') else ".")] if IC else []),
           "- Command: `python -m earlyact run --stage confirmatory --snapshot data/raw/20261127T185811Z --no-llm` "
           "(the plain-language explainer was not used, as registered).", ""]
 
@@ -357,7 +365,9 @@ def main() -> None:
           "", "Effect: relative change in mean error (WIS for H1a, H1b, H4; Brier score for H2) against the comparison; "
           "negative means less error. For H3 it is the coverage itself. "
           f"p: resampling by country ({B_RES:,} resamples, so the smallest possible p is 1/{B_RES + 1:,} = {1 / (B_RES + 1):.4f}); "
-          f"Holm: corrected for the five questions (smallest possible {5 / (B_RES + 1):.4f}). Equal-weight check: every country counts the same.", ""]
+          f"Holm: corrected for the five questions (smallest possible {5 / (B_RES + 1):.4f}). Equal-weight check: every country counts the same.",
+          "", "Exact values, unrounded: " + "; ".join(f"{r['id']} p = {num(r['p']):.10g}, Holm p = {num(r['p_holm']):.10g}" for _, r in H.iterrows())
+          + ". When several raw p-values sit at the resampling floor, Holm gives each of them the same adjusted value.", ""]
     if F is not None:
         fc = F["focus_country"].iloc[0]
         L += [f"### 3.1 Registered focus check: {fc} only", ""] + hyp_rows(F.drop(columns=["focus_country"]), "markets") + [""]
@@ -406,7 +416,8 @@ def main() -> None:
           "## 6. Limitations", "",
           "- This is an observational forecasting test on past years; it says nothing about cause and effect.",
           "- Prices are WFP market series, which are uneven across countries and years; some countries have few markets.",
-          "- The hidden years include the COVID-19 period and the 2022 price shock, which may not be typical.",
+          f"- The hidden years ({RS.get('first_target', lock_m)} to {RS.get('last_target', 'the end of the snapshot')}) are one stretch of time; "
+          "results on other years may differ. The live stage tests months that did not exist at registration.",
           "- The author saw the development years (to 2019) while building the models (disclosed in the plan).", "",
           "## 7. Use of AI assistants", "",
           "An AI coding assistant (Claude, by Anthropic) helped write code, documents and this text under the author's direction. "
@@ -416,7 +427,10 @@ def main() -> None:
           "## 8. Data, code and how to check", "",
           f"- Code: {REPO} (MIT). Plan and data snapshot fingerprints: https://doi.org/{DOI}.",
           f"- Run folder `{S['run_id']}` with SHA256SUMS; re-check with `python -m earlyact verify-run runs/{S['run_id']}`.",
-          "- Data sources and licences: `docs/DATA_CARD.md`.", "",
+          "- Data sources and licences: `docs/DATA_CARD.md`.",
+          "- Every table in this paper is also a machine-readable file: `results/stageA/registered/tables/*.csv`, "
+          "`results/stageA/registered/country_details.csv` and `summary.json` (Appendix A.1 is `data.by_country` in it). "
+          "If a PDF reader garbles a table, use those files or the Markdown version `docs/STAGE_A_PREPRINT.md`.", "",
           *appendix(S, T, a.details, ph, pm), "",
           "## How to cite", "",
           f"PATEL, KEYUR SHAILESHKUMAR (2026). EARLY-ACT KP26, Stage A: a preregistered test of food price spike forecasts on hidden years. "
