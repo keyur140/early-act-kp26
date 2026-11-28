@@ -194,11 +194,13 @@ def main() -> None:
     ap.add_argument("run")
     ap.add_argument("--out", default=str(ROOT / "docs" / "STAGE_A_PREPRINT.md"))
     ap.add_argument("--draft-from-practice", action="store_true")
+    ap.add_argument("--registered", help="output folder of tools/stageA_registered.py (the registered Stage A period)")
     ap.add_argument("--details", help="country_details.csv from tools/stageA_country_tables.py (adds the full appendix)")
     a = ap.parse_args()
     run = Path(a.run)
-    T = run / "tables"
+    T = Path(a.registered) / "tables" if a.registered else run / "tables"
     S = json.loads((T / "summary.json").read_text())
+    RS = S.get("registered_subset") or {}
     if S.get("stage") != "confirmatory" and not a.draft_from_practice:
         raise SystemExit(f"{run.name} is a {S.get('stage')} run; the preprint is only made from the confirmatory run.")
     tag = " [LAYOUT TEST ON PRACTICE DATA: NOT RESULTS]" if a.draft_from_practice else ""
@@ -247,7 +249,7 @@ def main() -> None:
          f"**Methods.** We preregistered (https://doi.org/{DOI}) a ladder of eight forecasting models, from 'no change' "
          f"to an ensemble with conformal calibration (primary model M7), for {D['series']:,} monthly price series "
          f"({D['markets']:,} markets, {D['countries']} countries; WFP prices, CHIRPS rainfall, conflict events). Models were refit every "
-         f"year on what was known at the time (rolling origin) and scored on target months from {S['data']['lock']['hidden_from'][:7]} "
+         f"year on what was known at the time (rolling origin) and scored on target months from {RS.get('lock_start') or (S['data']['lock'].get('hidden_from') or 'n/a')[:7]} "
          f"onward, which the code kept hidden until this single run. Five hypotheses (H1a to H4) were tested at "
          f"{ph} months ahead with Holm correction and resampling by country.",
          f"**Results.** On {int(hd['n']):,} forecasts {ph} months ahead, M7's weighted interval score was "
@@ -285,6 +287,12 @@ def main() -> None:
           "the run folder). No result was changed; the demo website of the run was not built. A full repeat on a computer "
           "with more memory is planned as a reproduction check.",
           "- ISSUES #15: three runs deleted and repeated during development (development years only) were named in plan v0.4 before registration.",
+          *([f"- **The frozen pipeline tested the hypotheses on every test month from 2012, but the plan defines Stage A as "
+             f"target months from {RS['lock_start']} only** (ISSUES #20, deviation #3). The registered tests in this paper are "
+             f"the frozen test functions, with the same settings and seed, applied by `tools/stageA_registered.py` to this run's own "
+             f"sealed forecasts with target months {RS['first_target']} to {RS['last_target']} ({RS['rows']:,} forecast rows, all models "
+             "and horizons). Nothing was refit. The run's all-years results were read before this was found; they are shown in "
+             "section 3.2, labelled as not the registered test."] if RS else []),
           "- ISSUES #16: the frozen `score` command does not itself wait for the vintage date; this only affects the live stage and is handled there by procedure.",
           "- Deviation #1: OSF no longer creates projects, so each live issue is its own OSF registration.", ""]
 
@@ -295,6 +303,12 @@ def main() -> None:
     if F is not None:
         fc = F["focus_country"].iloc[0]
         L += [f"### 3.1 Registered focus check: {fc} only", ""] + hyp_rows(F.drop(columns=["focus_country"]), "markets") + [""]
+    if RS:
+        HA = pd.read_csv(run / "tables" / "hypotheses.csv")
+        L += ["### 3.2 For comparison only: the run's own all-years test (not the registered test)", "",
+              "The frozen pipeline's table `tables/hypotheses.csv`, which scores every test month from 2012 onward and so "
+              "mixes development years with the hidden years (ISSUES #20). Shown so nothing is hidden; it is not used for any claim.", ""] \
+            + hyp_rows(HA, "countries") + [""]
 
     L += ["## 4. Other registered results", "", "### 4.1 Skill by forecast distance (main model vs 'no change')", "",
           "| Months ahead | Forecasts | Countries | Error vs 'no change' | 95% CI |", "|---|---|---|---|---|"]

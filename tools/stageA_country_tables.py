@@ -6,7 +6,10 @@
 # SPDX-License-Identifier: MIT
 """Per-country details of one finished run, read from its forecasts_backtest.csv.gz. Outside the code fingerprint.
 
-usage: python tools/stageA_country_tables.py <run_dir> <out_dir>
+usage: python tools/stageA_country_tables.py <run_dir> <out_dir> [--from-month YYYY-MM]
+
+With --from-month only forecasts whose target month (origin + h) is that month or later are counted
+(2020-01 for the registered Stage A period, ISSUES #20).
 
 Writes <out_dir>/country_details.csv: for the primary model at every horizon and country, the number of forecasts,
 mean error (WIS) of the primary model and of 'no change' on the same rows, coverage of the 80% and 95% ranges,
@@ -26,14 +29,18 @@ import pandas as pd
 COLS = ["iso3", "h", "model", "series_id", "origin", "y", "spike", "p_spike", "wis", "cov80", "cov95", "brier"]
 
 
-def main(run: Path, out: Path) -> None:
+def main(run: Path, out: Path, from_month: str | None = None) -> None:
     S = json.loads((run / "tables" / "summary.json").read_text())
     pm, trig = S["primary_model"], float(S["warnings"]["trigger_probability"])
     base = "M0_persistence"
     keep = []
     for ch in pd.read_csv(run / "tables" / "forecasts_backtest.csv.gz", usecols=COLS, chunksize=2_000_000,
                           dtype={"iso3": str, "model": str, "series_id": str}):
-        keep.append(ch[ch["model"].isin([pm, base])])
+        ch = ch[ch["model"].isin([pm, base])]
+        if from_month:
+            tgt = pd.to_datetime(ch["origin"]).values.astype("datetime64[M]") + ch["h"].to_numpy().astype("timedelta64[M]")
+            ch = ch[tgt >= np.datetime64(from_month, "M")]
+        keep.append(ch)
     d = pd.concat(keep, ignore_index=True)
     del keep
     key = ["iso3", "h", "series_id", "origin"]
@@ -62,4 +69,5 @@ def main(run: Path, out: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    fm = sys.argv[sys.argv.index("--from-month") + 1] if "--from-month" in sys.argv else None
+    main(Path(sys.argv[1]), Path(sys.argv[2]), fm)
