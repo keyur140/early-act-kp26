@@ -69,7 +69,7 @@
  {
   "file": "fig3_world_india.png",
   "title": "World and India",
-  "sha256": "04d91754f000faa4221116cfd5b093abaa268862bde08ddb2dcae2bae87bb0b4",
+  "sha256": "834bd210f62d234e563dd891277afcbce8f4b808db7d5f9157e6d157ea9ce835",
   "sources": [
    "tables/hypotheses.csv",
    "tables/hypotheses_focus_IND.csv"

@@ -169,6 +169,7 @@ def main() -> None:
     skc_ph = SKC[SKC["h"] == ph]
     no_skill_row = sorted(scored - set(skc_ph["group"]), key=cname)
     d3 = DET[DET["h"] == ph]
+    long_gone = sorted(set(d3["iso3"]) - set(DET[DET["h"] == max(DET["h"])]["iso3"]), key=cname)
     inside80 = d3[(d3["cov80"] >= 0.75) & (d3["cov80"] <= 0.85)]
     below80, above80 = d3[d3["cov80"] < 0.75], d3[d3["cov80"] > 0.85]
     rel = S.get("reliability") or []
@@ -413,7 +414,8 @@ def main() -> None:
       f"{sum(int(p['rows_checked']) for p in guard_pts):,} rows in total. A seeded block of the run was executed a second time and gave "
       f"{'identical' if S['reexecution_identical'] else 'DIFFERENT'} forecasts. The frozen verifier, run on the finished folder, "
       f"recomputed the scores and tests independently and passed {VER.get('passed')} of {VER.get('applicable')} checks. In addition, two "
-      f"checks were written without the project's own code. The first compared the first and last month of every country in Table A1 "
+      f"checks were written without the project's own code (`tools/stageA_independent_checks.py`; its output, "
+      f"`results/stageA/independent_checks.json`, and the script itself are in the results deposit). The first compared the first and last month of every country in Table A1 "
       f"with the run summary and the raw WFP files and found all {ic_dates['countries']} countries consistent, with "
       f"{ic_dates['identical_to_raw_first_and_last']} identical to the raw files and the others starting later or ending earlier because "
       f"of the registered series rules, and no month later than {ic_dates['snapshot_last_month']}. The second recomputed every Holm "
@@ -487,7 +489,7 @@ def main() -> None:
       f"interval. The p-value is from the cluster bootstrap over countries; the smallest attainable value is {pmin:.4f} and the "
       f"smallest attainable Holm value is {hmin:.4f}. The equal-weight check gives each country the same weight.")
     A("")
-    A(f"""<figure><img src="img/stageA/fig3_world_india.png" alt="Figure 3"><figcaption><b>Figure 3.</b> Relative reduction in error for the four registered difference tests, over all countries and in the India focus check (Section 6.2); positive values mean less error for the primary model or, for H4, for the model with rainfall. Source: tables/hypotheses.csv and tables/hypotheses_focus_IND.csv.</figcaption></figure>""")
+    A(f"""<figure><img src="img/stageA/fig3_world_india.png" alt="Figure 3"><figcaption><b>Figure 3.</b> Relative change in mean score for the four registered difference tests, over all countries and in the India focus check (Section 6.2), with the same sign as in Tables 1 and 2: a negative value means less error for the primary model or, for H4, for the boosted trees with rainfall. Source: tables/hypotheses.csv and tables/hypotheses_focus_IND.csv.</figcaption></figure>""")
     A("")
     A("### 6.2 Focus check for India")
     A("")
@@ -516,7 +518,13 @@ def main() -> None:
       f"persistence in {int((skc_ph['skill'] > 0).sum())} of the {len(skc_ph)} countries with at least 30 paired forecasts, and the whole "
       f"95% interval was above zero in {int((skc_ph['lo95'] > 0).sum())} of them"
       + (f"; {and_list([cname(c) for c in no_skill_row])} had too few paired forecasts for this table" if no_skill_row else "")
-      + ". Figure 5 shows every country at this horizon, and Table A2 gives the values for every country and horizon.")
+      + f". This count differs from the {int(h1a['countries_better'])} of {nC} countries in Table 1 because Table 1 includes every "
+      f"scored country, while the per-country interval needs at least 30 paired forecasts; in both, the countries where the primary model "
+      f"had more error than persistence were {and_list([cname(c) for c in sorted(skc_ph[skc_ph['skill'] <= 0]['group'], key=cname)])}. "
+      + (f"The number of countries falls from {nC} to {int(sk.loc[max(sk.index), 'clusters'])} at the longer horizons because "
+         f"{and_list([cname(c) for c in long_gone])} {'has' if len(long_gone) == 1 else 'have'} scored forecasts only up to {w(ph)} months "
+         f"(prices from {and_list([bc[c]['first'][:7] for c in long_gone])}). " if long_gone else "")
+      + "Figure 5 shows every country at this horizon, and Table A2 gives the values for every country and horizon.")
     A("")
     A(f"**Table 3.** Skill of the primary model against persistence by horizon (relative reduction in mean WIS, with country-bootstrap 95% intervals).")
     A("")
@@ -628,7 +636,8 @@ def main() -> None:
       f"{num(hd['auc']):.3f}. Yet the registered warning rule was of little practical use, because the model rarely assigned a "
       f"probability of {W['trigger_probability']:g} or more and therefore missed {pct(1 - num(W['hit_rate']))} of spikes. The probabilities "
       f"carry more information as a ranking than as an alarm, as the NDCG results show. The trigger is part of the registered plan and "
-      f"remains fixed for the live stage; any other trigger would be an exploratory analysis and would have to be labelled as such.")
+      f"remains fixed for the live stage. This paper does not propose a different trigger, because any value chosen now would be "
+      f"informed by these results; a lower trigger can only be studied as an exploratory analysis, labelled as such.")
     A("")
     A((f"Satellite rainfall did not improve the boosted-tree model, either worldwide or in India. " if v.get("H4") != "supported" and fr["H4"]["verdict"] != "supported" else "")
       + (f"The all-years table had suggested a small benefit, and the change of verdict in the registered test shows why the registered "

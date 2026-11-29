@@ -246,20 +246,20 @@ def main() -> None:
     hw, hi = H.set_index("id"), F.set_index("id")
     fig, ax = plt.subplots(figsize=(6.4, 2.8))
     xx = np.arange(len(ids))
-    ax.bar(xx - 0.19, [-hw.loc[i, "rel_change"] for i in ids], width=0.36, color=BLUE, label=f"all countries ({int(hw['n_clusters'].iloc[0])})")
-    ax.bar(xx + 0.19, [-hi.loc[i, "rel_change"] for i in ids], width=0.36, color=ORANGE,
+    ax.bar(xx - 0.19, [hw.loc[i, "rel_change"] for i in ids], width=0.36, color=BLUE, label=f"all countries ({int(hw['n_clusters'].iloc[0])})")
+    ax.bar(xx + 0.19, [hi.loc[i, "rel_change"] for i in ids], width=0.36, color=ORANGE,
            label=f"India ({int(hi['n_clusters'].iloc[0])} markets)")
     for j, (tab, off) in enumerate(((hw, -0.19), (hi, 0.19))):
         for k, i in enumerate(ids):
-            v = -tab.loc[i, "rel_change"]
-            ax.text(k + off, v + (0.008 if v >= 0 else -0.008), f"{100 * v:.{2 if abs(v) < 0.005 else 1}f}%", ha="center",
+            v = tab.loc[i, "rel_change"]
+            ax.text(k + off, v + (0.008 if v >= 0 else -0.008), f"{100 * v:+.{2 if abs(v) < 0.005 else 1}f}%", ha="center",
                     va="bottom" if v >= 0 else "top", fontsize=7.5)
     ax.axhline(0, color=INK2, lw=1)
     ax.set_xticks(xx, ["H1a\nvs no change", "H1b\nvs seasonal naive", "H2\nspike chances", "H4\nrainfall"], fontsize=8)
-    ax.set_ylim(-0.05, None)
-    ax.set_ylabel("Less error (relative)")
+    ax.set_ylim(min(hw.loc[ids, "rel_change"].min(), hi.loc[ids, "rel_change"].min()) - 0.05, 0.05)
+    ax.set_ylabel("Relative change in error\n(negative = less error)")
     pctfmt(ax)
-    ax.legend(fontsize=7.5)
+    ax.legend(fontsize=7.5, loc="lower right")
     save(fig, "fig3_world_india.png", "World and India", ["tables/hypotheses.csv", "tables/hypotheses_focus_IND.csv"])
 
     (out / "figures.json").write_text(json.dumps(made, indent=1), encoding="utf-8")
