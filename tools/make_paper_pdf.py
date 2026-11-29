@@ -24,23 +24,25 @@ CSS = r"""
 @page { size: A4; margin: 22mm 20mm 22mm 20mm; }
 html { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 10.5pt; line-height: 1.42; color: #111; }
 body { margin: 0; }
-h1 { font-size: 17pt; line-height: 1.25; text-align: center; margin: 0 0 10pt 0; }
+h1 { font-size: 17pt; line-height: 1.25; text-align: center; margin: 0 0 10pt 0; color: #0f3d73; }
 h1 + p { text-align: center; }
-h2 { font-size: 12.5pt; margin: 16pt 0 6pt 0; page-break-after: avoid; }
-h3 { font-size: 11pt; font-style: italic; font-weight: bold; margin: 12pt 0 4pt 0; page-break-after: avoid; }
-p { margin: 0 0 7pt 0; text-align: justify; hyphens: auto; }
+h2 { font-size: 12.5pt; margin: 16pt 0 6pt 0; page-break-after: avoid; color: #0f3d73; border-bottom: 1.2pt solid #257de0; padding-bottom: 2pt; }
+h3 { font-size: 11pt; font-style: italic; font-weight: bold; margin: 12pt 0 4pt 0; page-break-after: avoid; color: #1a5fa8; }
+p { margin: 0 0 7pt 0; text-align: left; hyphens: auto; }
 a { color: #1a4d8f; text-decoration: none; overflow-wrap: anywhere; }
-code { font-family: "Liberation Mono", monospace; font-size: 8.3pt; overflow-wrap: anywhere; }
+code { font-family: "Liberation Mono", monospace; font-size: 8.3pt; word-break: break-all; background: #eef4fb; padding: 0 1.5pt; border-radius: 2pt; }
 table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt 0; font-size: 8.3pt; line-height: 1.25;
         border-top: 1.2pt solid #111; border-bottom: 1.2pt solid #111; page-break-inside: auto; }
-thead th { border-bottom: 0.7pt solid #111; text-align: left; padding: 3pt 4pt; font-weight: bold; }
+thead th { border-bottom: 0.7pt solid #111; text-align: left; padding: 3pt 4pt; font-weight: bold; background: #dbe9f8; color: #0f3d73; }
 td { padding: 2.2pt 4pt; vertical-align: top; }
 tr { page-break-inside: avoid; }
-tbody tr:nth-child(even) td { background: #f4f4f4; }
+tbody tr:nth-child(even) td { background: #f3f7fc; }
 figure { margin: 8pt 0 2pt 0; text-align: center; page-break-inside: avoid; }
 figure img { width: 92%; max-height: 215mm; object-fit: contain; }
-figcaption { font-size: 8.8pt; text-align: left; margin-top: 3pt; line-height: 1.3; }
+figcaption { font-size: 8.8pt; text-align: left; margin-top: 3pt; line-height: 1.3; border-left: 2.5pt solid #f47230; padding-left: 5pt; }
 #abstract-box { border-top: 0.8pt solid #111; border-bottom: 0.8pt solid #111; padding: 6pt 0; margin: 6pt 0 10pt 0; }
+h2#abstract, h2#plain-language-summary { border-bottom: none; }
+h2#abstract + p, h2#plain-language-summary + p, h2#plain-language-summary + p + p, h2#plain-language-summary + p + p + p { background: #f3f7fc; border-left: 3pt solid #257de0; padding: 6pt 8pt; }
 """
 
 NODE = r"""
