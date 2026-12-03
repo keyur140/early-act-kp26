@@ -2,7 +2,8 @@
 
 **KEYUR SHAILESHKUMAR PATEL**  
 ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)  
-MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher  
+MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; KP26 Research Lab, London, UK  
+Contact: kp26.research.lab@gmail.com  
 *This work was conducted independently and is not an official Brunel University London project.*
 
 Preregistration: [https://doi.org/10.17605/OSF.IO/8EYXK](https://doi.org/10.17605/OSF.IO/8EYXK). Results deposit: [https://doi.org/10.17605/OSF.IO/Q3MY5](https://doi.org/10.17605/OSF.IO/Q3MY5). Code and data: [https://github.com/keyur140/early-act-kp26](https://github.com/keyur140/early-act-kp26). Preprint, not peer reviewed.

@@ -196,7 +196,8 @@ def main() -> None:
     A("")
     A("**KEYUR SHAILESHKUMAR PATEL**  ")
     A("ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)  ")
-    A("MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher  ")
+    A("MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; KP26 Research Lab, London, UK  ")
+    A("Contact: kp26.research.lab@gmail.com  ")
     A("*This work was conducted independently and is not an official Brunel University London project.*")
     A("")
     A(f"Preregistration: [https://doi.org/{DOI}](https://doi.org/{DOI}). Results deposit: [https://doi.org/{RESULTS_DOI}](https://doi.org/{RESULTS_DOI}). "
