@@ -1,0 +1,46 @@
+# Publishes the v0.1.0 GitHub release once, by hand (Actions > release-v0.1.0 > Run workflow).
+# Every attached file is downloaded from the public OSF registrations (8eyxk, q3my5) and must match its SHA-256 there.
+name: release-v0.1.0
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the deposited files from OSF and check their SHA-256
+        run: |
+          set -euo pipefail
+          mkdir -p assets && cd assets
+          curl -fsSL --retry 4 -o 'early-act-kp26-v0.1.0-bc377e3.zip' 'https://osf.io/download/6b0a2286025dec5d5fb4c826/'
+          curl -fsSL --retry 4 -o 'early-act-kp26-v0.1.0-bc377e3.zip.sha256' 'https://osf.io/download/6b0a2286025dec5d5fb4c827/'
+          curl -fsSL --retry 4 -o 'EARLY-ACT_preregistration_v0.4.pdf' 'https://osf.io/download/6b0a2288025dec5d5fb4c86d/'
+          curl -fsSL --retry 4 -o 'EARLY-ACT_Live_Protocol.pdf' 'https://osf.io/download/6b0a2290025dec5d5fb4c976/'
+          curl -fsSL --retry 4 -o 'EARLY-ACT_Model_Card.pdf' 'https://osf.io/download/6b0a2290025dec5d5fb4c979/'
+          curl -fsSL --retry 4 -o 'EARLY-ACT_Read_Me_First.pdf' 'https://osf.io/download/6b0a2290025dec5d5fb4c97a/'
+          curl -fsSL --retry 4 -o 'EARLY-ACT_Introduction.pdf' 'https://osf.io/download/6b0a2290025dec5d5fb4c97c/'
+          curl -fsSL --retry 4 -o 'EARLY-ACT_Data_Card.pdf' 'https://osf.io/download/6b0a2290025dec5d5fb4c97e/'
+          curl -fsSL --retry 4 -o 'Stage_A_Preprint.pdf' 'https://osf.io/download/6b0b2876f3f642ad7ae1fea6/'
+          cat > SHA256SUMS.osf <<'SUMS'
+          ff85fa2dca1df3ece23ff45ae8ecf4452007dd7185e42d86ad25bae2c70d4ec9  early-act-kp26-v0.1.0-bc377e3.zip
+          44929feb5e825896029d800ec96960ad5027246075b23ab37ec3eb42521fa6c9  early-act-kp26-v0.1.0-bc377e3.zip.sha256
+          e396bf63641dfae546f7547e97a5c7ee4e66d1b4c17eee0edcb5901181eae84d  EARLY-ACT_preregistration_v0.4.pdf
+          c2e7e2b3b9a733bdacffe8fcb77f44b795c09a6e5a2fdd2a248969d6668e4008  EARLY-ACT_Live_Protocol.pdf
+          559456e6bfd573f1767eeb6ff75b72058e214c06e3e28b51c36d8b66c8459f5b  EARLY-ACT_Model_Card.pdf
+          06158fc4dc9d0d61bf06c8819b392c51387722671e430c1815530c6da993d982  EARLY-ACT_Read_Me_First.pdf
+          fcce3087dbfa85d47df6f790ec8e844f126aad152ba5aca54bb25a43ed753776  EARLY-ACT_Introduction.pdf
+          c39730722d77e489406096b19653ed9d7b6fcb120a5d6d8421d26c38568ed6dc  EARLY-ACT_Data_Card.pdf
+          84da9025d89ca65188f7df010708af79944aa1104c09a5cd86d921964a917580  Stage_A_Preprint.pdf
+          SUMS
+          sed -i 's/^ *//' SHA256SUMS.osf
+          sha256sum -c SHA256SUMS.osf
+          rm SHA256SUMS.osf
+      - name: Create the release on the registered commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v0.1.0 >/dev/null 2>&1; then echo "v0.1.0 already exists; nothing to do"; exit 0; fi
+          gh release create v0.1.0 assets/* --target bc377e3ee8c882af4de38b3e733ccc7990b018b2 --title "v0.1.0: registered code" --notes-file .github/release_notes/v0.1.0.md --latest
