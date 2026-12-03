@@ -1,8 +1,9 @@
 # EARLY-ACT KP26: open, preregistered early warning of food price spikes worldwide
 
 **Author:** KEYUR SHAILESHKUMAR PATEL · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)
-**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) Independent researcher
-*Conducted independently; not an official Brunel University London project.*
+**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK
+*Conducted independently; not an official Brunel University London project.*  
+**Contact:** KP26 Research Lab, kp26.research.lab@gmail.com
 
 **Use of AI assistance:** The research idea, questions, hypotheses and every design decision are the author's. An AI assistant (Claude, by Anthropic) was used under the author's direction to help write and test code and to draft documents; the author reviewed all outputs and takes full responsibility for the work. Separately, the system can use a free local open AI model (through Ollama) only to turn computed numbers into plain-language sentences. That model never makes or changes a forecast, and a number checker rejects any sentence with a number that code did not compute.
 
