@@ -35,7 +35,8 @@ sys.path.insert(0, str(ROOT / "src"))
 NAME, ORCID = "KEYUR SHAILESHKUMAR PATEL", "0009-0008-5261-043X"
 BRUNEL_NOTE = "not an official Brunel University London project"
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]*[A-Za-z]{2,}")
-EMAIL_OK = {"noreply@anthropic.com"}          # not used in the project; listed so a future commit trailer is not a false alarm
+EMAIL_OK = {"noreply@anthropic.com",         # not used in the project; listed so a future commit trailer is not a false alarm
+            "kp26.research.lab@gmail.com"}  # the lab contact address, added at the author's request (2026-12-03)
 
 results: list[dict] = []
 
