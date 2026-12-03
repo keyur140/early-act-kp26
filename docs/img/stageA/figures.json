@@ -1,0 +1,78 @@
+[
+ {
+  "file": "fig1_timeline.png",
+  "title": "Timeline of the study",
+  "sha256": "cde682ed1ffc7c16ed18d310da930874eaf4dc1752aa28b6a6eaf1a5d6dbda31",
+  "sources": [
+   "config_effective.json periods",
+   "timeline.json",
+   "summary.json registered_subset"
+  ]
+ },
+ {
+  "file": "fig2_spike_rule.png",
+  "title": "The registered spike rule (schematic)",
+  "sha256": "0e73c91f12828643241965a10e67a16b554cb388e7d2fc5b48a839db14d9abb7",
+  "sources": [
+   "config_effective.json target.spike_z"
+  ]
+ },
+ {
+  "file": "fig4_skill_by_horizon.png",
+  "title": "Skill by horizon",
+  "sha256": "5feeb24e4ad025521ddb42fa297e93313ef44a4bef10da574ac25918d2ec656c",
+  "sources": [
+   "tables/skill_by_horizon.csv"
+  ]
+ },
+ {
+  "file": "fig6_model_ladder.png",
+  "title": "Model ladder at the primary horizon",
+  "sha256": "1c97ecd1d6927ad41bd006c3f547a016d0ed6e8ba9f473d5ab7114076e540216",
+  "sources": [
+   "tables/ladder.csv"
+  ]
+ },
+ {
+  "file": "fig5_skill_by_country.png",
+  "title": "Skill by country",
+  "sha256": "94f13113f07ece4caf6e0b8e6bc65a4952e0863b9deb4491721af8de6bfff8d1",
+  "sources": [
+   "tables/skill_by_horizon_country.csv"
+  ]
+ },
+ {
+  "file": "fig9_coverage_by_country.png",
+  "title": "80% coverage by country",
+  "sha256": "69d66187d2b4bb59da9902efa70bcdca7bf1da38cb0ff7a3cd614efa3e9f738c",
+  "sources": [
+   "country_details.csv"
+  ]
+ },
+ {
+  "file": "fig7_reliability_pit.png",
+  "title": "Reliability and PIT",
+  "sha256": "a800e2f6d75aa01edf595e8fcc9df11f777b096ceb29b2d808774e2facb77489",
+  "sources": [
+   "summary.json reliability",
+   "summary.json pit"
+  ]
+ },
+ {
+  "file": "fig8_warnings.png",
+  "title": "Warnings and economic value",
+  "sha256": "2182533e3177ecb760c2fdff965a75e9eedcf51853da7c92557055b048cda0f7",
+  "sources": [
+   "summary.json warnings"
+  ]
+ },
+ {
+  "file": "fig3_world_india.png",
+  "title": "World and India",
+  "sha256": "834bd210f62d234e563dd891277afcbce8f4b808db7d5f9157e6d157ea9ce835",
+  "sources": [
+   "tables/hypotheses.csv",
+   "tables/hypotheses_focus_IND.csv"
+  ]
+ }
+]

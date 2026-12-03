@@ -121,3 +121,9 @@ issues:
     found_by: "The first submit of the Stage A results registration was refused by OSF with 'Registration must have at least one subject'."
     action: "Both tools now attach the same subjects as the main registration and check they are stored before submitting. The Stage A results registration then went through (https://osf.io/q3my5/). No live issue existed yet, so nothing was lost; the monthly routine is checked again with a dry run."
     status: "fixed before any live issue (tools outside the code fingerprint)"
+  - id: 22
+    date: "2026-11-28"
+    problem: "SocArXiv did not accept the first Stage A preprint (https://osf.io/preprints/socarxiv/zbfeq_v1/) on 2026-11-28. The moderator's reason was its format only: the server accepts papers written in complete, formal prose and not papers with very short sections, several lists or bullet points. The results, data, code and registration were not questioned."
+    found_by: "The SocArXiv moderation email to the author, and the preprint's state 'rejected' on the OSF API."
+    action: "The same results were written again as a formal paper in continuous prose (tools/stageA_paper.py, docs/STAGE_A_PAPER.md and docs/Stage_A_Paper.pdf), with nine figures drawn from the registered result files (tools/stageA_figures.py) and a plain academic layout (tools/make_paper_pdf.py). Every number is still read from the run files. No result, test or verdict changed. The first version stays in the OSF results deposit (https://doi.org/10.17605/OSF.IO/Q3MY5) as it was. The new version is resubmitted to SocArXiv only after the author's go. On 2026-12-03, after the author's go, the prose paper (Stage_A_Paper.pdf, SHA-256 a8ed74a7eafe9a28dbdef7449e35931fed0c82186e936aab3f83efa41fd444e2) was made the main file of the same SocArXiv preprint and resubmitted for moderation."
+    status: "resubmitted 2026-12-03; waiting for SocArXiv moderation"
