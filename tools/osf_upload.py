@@ -3,7 +3,7 @@
 # ORCID: https://orcid.org/0009-0008-5261-043X
 # Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; (2) Independent researcher
 # Conducted independently; not an official Brunel University London project.
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Upload files or a whole folder to an OSF project or draft registration, then check every upload by SHA-256.
 
 usage: python tools/osf_upload.py <osf-node-id or draft:<draft-node-id>> <file-or-folder> [<osf-folder-name>]

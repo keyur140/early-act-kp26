@@ -3,7 +3,7 @@
 # ORCID: https://orcid.org/0009-0008-5261-043X
 # Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; (2) Independent researcher
 # Conducted independently; not an official Brunel University London project.
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Typeset a paper written in Markdown as a plain academic PDF (serif text, numbered pages, ruled tables).
 
 usage: python tools/make_paper_pdf.py docs/STAGE_A_PAPER.md docs/Stage_A_Paper.pdf

@@ -3,7 +3,7 @@
 # ORCID: https://orcid.org/0009-0008-5261-043X
 # Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; (2) Independent researcher
 # Conducted independently; not an official Brunel University London project.
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: AGPL-3.0-only
 """Seal a run whose results were all written but which stopped in its last step (ISSUES #19). Outside the fingerprint.
 
 usage: python tools/finish_stopped_run.py <run_dir> <verify-run-output.json>
