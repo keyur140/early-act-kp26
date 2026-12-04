@@ -7,11 +7,12 @@
 
 **Use of AI assistance:** The research idea, questions, hypotheses and every design decision are the author's. An AI assistant (Claude, by Anthropic) was used under the author's direction to help write and test code and to draft documents; the author reviewed all outputs and takes full responsibility for the work. Separately, the system can use a free local open AI model (through Ollama) only to turn computed numbers into plain-language sentences. That model never makes or changes a forecast, and a number checker rejects any sentence with a number that code did not compute.
 
-Licence: code MIT (`LICENSE`); documents, figures and derived data CC BY 4.0 (`LICENSE-DOCS.md`). Source data keep their own licences (`docs/DATA_CARD.md`). Version 0.1.0.
+Licence: code AGPL-3.0-only (`LICENSE`) or a paid commercial licence (`COMMERCIAL.md`), except the registered code and release v0.1.0, which stay MIT (`NOTICE.md`); documents, figures and derived data CC BY 4.0 (`LICENSE-DOCS.md`). Source data keep their own licences (`docs/DATA_CARD.md`). Version 0.1.0.
 
 ![Version](https://img.shields.io/badge/version-0.1.0-2a78d6)
 ![Python](https://img.shields.io/badge/python-3.11%2B-2a78d6)
-![Code licence](https://img.shields.io/badge/code-MIT-0ca30c)
+![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-0ca30c)
+![Registered code](https://img.shields.io/badge/registered%20code-MIT-0ca30c)
 ![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
 [![Preregistration](https://img.shields.io/badge/OSF%20preregistration-10.17605%2FOSF.IO%2F8EYXK-2e7d32)](https://doi.org/10.17605/OSF.IO/8EYXK)
 [![live-monthly](https://github.com/keyur140/early-act-kp26/actions/workflows/live-monthly.yml/badge.svg)](https://github.com/keyur140/early-act-kp26/actions/workflows/live-monthly.yml)
@@ -216,6 +217,15 @@ examples/   example outputs (synthetic run and the small real exploratory run)
 ```
 
 Known problems and what was done about each are listed in [ISSUES.md](ISSUES.md). Responsible use: [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md).
+
+## Licence
+
+- **Code added or changed after release v0.1.0** (tools, tests, workflows, website code): GNU AGPL-3.0-only. It is free for research, teaching, humanitarian and other open work. If you run a changed version as an online service, you must share your changed source code with its users.
+- **Paid option:** a commercial licence for closed products or paid services, from the author ([`COMMERCIAL.md`](COMMERCIAL.md)).
+- **Registered code stays MIT:** `src/earlyact/`, `config/*.yaml`, `requirements.txt` and `AUTHORS.yaml` are inside the code fingerprint registered on OSF, so they keep their MIT headers ([`LICENSE-MIT-registered.txt`](LICENSE-MIT-registered.txt)). Release v0.1.0 and every OSF copy are MIT forever.
+- **Documents, figures and derived data:** CC BY 4.0. Source data keep their own licences.
+
+Details: [`NOTICE.md`](NOTICE.md).
 
 ## How to cite
 

@@ -17,7 +17,7 @@
 | Stage A data snapshot | `20261127T185811Z`, fingerprint `d299b091586bf6b94925b4a5fccaedb53af6097558d9f6a5e3ce69d27a038a63` (downloaded only; never analysed) |
 | Git commit registered | `bc377e3ee8c882af4de38b3e733ccc7990b018b2` |
 | Release zip on OSF | `early-act-kp26-v0.1.0-bc377e3.zip`, SHA-256 `ff85fa2dca1df3ece23ff45ae8ecf4452007dd7185e42d86ad25bae2c70d4ec9` |
-| Licence | CC BY 4.0 (documents), MIT (code) |
+| Licence | CC BY 4.0 (documents), MIT (registered code and release v0.1.0); from 2026-12-04 new code on GitHub is AGPL-3.0-only or commercial (NOTICE.md, ISSUES #23) |
 
 The registration holds 280 files in seven folders: the plan, the freeze manifest and audit, the release zip, the issue and deviation logs, the reports, every kept run folder from before registration, and the Stage A and world-to-2019 data snapshots. Every file was checked against the local copy by SHA-256 before submission and again while signed out after it became public (280 of 280 matched; all 23 answers matched word for word).
 
