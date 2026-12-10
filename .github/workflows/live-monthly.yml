@@ -213,7 +213,8 @@ jobs:
           git add live/issues/*_osf_registration.json live/practice/*_osf_registration.json 2>/dev/null || true
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git commit -m "live: ${{ steps.plan.outputs.month }} (${{ steps.plan.outputs.reason }})"
-          git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
+          git status --short   # shows any file the run changed but does not publish
+          git pull --rebase --autostash --quiet origin "${GITHUB_REF_NAME}"
           git push
 
       - name: Build the website
