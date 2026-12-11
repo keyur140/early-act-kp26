@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:008A17,50:F2A600,100:D55E00&height=150&section=header&text=EARLY-ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Open%2C%20preregistered%20early%20warning%20of%20food%20price%20spikes%20worldwide&descSize=15&descAlignY=72" alt="EARLY-ACT KP26" width="100%"/>
+</p>
+
 # EARLY-ACT KP26: open, preregistered early warning of food price spikes worldwide
 
 **Author:** KEYUR SHAILESHKUMAR PATEL · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)
