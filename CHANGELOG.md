@@ -2,6 +2,11 @@
 
 **Author:** KEYUR SHAILESHKUMAR PATEL · ORCID 0009-0008-5261-043X
 
+## December 2026 (repository only; registered code unchanged, fingerprint still ba004ee5...)
+- 2026-12-03: Stage A paper rewritten in formal prose with nine figures (`docs/STAGE_A_PAPER.md`, PDF) and resubmitted to SocArXiv (ISSUES #22); release v0.1.0 with the OSF-checked code zip and PDFs; wiki; KP26 Research Lab as second affiliation.
+- 2026-12-04: new code on GitHub under AGPL-3.0-only or a commercial licence; the registered code and v0.1.0 stay MIT (`NOTICE.md`, `COMMERCIAL.md`, ISSUES #23).
+- 2026-12-10: `REPRODUCE.md`; Zenodo metadata for archived releases; practice issue 2026-12 sealed, released and registered on OSF (https://osf.io/avkrm/); commit step of the routine fixed (`--autostash`, ISSUES #24).
+
 ## 0.1.0, documentation update (2026-11-12)
 - Documents only; the code and configuration are unchanged (code fingerprint still
   ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059).

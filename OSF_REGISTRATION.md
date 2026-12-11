@@ -23,8 +23,8 @@ The registration holds 280 files in seven folders: the plan, the freeze manifest
 
 ## What happens next
 
-1. **Stage A** (hidden years 2020 onward): `python -m earlyact run --stage confirmatory`, run once on the snapshot above.
-2. **Practice live issue** for 2026-12 (`issue --practice`, never counted).
+1. **Stage A** (hidden years 2020 onward): done on 2026-11-28, run once on the snapshot above; results in https://doi.org/10.17605/OSF.IO/Q3MY5.
+2. **Practice live issue** for 2026-12 (never counted): sealed on 2026-12-10 (Merkle root `8524f84bd6fa7e81...`), release `practice-2026-12`, OSF registration https://osf.io/avkrm/. The scheduled start did not happen on time and the commit step of one run stopped; see ISSUES #24.
 3. **Stage B**: 12 sealed monthly issues from 2027-01 (`docs/LIVE_PROTOCOL.md`).
 
 Any change after registration is recorded in `docs/deviations.md`.
