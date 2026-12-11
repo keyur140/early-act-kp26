@@ -1,0 +1,3 @@
+EARLY-ACT KP26 PRACTICE issue (not counted) 2026-12
+SHA-256 of SHA256SUMS: 9aea2bad8c514c4d5b664fcb99c4a5716aed23c45eda4e456fafed9a62ed76f9
+Merkle root: 8524f84bd6fa7e81ebd9bd3567cbdcad6de3f0ef157ea776d1a156cfd150bd9f

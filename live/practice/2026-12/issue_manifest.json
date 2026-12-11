@@ -1,0 +1,47 @@
+{
+  "issue_month": "2026-12",
+  "origin_month": "2026-11",
+  "target_months": [
+    "2026-12",
+    "2027-01",
+    "2027-02",
+    "2027-05",
+    "2027-11"
+  ],
+  "created_utc": "2026-12-10T20:13:35+00:00",
+  "project": "EARLY-ACT KP26",
+  "authors": [
+    {
+      "name": "KEYUR SHAILESHKUMAR PATEL",
+      "given_names": "KEYUR SHAILESHKUMAR",
+      "family_names": "PATEL",
+      "orcid": "https://orcid.org/0009-0008-5261-043X",
+      "affiliations": [
+        "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK",
+        "Independent researcher"
+      ]
+    }
+  ],
+  "note": "Conducted independently; not an official Brunel University London project.",
+  "ai_use": "The research idea, questions, hypotheses and design choices are the author's. The code and draft documents were written with help from an AI assistant (Claude, by Anthropic) under the author's direction, and were reviewed by the author, who takes full responsibility for the work. Separately, the system can use a free local open AI model (through Ollama) only to turn computed numbers into plain-language explanations; it never makes or changes a forecast.",
+  "software_version": "0.1.0",
+  "code_sha256": "ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059",
+  "data_snapshot": {
+    "path": "data/raw/20261210T180456Z",
+    "snapshot_sha256": "c90d4a8de0d4137f36e4b8929192072095f566caa3031671cb8c2abf61a3d425"
+  },
+  "prereg_lock": {
+    "osf_url": "https://osf.io/8eyxk/",
+    "osf_registration_doi": "10.17605/OSF.IO/8EYXK",
+    "data_snapshot_sha256": "d299b091586bf6b94925b4a5fccaedb53af6097558d9f6a5e3ce69d27a038a63",
+    "code_sha256": "ba004ee5ff8abcbb840b53c5f814775959ebeaffd14f19333da2ecccdf006059",
+    "explainer_model_digest": "not applicable",
+    "registered_on": "2026-11-28"
+  },
+  "n_series": 6653,
+  "deviations": [
+    "PRACTICE ISSUE: a rehearsal of the monthly routine, never counted in the confirmatory test"
+  ],
+  "practice": true,
+  "vintage_rule": "scored with the first snapshot fetched >= 2 full months after the end of each target month"
+}
