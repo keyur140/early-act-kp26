@@ -25,6 +25,7 @@ Licence: code AGPL-3.0-only (`LICENSE`) or a paid commercial licence (`COMMERCIA
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5261--043X-a6ce39)
 [![Zenodo DOI](https://zenodo.org/badge/1474823343.svg)](https://zenodo.org/badge/latestdoi/1474823343)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/keyur140/early-act-kp26/badge)](https://scorecard.dev/viewer/?uri=github.com/keyur140/early-act-kp26)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18015/badge)](https://www.bestpractices.dev/projects/18015)
 
 ```mermaid
 flowchart LR
