@@ -2,6 +2,7 @@
 
 - [[Home|Home]]
 - [[Stage A result|Stage-A-result]]
+- [[Live stage|Live-stage]]
 - [[Practice runs|Practice-runs]]
 - [[Documents|Documents]]
 - [[Impact|Impact]]
