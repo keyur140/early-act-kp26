@@ -86,6 +86,11 @@ def main() -> None:
     L += ["", "Main model: M7 (ensemble with calibrated ranges). \"No change\": M0 persistence. A warning is a spike "
           f"probability of at least {TRIGGER:.0%}. Rules: `docs/LIVE_PROTOCOL.md`; seals and OSF records: "
           "`live/issues/`, `live/practice/` and the GitHub releases."]
+    reps = sorted((LIVE / "reports").glob("*.md")) if (LIVE / "reports").exists() else []
+    if reps:
+        L += ["", "## Issue reports (what each sealed issue forecasts, before any outcome)", ""]
+        L += [f"- [{r.stem}](reports/{r.name})" + (f" ([PDF](reports/{r.stem}.pdf))" if r.with_suffix(".pdf").exists() else "")
+              for r in reps]
     out = LIVE / "LIVE_RESULTS.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
