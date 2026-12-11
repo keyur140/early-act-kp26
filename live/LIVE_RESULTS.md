@@ -21,3 +21,7 @@ No forecasts are scored yet. A forecast is scored once its target month is at le
 | 2026-12 | 12 | 6,653 | 0 | not yet | not yet | not yet | not yet | not yet | not yet |
 
 Main model: M7 (ensemble with calibrated ranges). "No change": M0 persistence. A warning is a spike probability of at least 50%. Rules: `docs/LIVE_PROTOCOL.md`; seals and OSF records: `live/issues/`, `live/practice/` and the GitHub releases.
+
+## Issue reports (what each sealed issue forecasts, before any outcome)
+
+- [practice-2026-12](reports/practice-2026-12.md) ([PDF](reports/practice-2026-12.pdf))

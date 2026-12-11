@@ -7,7 +7,8 @@
 #   4. seals this month's issue (practice in 2026-12, counted from 2027-01, 12 in all),
 #      time-stamps it with OpenTimestamps, registers it on OSF as its own public registration and keeps a copy
 #      as a GitHub release,
-#   5. commits the small public record (checksums, time stamps, progress, live/LIVE_RESULTS.md) and rebuilds
+#   5. writes a plain-language report of the new issue (tools/issue_report.py, live/reports/; outside the seal),
+#   6. commits the small public record (checksums, time stamps, OSF records, reports, live/LIVE_RESULTS.md) and rebuilds
 #      the website.
 # A sealed issue is never made again or changed. Repository secret OSF_TOKEN is needed for the OSF registration
 # (OSF no longer creates projects, so each issue is its own registration); without it the issue is still sealed and
@@ -149,6 +150,15 @@ jobs:
           echo "kind=$kind" >> "$GITHUB_OUTPUT"; echo "tag=$tag" >> "$GITHUB_OUTPUT"
           { echo "### Sealed $tag"; echo '```'; cat "live/$kind/$m/ISSUE_ROOT.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Write the issue report (what the sealed forecasts say; outside the seal)
+        id: report
+        if: steps.issue.outcome == 'success'
+        continue-on-error: true
+        run: |
+          m=${{ steps.plan.outputs.month }}; kind=${{ steps.issue.outputs.kind }}
+          python tools/issue_report.py "live/$kind/$m" --pdf
+          echo "### Issue report: live/reports/${{ steps.issue.outputs.tag }}.md" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Keep the sealed issue as a GitHub release
         if: steps.issue.outcome == 'success'
         env:
@@ -157,7 +167,8 @@ jobs:
           m=${{ steps.plan.outputs.month }}; kind=${{ steps.issue.outputs.kind }}; tag=${{ steps.issue.outputs.tag }}
           (cd "live/$kind" && zip -q -r "/tmp/${tag}.zip" "$m")
           sha256sum "/tmp/${tag}.zip" | sed 's#/tmp/##' > "/tmp/${tag}.zip.sha256"
-          gh release create "$tag" "/tmp/${tag}.zip" "/tmp/${tag}.zip.sha256" "live/$kind/$m/ISSUE_ROOT.txt" \
+          rep=$(ls live/reports/${tag}.md live/reports/${tag}.pdf live/reports/${tag}_warnings.csv 2>/dev/null || true)
+          gh release create "$tag" "/tmp/${tag}.zip" "/tmp/${tag}.zip.sha256" "live/$kind/$m/ISSUE_ROOT.txt" $rep \
             --title "EARLY-ACT KP26 $tag" \
             --notes "Sealed forecasts for $m. $(tr '\n' ' ' < live/$kind/$m/ISSUE_ROOT.txt) Never edited after sealing; scored later under the vintage rule (docs/LIVE_PROTOCOL.md)."
 
@@ -210,7 +221,11 @@ jobs:
             git add "$d/SHA256SUMS" "$d/ISSUE_ROOT.txt" "$d/issue_manifest.json" 2>/dev/null || true
             [ -f "$d/ISSUE_ROOT.txt.ots" ] && git add "$d/ISSUE_ROOT.txt.ots"
           done
-          git add live/issues/*_osf_registration.json live/practice/*_osf_registration.json 2>/dev/null || true
+          # One file at a time: a single "git add" with a pattern that matches nothing adds nothing at all, which
+          # left the OSF record uncommitted and registered the practice issue three times (ISSUES.md #25).
+          for f in live/issues/*_osf_registration.json live/practice/*_osf_registration.json live/reports/*; do
+            [ -f "$f" ] && git add "$f"
+          done
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git commit -m "live: ${{ steps.plan.outputs.month }} (${{ steps.plan.outputs.reason }})"
           git status --short   # shows any file the run changed but does not publish

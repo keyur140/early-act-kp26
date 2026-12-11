@@ -1,0 +1,12 @@
+{
+ "issue": "2026-12",
+ "practice": true,
+ "registration": "avkrm",
+ "url": "https://osf.io/avkrm/",
+ "submitted_utc": "2026-12-10T20:14:13.371580",
+ "duplicates": [
+  {"registration": "unz3q", "url": "https://osf.io/unz3q/", "submitted_utc": "2026-12-11T02:49", "run": 48653537227},
+  {"registration": "pkefd", "url": "https://osf.io/pkefd/", "submitted_utc": "2026-12-11T07:47", "run": 48673187328}
+ ],
+ "note": "Written by hand on 2026-12-11 because the routine never committed this record (ISSUES.md #25). avkrm is the official registration of the practice issue; unz3q and pkefd hold the same six files with the same SHA-256 hashes."
+}

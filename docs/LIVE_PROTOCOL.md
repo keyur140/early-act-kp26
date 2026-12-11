@@ -59,9 +59,10 @@ The workflow is `.github/workflows/live-monthly.yml`; its helper is `tools/live_
 3. Plans the month: 2026-12 is the practice issue; counted issues start in the first live month (2027-01 for this registration) and stop after 12, within at most 3 extra months.
 4. `python -m earlyact fetch`, then scores every sealed issue under the vintage rule (`python tools/live_cycle.py score`, see below).
 5. `python -m earlyact issue --month YYYY-MM` (`--practice` in 2026-12). The OpenTimestamps proof is made automatically.
-6. Keeps the whole sealed folder as release `live-YYYY-MM` (or `practice-2026-12`) and registers it on OSF as its own public registration (`tools/osf_register_issue.py`; OSF no longer creates projects, see `docs/deviations.md` #1). Any sealed issue not yet registered is registered on the next run.
-7. Commits the small public record to the repository: each issue's `SHA256SUMS`, `ISSUE_ROOT.txt`, `ISSUE_ROOT.txt.ots` and `issue_manifest.json`, the snapshot checksums, `live/scoring_progress.csv` and the monthly report `live/LIVE_RESULTS.md` (`tools/live_report.py`: descriptive running results; the registered test is `live-final` at the end). Scores are kept in release `live-scores`.
-8. Rebuilds the website and publishes it on GitHub Pages from the `gh-pages` branch (https://keyur140.github.io/early-act-kp26/).
+6. Keeps the whole sealed folder as release `live-YYYY-MM` (or `practice-2026-12`) and registers it on OSF as its own public registration (`tools/osf_register_issue.py`; OSF no longer creates projects, see `docs/deviations.md` #1). Any sealed issue not yet registered is registered on the next run; before registering, the tool asks OSF for an earlier registration with the same title and seal, so an issue is never registered twice (`ISSUES.md` #25).
+7. Writes a plain-language report of the new issue (`tools/issue_report.py`: what the sealed forecasts say, red warnings by country and food, India; outside the seal) to `live/reports/`, attaches it to the release and uploads it to the issue's OSF registration in a folder `report/`.
+8. Commits the small public record to the repository: each issue's `SHA256SUMS`, `ISSUE_ROOT.txt`, `ISSUE_ROOT.txt.ots` and `issue_manifest.json`, the snapshot checksums, `live/scoring_progress.csv` and the monthly report `live/LIVE_RESULTS.md` (`tools/live_report.py`: descriptive running results; the registered test is `live-final` at the end). Scores are kept in release `live-scores`.
+9. Rebuilds the website and publishes it on GitHub Pages from the `gh-pages` branch (https://keyur140.github.io/early-act-kp26/).
 
 **One-time setup (the author):**
 

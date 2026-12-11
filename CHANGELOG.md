@@ -6,6 +6,7 @@
 - 2026-12-03: Stage A paper rewritten in formal prose with nine figures (`docs/STAGE_A_PAPER.md`, PDF) and resubmitted to SocArXiv (ISSUES #22); release v0.1.0 with the OSF-checked code zip and PDFs; wiki; KP26 Research Lab as second affiliation.
 - 2026-12-04: new code on GitHub under AGPL-3.0-only or a commercial licence; the registered code and v0.1.0 stay MIT (`NOTICE.md`, `COMMERCIAL.md`, ISSUES #23).
 - 2026-12-10: `REPRODUCE.md`; Zenodo metadata for archived releases; practice issue 2026-12 sealed, released and registered on OSF (https://osf.io/avkrm/); commit step of the routine fixed (`--autostash`, ISSUES #24).
+- 2026-12-11: plain-language issue report made from the sealed files (`tools/issue_report.py`; `live/reports/practice-2026-12.md`, PDF and warnings list), now written by the routine for every issue and attached to its release and OSF registration; OSF duplicate registrations of the practice issue found and the cause fixed (ISSUES #25); outcome column note (ISSUES #26).
 
 ## 0.1.0, documentation update (2026-11-12)
 - Documents only; the code and configuration are unchanged (code fingerprint still
