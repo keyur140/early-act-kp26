@@ -11,10 +11,10 @@ usage: python tools/live_fetch.py
 It runs the frozen earlyact.data.sources.fetch_all, so the sources, the files and the values are the registered ones.
 Only the way the rainfall is asked for changes (ISSUES.md #27):
 
-- CHIRPS (main source) is read in 10 MB pieces. The default 16 KB pieces mean thousands of requests per map, after
-  which the server stopped answering. Months that fail are asked for again, in rounds, within CHIRPS_MINUTES.
+- CHIRPS (main source) is read in 10 MB pieces. The default 16 KB pieces mean many small requests per map, and the
+  server refuses a computer that asks too often (HTTP 429). Months that fail are asked for again, in rounds, within CHIRPS_MINUTES.
 - NASA POWER (backup) is asked for a few places at a time instead of one at a time, so that it fits in the time limit
-  of a GitHub job. The file is the same, line by line.
+  of a GitHub job, and places without an answer are asked for again. The file is the same, line by line.
 
 The registered rule does not change: CHIRPS if every month could be read, otherwise ALL points use POWER, never mixed.
 The rainfall source that was used is printed and written to live/snapshots/<snapshot>_sources.json.
@@ -46,6 +46,7 @@ CHIRPS_MINUTES = 150       # then the backup; leaves time for it and for sealing
 PAUSE_SECONDS = 180        # between rounds, so a busy server can recover
 STOP_ROUND_AFTER = 6       # failures in a row: the server is not answering, so end this round early
 POWER_THREADS = 4
+POWER_PASSES = 4           # places without an answer are asked for again, up to 3 times
 
 RAIN = {"chirps_points.csv": "CHIRPS v3.0 (5 km)", "power_points.csv": "NASA POWER (backup, about 50 km)"}
 
@@ -85,28 +86,46 @@ def chirps_in_rounds(sources, minutes: float = CHIRPS_MINUTES, pause: float = PA
     return run
 
 
-def power_in_parallel(sources, threads: int = POWER_THREADS):
-    """The frozen NASA POWER download, run on `threads` slices of the places; the slices are joined as text."""
+def power_in_parallel(sources, threads: int = POWER_THREADS, passes: int = POWER_PASSES, pause: float = PAUSE_SECONDS,
+                      sleep=time.sleep):
+    """The frozen NASA POWER download, run on slices of the places, `threads` at a time. Places that got no answer are
+    asked for again. The text of each place is kept as the frozen code wrote it and joined in the frozen order."""
     fetch = sources.fetch_power_points
 
     def run(dest, markets, first_year, last_year):
         pts = markets[["lat_r", "lon_r"]].drop_duplicates().reset_index(drop=True)
-        size = 25
-        slices = [pts.iloc[i:i + size] for i in range(0, len(pts), size)]
-        with tempfile.TemporaryDirectory() as tmp:
-            dirs = [Path(tmp) / f"{i:05d}" for i in range(len(slices))]
-            for d in dirs:
-                d.mkdir()
-            with cf.ThreadPoolExecutor(max_workers=threads) as ex:
-                logs = list(ex.map(lambda a: fetch(a[0], a[1], first_year, last_year)[0], zip(dirs, slices)))
-            files = [d / "power_points.csv" for d in dirs if (d / "power_points.csv").exists()]
-            if files:
-                with open(Path(dest) / "power_points.csv", "w", encoding="utf-8", newline="") as out:
-                    for i, f in enumerate(files):
-                        head, _, body = f.read_text(encoding="utf-8").partition("\n")
-                        out.write((head + "\n" if i == 0 else "") + body)
-        return [{"source": "power", "points": len(pts), "errors": sum(x["errors"] for x in logs),
-                 "rows": sum(x["rows"] for x in logs)}]
+        order = [f"{float(a)},{float(b)}" for a, b in zip(pts.lat_r, pts.lon_r)]
+        head, lines = "", {}                        # place -> its lines
+        for n in range(1, passes + 1):
+            todo = pts[[k not in lines for k in order]]
+            if todo.empty:
+                break
+            if n > 1:
+                print(f"NASA POWER: {len(todo)} of {len(pts)} places without an answer, asking again", file=sys.stderr,
+                      flush=True)
+                sleep(pause)
+            slices = [todo.iloc[i:i + 25] for i in range(0, len(todo), 25)]
+            with tempfile.TemporaryDirectory() as tmp:
+                dirs = [Path(tmp) / f"{i:05d}" for i in range(len(slices))]
+                for d in dirs:
+                    d.mkdir()
+                with cf.ThreadPoolExecutor(max_workers=threads) as ex:
+                    list(ex.map(lambda a: fetch(a[0], a[1], first_year, last_year), zip(dirs, slices)))
+                for d in dirs:
+                    f = d / "power_points.csv"
+                    if f.exists():
+                        head, *body = f.read_text(encoding="utf-8").splitlines(keepends=True)
+                        for x in body:
+                            lines.setdefault(",".join(x.split(",")[1:3]), []).append(x)
+        found = [k for k in order if k in lines]
+        if len(found) != len(lines):
+            raise RuntimeError("NASA POWER returned a place that was not asked for")
+        if found:
+            with open(Path(dest) / "power_points.csv", "w", encoding="utf-8", newline="") as out:
+                out.write(head)
+                out.writelines(x for k in found for x in lines[k])
+        return [{"source": "power", "points": len(pts), "errors": len(pts) - len(found),
+                 "rows": sum(len(v) for v in lines.values()), "passes": n if todo.shape[0] else n - 1}]
     return run
 
 

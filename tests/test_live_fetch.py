@@ -126,7 +126,9 @@ def test_a_failed_read_is_forgotten_before_the_next_round(tmp_path, monkeypatch)
     assert log[0]["rounds"] == 2 and log[0]["months_failed"] == 0
 
 
-def test_parallel_power_file_is_identical(tmp_path, monkeypatch):
+def _power(monkeypatch, fail):
+    asked = {}
+
     class R:
         def __init__(self, p):
             self.p = p
@@ -136,15 +138,33 @@ def test_parallel_power_file_is_identical(tmp_path, monkeypatch):
             return {"properties": {"parameter": {"PRECTOTCORR": {"202001": v, "202002": v / 7, "202013": 9, "202003": -999}}}}
 
     def get(url, params):
-        if abs(params["latitude"] - 1.5) < 1e-9:
+        k = round(params["latitude"], 2)
+        asked[k] = asked.get(k, 0) + 1
+        if fail(k, asked[k]):
             raise RuntimeError("no answer")
         return R(params)
     monkeypatch.setattr(sources, "get", get)
+    return asked
+
+
+def test_parallel_power_file_is_identical(tmp_path, monkeypatch):
     a, b = tmp_path / "a", tmp_path / "b"
     a.mkdir(), b.mkdir()
-    la = sources.fetch_power_points(a, MARKETS, 2020, 2020)
-    lb = lf.power_in_parallel(sources)(b, MARKETS, 2020, 2020)
-    assert la == lb and la[0]["errors"] == 1 and la[0]["points"] == 60
+    _power(monkeypatch, lambda k, n: k == 1.5)      # one place never answers
+    la = sources.fetch_power_points(a, MARKETS, 2020, 2020)[0]
+    lb = lf.power_in_parallel(sources, sleep=lambda s: None)(b, MARKETS, 2020, 2020)[0]
+    assert la == {k: lb[k] for k in la} and la["errors"] == 1 and la["points"] == 60 and lb["passes"] == lf.POWER_PASSES
+    assert (a / "power_points.csv").read_bytes() == (b / "power_points.csv").read_bytes()
+
+
+def test_power_places_without_an_answer_are_asked_again(tmp_path, monkeypatch):
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.mkdir(), b.mkdir()
+    _power(monkeypatch, lambda k, n: False)
+    sources.fetch_power_points(a, MARKETS, 2020, 2020)
+    asked = _power(monkeypatch, lambda k, n: k in (0.0, 1.5, 2.95) and n < 3)
+    log = lf.power_in_parallel(sources, sleep=lambda s: None)(b, MARKETS, 2020, 2020)[0]
+    assert log["errors"] == 0 and log["passes"] == 3 and asked[1.5] == 3 and asked[1.0] == 1
     assert (a / "power_points.csv").read_bytes() == (b / "power_points.csv").read_bytes()
 
 

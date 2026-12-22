@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   fetch:
+    if: github.event_name == 'workflow_dispatch'   # temporary
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -61,4 +62,7 @@ jobs:
           mk = s.wfp_markets(d / "wfp", None); t = time.time()
           print(lf.power_in_parallel(s)(d / "rain", mk, 1990, 2026), round((time.time() - t) / 60, 1), "minutes",
                 s.sha256_file(d / "rain" / "power_points.csv"))
+          import pandas as pd
+          r = pd.read_csv(d / "rain" / "power_points.csv", usecols=["lat_r", "lon_r"]).drop_duplicates()
+          print("places in the file", len(r))
           PY
