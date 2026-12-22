@@ -6,7 +6,7 @@
 | Introduction in three layers | Everyone, then decision-makers, then specialists | `docs/Introduction.pdf` (`docs/INTRODUCTION.md`) |
 | Impact and recognition | Everyone | `docs/EARLY-ACT_Impact_and_Recognition.pdf` (`docs/IMPACT.md`) |
 | Practice results | Everyone who wants the numbers | `docs/Exploratory_Results.pdf` (`docs/EXPLORATORY_RESULTS.md`) |
-| Preregistration (draft) | Reviewers: the plan fixed in advance, methods only | `prereg/preregistration_DRAFT.pdf` (`prereg/preregistration.md`) |
+| Preregistration (registered on OSF, https://osf.io/8eyxk/; the file name still says DRAFT) | Reviewers: the plan fixed in advance, methods only | `prereg/preregistration_DRAFT.pdf` (`prereg/preregistration.md`) |
 | Registration guide | The author: how to register on OSF | `prereg/OSF_Submission_Guide.pdf` (`prereg/OSF_SUBMISSION_GUIDE.md`) |
 | Live protocol | Whoever runs the 12 live months | `docs/Live_Protocol.pdf` (`docs/LIVE_PROTOCOL.md`) |
 | Data card | Specialists and data users | `docs/Data_Card.pdf` (`docs/DATA_CARD.md`) |

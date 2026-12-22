@@ -3,7 +3,7 @@
 ```
 config/     settings, hypotheses, safety policy, word scale, fake-world expectations (part of the code fingerprint)
 src/earlyact/  the package: data, features, guards, models, backtest, live issues, statistics, explainer, report, website
-prereg/     OSF preregistration draft (methods only) and submission guide
+prereg/     OSF preregistration (methods only) and submission guide
 docs/       project brief, introduction, impact, practice results, live protocol, data and model cards (Markdown + colour PDF), pictures in docs/img/
 tests/      unit tests, including the leak trap and tamper checks
 tools/      authorship stamp, issue list, picture, screenshot and PDF builders
