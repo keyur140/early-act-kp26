@@ -7,6 +7,7 @@
 - 2026-12-04: new code on GitHub under AGPL-3.0-only or a commercial licence; the registered code and v0.1.0 stay MIT (`NOTICE.md`, `COMMERCIAL.md`, ISSUES #23).
 - 2026-12-10: `REPRODUCE.md`; Zenodo metadata for archived releases; practice issue 2026-12 sealed, released and registered on OSF (https://osf.io/avkrm/); commit step of the routine fixed (`--autostash`, ISSUES #24).
 - 2026-12-11: plain-language issue report made from the sealed files (`tools/issue_report.py`; `live/reports/practice-2026-12.md`, PDF and warnings list), now written by the routine for every issue and attached to its release and OSF registration; OSF duplicate registrations of the practice issue found and the cause fixed (ISSUES #25); outcome column note (ISSUES #26).
+- 2026-12-22: rainfall download of the monthly routine made reliable (`tools/live_fetch.py`, ISSUES #27): CHIRPS is read in larger pieces and failed months are asked for again; the NASA POWER backup is faster and asks again for places without an answer; the rainfall source is recorded and named in every issue report, including the practice report; `live-fetch-test` workflow. The two duplicate OSF registrations are withdrawn (ISSUES #25).
 
 ## 0.1.0, documentation update (2026-11-12)
 - Documents only; the code and configuration are unchanged (code fingerprint still

@@ -71,6 +71,10 @@ def build(folder: Path, osf_arg: str | None = None) -> tuple[str, pd.DataFrame, 
     practice = bool(man.get("practice"))
     month = man["issue_month"]
     tag = f"{'practice' if practice else 'live'}-{month}"
+    src = ROOT / "live" / "snapshots" / f"{Path(man['data_snapshot']['path']).name}_sources.json"
+    src = json.loads(src.read_text()) if src.exists() else {}
+    if src and src["snapshot_sha256"] != man["data_snapshot"]["snapshot_sha256"]:
+        raise SystemExit("The sources note belongs to another snapshot. Stop.")
     osf = folder.parent / f"{folder.name}_osf_registration.json"
     osf_url = osf_arg or (json.loads(osf.read_text()).get("url") if osf.exists() else None)
 
@@ -186,10 +190,13 @@ def build(folder: Path, osf_arg: str | None = None) -> tuple[str, pd.DataFrame, 
               f"(`y`, 1 month ahead only), because some {m[m['h'] == 1]['target_month'].iloc[0]:%B %Y} prices "
               "were already published when the data were fetched. The models never use it: they are trained only on "
               "outcomes known at the data month, and scoring uses a later snapshot under the vintage rule "
-              "(`ISSUES.md` #25). This report does not use it either."]
+              "(`ISSUES.md` #26). This report does not use it either."]
     L += ["- Nothing here is a hit, a miss or a skill number. Those appear in "
           f"[`live/LIVE_RESULTS.md`]({REPO}/blob/main/live/LIVE_RESULTS.md) as each horizon becomes scorable.",
           "- Data: WFP market prices (Humanitarian Data Exchange) and the open sources listed in `docs/DATA_CARD.md`.",
+          "- Rainfall source of this issue: " + (f"**{src['rain_source']}**." if src else "not recorded.")
+          + (f" {src['note']}" if src.get("note") else "")
+          + " The registered rule is CHIRPS, or NASA POWER for all places if any CHIRPS month cannot be read (never mixed).",
           ""]
     return "\n".join(L), w, tag
 

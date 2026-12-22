@@ -57,7 +57,7 @@ The workflow is `.github/workflows/live-monthly.yml`; its helper is `tools/live_
 1. Stops unless `python -m earlyact hash-code` equals the registered fingerprint in `config/prereg_lock.yaml`.
 2. Restores every sealed issue from its GitHub release and checks it against its SHA256SUMS. A released issue always counts as sealed, so no month is ever made twice.
 3. Plans the month: 2026-12 is the practice issue; counted issues start in the first live month (2027-01 for this registration) and stop after 12, within at most 3 extra months.
-4. `python -m earlyact fetch`, then scores every sealed issue under the vintage rule (`python tools/live_cycle.py score`, see below).
+4. `python tools/live_fetch.py`: the registered `fetch`, with rainfall reads that GitHub's computers can finish in time (ISSUES.md #27). CHIRPS is read in 10 MB pieces and months that fail are asked for again, for up to 150 minutes. If any month is still missing, all places use NASA POWER instead (the registered rule), asked for four places at a time, and places without an answer are asked for again. The rainfall source is written to `live/snapshots/<snapshot>_sources.json` and named in the issue report. Then scores every sealed issue under the vintage rule (`python tools/live_cycle.py score`, see below).
 5. `python -m earlyact issue --month YYYY-MM` (`--practice` in 2026-12). The OpenTimestamps proof is made automatically.
 6. Keeps the whole sealed folder as release `live-YYYY-MM` (or `practice-2026-12`) and registers it on OSF as its own public registration (`tools/osf_register_issue.py`; OSF no longer creates projects, see `docs/deviations.md` #1). Any sealed issue not yet registered is registered on the next run.
 7. Commits the small public record to the repository: each issue's `SHA256SUMS`, `ISSUE_ROOT.txt`, `ISSUE_ROOT.txt.ots` and `issue_manifest.json`, the snapshot checksums, `live/scoring_progress.csv` and the monthly report `live/LIVE_RESULTS.md` (`tools/live_report.py`: descriptive running results; the registered test is `live-final` at the end). Scores are kept in release `live-scores`.
@@ -71,6 +71,8 @@ The workflow is `.github/workflows/live-monthly.yml`; its helper is `tools/live_
 | Website: Pages source "Deploy from a branch", branch `gh-pages`, folder `/ (root)` | GitHub repository, Settings, Pages |
 
 To check everything without making an issue: Actions tab, "live-monthly", "Run workflow" with "dry run" ticked (the default). It installs, checks the fingerprint, runs the tests (synthetic data only), prints the plan and checks the OSF settings. Nothing is downloaded, sealed or committed.
+
+To test the data download on its own: Actions tab, "live-fetch-test", "Run workflow" (`.github/workflows/live-fetch-test.yml`). It runs the same download as the routine and prints the rainfall source and every checksum. Nothing is sealed, scored, published or committed.
 
 If the OSF registration fails, the issue is still sealed and released on GitHub and the job fails at the end so you get an email; the next run (on the 20th) tries again, or run `python tools/osf_register_issue.py live/issues/YYYY-MM` by hand before the month ends. OSF emails you an approval link for each registration; it approves itself after 48 hours. If a whole run fails, use "Run workflow" with "dry run" unticked; a sealed issue is never re-made.
 
