@@ -190,7 +190,7 @@ def build(folder: Path, osf_arg: str | None = None) -> tuple[str, pd.DataFrame, 
               f"(`y`, 1 month ahead only), because some {m[m['h'] == 1]['target_month'].iloc[0]:%B %Y} prices "
               "were already published when the data were fetched. The models never use it: they are trained only on "
               "outcomes known at the data month, and scoring uses a later snapshot under the vintage rule "
-              "(`ISSUES.md` #25). This report does not use it either."]
+              "(`ISSUES.md` #26). This report does not use it either."]
     L += ["- Nothing here is a hit, a miss or a skill number. Those appear in "
           f"[`live/LIVE_RESULTS.md`]({REPO}/blob/main/live/LIVE_RESULTS.md) as each horizon becomes scorable.",
           "- Data: WFP market prices (Humanitarian Data Exchange) and the open sources listed in `docs/DATA_CARD.md`.",
