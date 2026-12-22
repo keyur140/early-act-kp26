@@ -2,6 +2,6 @@
  "snapshot": "20261210T180456Z",
  "snapshot_sha256": "c90d4a8de0d4137f36e4b8929192072095f566caa3031671cb8c2abf61a3d425",
  "rain_source": "NASA POWER (backup, about 50 km)",
- "note": "This was worked out afterwards, not recorded at the time (ISSUES.md #27): the routine did not keep this snapshot's file list. The snapshot held 30 files, the number a snapshot has when CHIRPS failed and the backup was used (a complete CHIRPS download leaves 29), and the next download three hours later, whose file list was kept, used the backup.",
+ "note": "This was worked out afterwards, not recorded at the time (ISSUES.md #27): the routine did not keep this snapshot's file list. The snapshot held 30 files, as many as the next one three hours later, whose file list was kept and which used the backup (with CHIRPS it would hold 29).",
  "written_by_hand": "2026-12-22"
 }
