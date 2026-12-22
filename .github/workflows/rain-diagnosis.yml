@@ -8,18 +8,17 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        reads: [as-now, larger]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: pip install -q rasterio==1.5.2 pandas==3.1.1 numpy==2.5.4 requests==2.34.2 PyYAML==6.0.3
-      - name: Plain request
-        run: curl -sS -I -m 60 https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/cogs/chirps-v3.0.2015.06.cog || true
-      - name: As the monthly run does it
-        run: timeout 200 python tools/rain_diagnosis.py || true
-      - name: With larger reads
-        run: CPL_VSIL_CURL_CHUNK_SIZE=10485760 CPL_VSIL_CURL_CACHE_SIZE=536870912 timeout 200 python tools/rain_diagnosis.py || true
-      - name: With the certificate list of Python (certifi)
-        run: SSL_CERT_FILE=$(python -m certifi) CPL_VSIL_CURL_CHUNK_SIZE=10485760 CPL_VSIL_CURL_CACHE_SIZE=536870912 timeout 200 python tools/rain_diagnosis.py || true
+      - run: pip install -q -r requirements.txt && pip install -q -e .
+      - run: |
+          if [ "${{ matrix.reads }}" = larger ]; then export CPL_VSIL_CURL_CHUNK_SIZE=10485760 CPL_VSIL_CURL_CACHE_SIZE=536870912; fi
+          timeout 1500 python tools/rain_diagnosis.py
