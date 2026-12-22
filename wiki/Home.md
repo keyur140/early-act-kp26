@@ -34,7 +34,8 @@ flowchart LR
 timeline
     title Study timeline
     Nov 2026 : Software built : Fake-world checks 11 of 11 : Practice runs (East Africa, India, world) : OSF registration (28 Nov)
-    Dec 2026 : Stage A on hidden years 2020 onward : Practice live issue
+             : Stage A on hidden years 2020 onward (28 Nov)
+    Dec 2026 : Practice live issue
     2027 : 12 sealed monthly live issues
     2028 : Main live result (about May)
 ```
