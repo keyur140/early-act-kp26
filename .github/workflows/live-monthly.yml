@@ -2,7 +2,7 @@
 #
 # Every month on the 10th (and again on the 20th as a retry) this:
 #   1. checks that the code is the registered code (stops otherwise),
-#   2. downloads a fresh data snapshot,
+#   2. downloads a fresh data snapshot (tools/live_fetch.py: CHIRPS rainfall, NASA POWER only if CHIRPS fails),
 #   3. scores every sealed issue whose targets have passed the 2-month vintage wait,
 #   4. seals this month's issue (practice in 2026-12, counted from 2027-01, 12 in all),
 #      time-stamps it with OpenTimestamps, registers it on OSF as its own public registration and keeps a copy
@@ -128,8 +128,11 @@ jobs:
       - name: Download a fresh data snapshot
         if: steps.go.outputs.work == 'yes'
         run: |
-          python -m earlyact fetch | tee fetch.json
+          # the registered fetch, with rainfall reads that GitHub's computers can finish in time (ISSUES.md #27)
+          set -o pipefail
+          python tools/live_fetch.py | tee fetch.json
           python -m earlyact verify
+          { echo "### Data snapshot"; echo '```'; cat fetch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Score sealed issues (vintage rule)
         if: steps.go.outputs.work == 'yes' && steps.plan.outputs.score == 'yes'

@@ -1,0 +1,64 @@
+# EARLY-ACT KP26: test of the monthly data download only. Author: KEYUR SHAILESHKUMAR PATEL, ORCID 0009-0008-5261-043X.
+# SPDX-License-Identifier: AGPL-3.0-only
+# Runs the same download as live-monthly on GitHub's computers. Seals, scores, publishes and commits nothing.
+name: live-fetch-test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [rain-download-fix]
+    paths: [".github/workflows/live-fetch-test.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install (pinned versions)
+        run: |
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Check the code is the registered code
+        run: python tools/live_cycle.py check-code
+      - name: Tests (synthetic data only)
+        run: python -m pytest -q
+      - name: Download a fresh data snapshot
+        run: |
+          set -o pipefail
+          python tools/live_fetch.py | tee fetch.json
+          python -m earlyact verify
+          cat live/snapshots/*_sources.json | tail -n 60
+          snap=$(ls -d data/raw/*T*Z | sort | tail -1); cat "$snap/SHA256SUMS"; ls -l "$snap/rain"
+          { echo "### Data snapshot (test, not used)"; echo '```'; cat fetch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  backup:   # temporary: the whole NASA POWER backup on its own, to measure its time
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          pip install -q -r requirements.txt && pip install -q -e .
+          python - <<'PY'
+          import sys, time
+          sys.path.insert(0, "tools")
+          from pathlib import Path
+          import live_fetch as lf
+          from earlyact.data import sources as s
+          d = Path("/tmp/p"); (d / "rain").mkdir(parents=True)
+          s.fetch_wfp(d / "wfp", list(range(2005, 2027)))
+          mk = s.wfp_markets(d / "wfp", None); t = time.time()
+          print(lf.power_in_parallel(s)(d / "rain", mk, 1990, 2026), round((time.time() - t) / 60, 1), "minutes",
+                s.sha256_file(d / "rain" / "power_points.csv"))
+          PY

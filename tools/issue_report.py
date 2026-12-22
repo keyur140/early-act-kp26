@@ -71,6 +71,10 @@ def build(folder: Path, osf_arg: str | None = None) -> tuple[str, pd.DataFrame, 
     practice = bool(man.get("practice"))
     month = man["issue_month"]
     tag = f"{'practice' if practice else 'live'}-{month}"
+    src = ROOT / "live" / "snapshots" / f"{Path(man['data_snapshot']['path']).name}_sources.json"
+    src = json.loads(src.read_text()) if src.exists() else {}
+    if src and src["snapshot_sha256"] != man["data_snapshot"]["snapshot_sha256"]:
+        raise SystemExit("The sources note belongs to another snapshot. Stop.")
     osf = folder.parent / f"{folder.name}_osf_registration.json"
     osf_url = osf_arg or (json.loads(osf.read_text()).get("url") if osf.exists() else None)
 
@@ -190,6 +194,9 @@ def build(folder: Path, osf_arg: str | None = None) -> tuple[str, pd.DataFrame, 
     L += ["- Nothing here is a hit, a miss or a skill number. Those appear in "
           f"[`live/LIVE_RESULTS.md`]({REPO}/blob/main/live/LIVE_RESULTS.md) as each horizon becomes scorable.",
           "- Data: WFP market prices (Humanitarian Data Exchange) and the open sources listed in `docs/DATA_CARD.md`.",
+          "- Rainfall source of this issue: " + (f"**{src['rain_source']}**." if src else "not recorded.")
+          + (f" {src['note']}" if src.get("note") else "")
+          + " The registered rule is CHIRPS, or NASA POWER for all places if any CHIRPS month cannot be read (never mixed).",
           ""]
     return "\n".join(L), w, tag
 
