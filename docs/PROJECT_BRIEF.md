@@ -98,7 +98,9 @@ The project makes four promises:
 
 ## 7. Practice results so far
 
-> **Honest note: these are practice results, not findings.** They come from the years 2012 to 2019, which were also used to build the models. They show that the software works and where it is weak. The real answers will come from the hidden years (2020 onward) and from the 12 live months.
+> **Honest note: these are practice results, not findings.** They come from the years 2012 to 2019, which were also used to build the models. They show that the software works and where it is weak. The real answers come from the registered tests.
+
+> **Key result, Stage A (registered test on the hidden years, 28 November 2026):** Three months ahead the main model had 11.3% less error than "no change" over 516,400 forecasts in 81 countries, and its 80% ranges held the real price 80.9% of the time. H1a, H1b, H2 and H3 were supported; H4 (rainfall) was not. The red warnings are weak: they came before 1.7% of spikes. Full paper: [`STAGE_A_PAPER.md`](STAGE_A_PAPER.md). The 12 live months of 2027 are still to come.
 
 ![The five preregistered questions in the two practice runs. Green boxes passed the test; red boxes did not. "Not shown" means the test did not pass; it does not prove the opposite.](img/results_scoreboard.png)
 
@@ -135,7 +137,7 @@ The project makes four promises:
 
 ## 9. Scope and data
 
-- **Where:** about 90 countries and several thousand markets monitored by the World Food Programme. The two practice runs so far cover East Africa and India.
+- **Where:** about 90 countries and several thousand markets monitored by the World Food Programme. The practice runs cover the world, East Africa and India.
 - **How detailed:** one forecast per market and food; rainfall on a grid of about 5 km. No forecasts for single villages: there are no data to check them, and very detailed maps of vulnerable people could be misused.
 - **Which data (all free):** food prices (WFP), rainfall at about 5 km (CHIRPS v3), conflict events within 50 km of a market (UCDP), currency changes (worked out from WFP's own local and US-dollar prices), world cereal prices (FAO).
 - **No personal data.** Only totals and averages for markets and areas.
@@ -149,8 +151,9 @@ The project makes four promises:
 | When | What | Status |
 |---|---|---|
 | Nov 2026 | Software built; fake-world validation; practice runs for East Africa and India; all design choices confirmed by the author | done |
-| Dec 2026 | Download the world data once and freeze it; register the plan on OSF; run Stage A (hidden years) once; one practice issue that is not counted | next |
-| Jan to Dec 2027 | Stage B: 12 sealed monthly issues (it starts the month after registration if registration is later than 31 December 2026) | planned |
+| Nov 2026 | World data downloaded once and frozen; plan registered on OSF (https://osf.io/8eyxk/); Stage A (hidden years) run, results registered (https://osf.io/q3my5/) | done |
+| Dec 2026 | One practice issue that is not counted (https://osf.io/avkrm/) | done |
+| Jan to Dec 2027 | Stage B: 12 sealed monthly issues; the first is due on 10 January 2027 | next |
 | From Jun 2027 | Scoring starts as real prices arrive (each forecast waits 2 full months after its target month, so late price uploads are included) | planned |
 | About May 2028 | Main live result: the 3-month forecasts of all 12 issues are scored; final registered test; paper and data release | planned |
 | Early 2029 | The last 12-month forecasts are scored and added | planned |
@@ -179,7 +182,7 @@ The project makes four promises:
 ## 13. Cost, outputs and what is new
 
 - **Cost:** zero for data and software. It runs on an ordinary laptop; a world run takes several hours.
-- **Outputs:** open code (MIT licence), an OSF preregistration, 12 sealed monthly issues, a public website, easy-language and technical reports, a paper and an open data release (CC BY 4.0).
+- **Outputs:** open code (AGPL-3.0; the registered core stays MIT, see `NOTICE.md`), an OSF preregistration, 12 sealed monthly issues, a public website, easy-language and technical reports, a paper and an open data release (CC BY 4.0).
 - **What is new (to be confirmed by a full literature review):** the combination of open code and data, preregistration, sealed live forecasts, public scoring with false alarms, world coverage at market level, a model ladder, and an AI that is fenced in by a number checker.
 - **Who it is for:** humanitarian and government planners, researchers in forecasting and food security, and the open-science community.
 

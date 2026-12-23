@@ -1,6 +1,6 @@
 ## Results so far (practice runs, not findings)
 
-> **Honest note:** these numbers come from the years 2012 to 2019, which were also used to build the models. They are a rehearsal. The registered tests (hidden years from 2020, then 12 live months in 2027) will give the real answer.
+> **Honest note:** these numbers come from the years 2012 to 2019, which were also used to build the models. They are a rehearsal. The registered tests give the real answer: Stage A on the hidden years ([result](Stage-A-result)), then 12 live months in 2027.
 
 ![The five registered questions in the two practice runs.](https://raw.githubusercontent.com/keyur140/early-act-kp26/main/docs/img/results_scoreboard.png)
 

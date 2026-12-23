@@ -60,7 +60,7 @@ Now imagine that three months earlier a light on a map had turned from green to 
 - It is **not a promise**. A warning means "get ready", not "it will happen".
 - It is **not an order**. People with local knowledge decide what to do.
 - It does **not** know about sudden events such as a new border closure or a new law. No computer can learn those from past numbers.
-- It is **not finished science yet**. The numbers in this document come from practice runs. The real test has not started.
+- It is **not finished science yet**. Most numbers in this document come from practice runs. The first registered test (Stage A, on the hidden years from 2020) was run on 28 November 2026; the second, 12 live months, starts in January 2027.
 
 ## Layer 2. For decision-makers and non-specialists
 
@@ -101,7 +101,9 @@ Words for chances are fixed, so "likely" always means the same number range:
 
 ### How reliable is it so far?
 
-> **Honest note: practice results, not findings.** The numbers below come from the years 2012 to 2019, which were also used to build the models. The registered tests (hidden years from 2020, and 12 live months in 2027) will give the real answer.
+> **Honest note: practice results, not findings.** The numbers below come from the years 2012 to 2019, which were also used to build the models. The registered tests give the real answer.
+
+> **Key result, Stage A (registered test on the hidden years, 28 November 2026):** Three months ahead the main model had 11.3% less error than "no change" over 516,400 forecasts in 81 countries, and its 80% ranges held the real price 80.9% of the time. H1a, H1b, H2 and H3 were supported; H4 (rainfall) was not. The red warnings are weak: they came before 1.7% of spikes. Full paper: [`STAGE_A_PAPER.md`](STAGE_A_PAPER.md). The 12 live months of 2027 are still to come.
 
 ![The five registered questions in the two practice runs.](img/results_scoreboard.png)
 

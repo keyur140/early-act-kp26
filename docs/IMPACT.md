@@ -53,7 +53,9 @@ Food prices usually jump **before** a hunger crisis becomes visible. This projec
 
 ## 5. What the practice runs show so far
 
-> **Honest note: practice results, not findings.** These numbers come from the years 2012 to 2019, which were also used to build the models. They show that the system works and where it is weak. The real test is still to come.
+> **Honest note: practice results, not findings.** These numbers come from the years 2012 to 2019, which were also used to build the models. They show that the system works and where it is weak. The registered tests give the real answer.
+
+> **Key result, Stage A (registered test on the hidden years, 28 November 2026):** Three months ahead the main model had 11.3% less error than "no change" over 516,400 forecasts in 81 countries, and its 80% ranges held the real price 80.9% of the time. H1a, H1b, H2 and H3 were supported; H4 (rainfall) was not. The red warnings are weak: they came before 1.7% of spikes. Full paper: [`STAGE_A_PAPER.md`](STAGE_A_PAPER.md). The 12 live months of 2027 are still to come.
 
 ![The five registered questions in the two practice runs.](img/results_scoreboard.png)
 

@@ -35,7 +35,9 @@
 
 ## How it did in the practice years
 
-> **Honest note: practice results, not findings.** These numbers come from the years 2012 to 2019, which were also used to build the model. The registered tests are still to come.
+> **Honest note: practice results, not findings.** These numbers come from the years 2012 to 2019, which were also used to build the model. The registered tests give the real answer.
+
+> **Key result, Stage A (registered test on the hidden years, 28 November 2026):** Three months ahead the main model had 11.3% less error than "no change" over 516,400 forecasts in 81 countries, and its 80% ranges held the real price 80.9% of the time. H1a, H1b, H2 and H3 were supported; H4 (rainfall) was not. The red warnings are weak: they came before 1.7% of spikes. Full paper: [`STAGE_A_PAPER.md`](https://github.com/keyur140/early-act-kp26/blob/main/docs/STAGE_A_PAPER.md). The 12 live months of 2027 are still to come.
 
 ![Each model against the "no change" guess, 3 months ahead. The main model is the coloured bar.](https://raw.githubusercontent.com/keyur140/early-act-kp26/main/docs/img/results_model_ladder.png)
 

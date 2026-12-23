@@ -41,7 +41,8 @@ flowchart LR
 timeline
     title Study timeline
     Nov 2026 : Software built : Fake-world checks 11 of 11 : Practice runs (East Africa, India, world) : OSF registration (28 Nov)
-    Dec 2026 : Stage A on hidden years 2020 onward : Practice live issue
+             : Stage A on hidden years 2020 onward (28 Nov)
+    Dec 2026 : Practice live issue
     2027 : 12 sealed monthly live issues
     2028 : Main live result (about May)
 ```
@@ -83,7 +84,7 @@ The 12 counted issues start in 2027-01. Scores appear in [`live/LIVE_RESULTS.md`
 
 ## Results so far (practice runs, not findings)
 
-> **Honest note:** these numbers come from the years 2012 to 2019, which were also used to build the models. They are a rehearsal. The registered tests (hidden years from 2020, then 12 live months in 2027) will give the real answer.
+> **Honest note:** these numbers come from the years 2012 to 2019, which were also used to build the models. They are a rehearsal. The registered tests give the real answer: Stage A on the hidden years (result above), then 12 live months in 2027.
 
 ![The five registered questions in the two practice runs.](docs/img/results_scoreboard.png)
 
@@ -109,7 +110,7 @@ Every number, with tables and charts: [`docs/Exploratory_Results.pdf`](docs/Expl
 | Introduction in three layers | Everyone, then decision-makers, then specialists | `docs/Introduction.pdf` (`docs/INTRODUCTION.md`) |
 | Impact and recognition | Everyone | `docs/EARLY-ACT_Impact_and_Recognition.pdf` (`docs/IMPACT.md`) |
 | Practice results | Everyone who wants the numbers | `docs/Exploratory_Results.pdf` (`docs/EXPLORATORY_RESULTS.md`) |
-| Preregistration (draft) | Reviewers: the plan fixed in advance, methods only | `prereg/preregistration_DRAFT.pdf` (`prereg/preregistration.md`) |
+| Preregistration (registered on OSF, https://osf.io/8eyxk/; the file name still says DRAFT) | Reviewers: the plan fixed in advance, methods only | `prereg/preregistration_DRAFT.pdf` (`prereg/preregistration.md`) |
 | Registration guide | The author: how to register on OSF | `prereg/OSF_Submission_Guide.pdf` (`prereg/OSF_SUBMISSION_GUIDE.md`) |
 | Live protocol | Whoever runs the 12 live months | `docs/Live_Protocol.pdf` (`docs/LIVE_PROTOCOL.md`) |
 | Data card | Specialists and data users | `docs/Data_Card.pdf` (`docs/DATA_CARD.md`) |
@@ -225,7 +226,7 @@ MEWS (future-data guard, safety cap, triple verification, issue log, retries wit
 ```
 config/     settings, hypotheses, safety policy, word scale, fake-world expectations (part of the code fingerprint)
 src/earlyact/  the package: data, features, guards, models, backtest, live issues, statistics, explainer, report, website
-prereg/     OSF preregistration draft (methods only) and submission guide
+prereg/     OSF preregistration (methods only) and submission guide
 docs/       project brief, introduction, impact, practice results, live protocol, data and model cards (Markdown + colour PDF), pictures in docs/img/
 tests/      unit tests, including the leak trap and tamper checks
 tools/      authorship stamp, issue list, picture, screenshot and PDF builders
