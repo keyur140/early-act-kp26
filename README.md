@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:008A17,50:F2A600,100:D55E00&height=150&section=header&text=EARLY-ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Open%2C%20preregistered%20early%20warning%20of%20food%20price%20spikes%20worldwide&descSize=15&descAlignY=72" alt="EARLY-ACT KP26" width="100%"/>
+  <img src="https://raw.githubusercontent.com/keyur140/keyur140/main/assets/kp26-banner.png" alt="KP26 Research Lab — Keyur Patel" width="720"></p> <p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:008A17,50:F2A600,100:D55E00&height=150&section=header&text=EARLY-ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Open%2C%20preregistered%20early%20warning%20of%20food%20price%20spikes%20worldwide&descSize=15&descAlignY=72" alt="EARLY-ACT KP26" width="100%"/>
 </p>
 
 # EARLY-ACT KP26: open, preregistered early warning of food price spikes worldwide
